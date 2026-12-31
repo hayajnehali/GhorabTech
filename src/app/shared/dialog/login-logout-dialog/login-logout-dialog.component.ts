@@ -20,6 +20,7 @@ import {
   DeliveryZoneResult,
 } from '@models/delivery/delivery-zone';
 import { SOCIAL_LINKS, SocialLink } from '@core/model/social.config';
+import { AuthErrorCode } from '@shared/Enum/auth-error-code';
 
 @Component({
   selector: 'app-login-logout-dialog',
@@ -44,6 +45,7 @@ export class LoginLogoutDialogComponent
   user: User = new User();
   deliveryZones: DeliveryZoneResult[] = [];
   loginError: string | null = null;
+  verificationError: string | null = null;
   auth: Auth = new Auth();
   confirmEmailForm: boolean = false;
   isLoginForm: boolean = true;
@@ -81,7 +83,7 @@ export class LoginLogoutDialogComponent
     this.userService.create(this.user).subscribe({
       next: (res: Result<User>) => {
         if (res.isSuccess && res.data) {
-          this.auth.userName = this.user.userName;
+          this.auth.userName = this.user.email;
           this.auth.password = this.user.password;
           this.confirmEmailForm = true;
         }
@@ -93,7 +95,6 @@ export class LoginLogoutDialogComponent
   }
 
   logIn(form: NgForm) {
-    let resultData: Result<Auth>;
     if (this.authService.isAuthenticatedSignal()) return;
     this.loginError = null;
     if (form.invalid) {
@@ -102,21 +103,22 @@ export class LoginLogoutDialogComponent
     }
     this.loading = true;
     this.authService.login(this.auth).subscribe({
-      next: (res:Result<Auth>) => {
+      next: (res: Result<Auth>) => {
         this.loading = false;
-        resultData = res;
+        this.navigateBasedOnRole(res);
       },
       error: (err) => {
         this.loading = false;
-        this.loginError = this.translate.instant('general.login-error');
-      },
-      complete: () => {
-        this.loading = false;
-        if (resultData.data?.isEmailConfirmed) {
-          this.navigateBasedOnRole(resultData);
-        } else {
+        const code = err?.error?.error?.code;
+        if (code === AuthErrorCode.EmailNotConfirmed) {
           this.confirmEmailForm = true;
+          return;
         }
+        if (code === AuthErrorCode.AccountLocked) {
+          this.loginError = this.translate.instant('general.account-locked');
+          return;
+        }
+        this.loginError = this.translate.instant('general.login-error');
       },
     });
   }
@@ -148,12 +150,25 @@ export class LoginLogoutDialogComponent
       form.control.markAllAsTouched();
       return;
     }
+    this.verificationError = null;
     this.userService.checkCode(this.auth).subscribe({
       next: (res: Result<Auth>) => {
         this.navigateBasedOnRole(res);
       },
+      error: (err) => {
+        this.verificationError = this.translate.instant(
+          'general.verification-code-error'
+        );
+      },
       complete: () => {},
     });
+  }
+
+  backToLogin() {
+    this.confirmEmailForm = false;
+    this.isLoginForm = true;
+    this.verificationError = null;
+    this.loginError = null;
   }
 
   navigateBasedOnRole(res: Result<Auth>) {

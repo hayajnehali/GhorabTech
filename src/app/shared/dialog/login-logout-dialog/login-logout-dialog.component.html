@@ -84,16 +84,24 @@
                     type="text"
                     class="form-control border-start-0 ps-2 letter-spacing-code text-center"
                     name="code"
-                    placeholder="000000"
                     [(ngModel)]="auth.code"
                     required
-                    [maxLength]="6"
-                    minlength="6"
                     #code="ngModel"
                   />
                 </div>
                 <app-form-error [control]="code"></app-form-error>
               </div>
+
+              @if (verificationError) {
+                <div
+                  class="col-12 mb-3 alert alert-danger py-2 small border-0 shadow-sm error-shake"
+                >
+                  <mat-icon class="align-middle me-1 fs-5"
+                    >error_outline</mat-icon
+                  >
+                  {{ verificationError }}
+                </div>
+              }
 
               <div class="col-12 d-grid">
                 <button
@@ -104,6 +112,17 @@
                   <span>{{ "general.check" | translate }}</span>
                   <mat-icon class="fs-5 w-auto h-auto m-0">verified</mat-icon>
                 </button>
+              </div>
+
+              <div class="col-12 mt-3 text-center">
+                <small class="text-muted">
+                  <a
+                    (click)="backToLogin()"
+                    class="text-primary fw-bold text-decoration-none ms-1 link-hover"
+                  >
+                    {{ "general.back-to-login" | translate }}
+                  </a>
+                </small>
               </div>
             </div>
           </form>

@@ -56,7 +56,7 @@ export class CommentManageWithListComponent extends BaseListComponent<
   deleteComment(commentId: string) { 
     this.commentService.delete(commentId).subscribe({
       next: (result) => {
-        if (result.success) {
+        if (result.isSuccess) {
           // 2. تحديث الواجهة الأمامية (حذف من المصفوفة المحلية)
           this.dataSource.data = this.dataSource.data.filter(
             (c) => c.id !== commentId

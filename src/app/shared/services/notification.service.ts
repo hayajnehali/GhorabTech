@@ -18,6 +18,14 @@ export class NotificationService {
   }
 
   showError(error: HttpErrorResponse) {
+    const body = error.error;
+    if (body && typeof body === 'object' && body.isSuccess === false && body.error?.code) {
+      this.toastr.error(
+        body.error.description ?? body.error.code,
+        this.translate.instant('validation.error')
+      );
+      return;
+    }
     if (error.status === 400 && error.error) {
       // Display validation errors if they exist
       const validationErrors = error.error.errors || error.error;
