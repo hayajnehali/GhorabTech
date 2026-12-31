@@ -15,6 +15,16 @@
   font-family: $fm-nunito;
   position: relative;
   z-index: 1000; // يضمن ظهور القائمة فوق محتوى الصفحة والـ sliders دائماً
+
+  // التصنيفات تنزل لسطر ثاني بدل ما تنقص عند ضيق العرض
+  .nav-container {
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+
+    @media (max-width: 1199.98px) {
+      column-gap: 0.75rem;
+    }
+  }
 }
 
 .custom-dropdown {
@@ -28,6 +38,7 @@
     gap: 0.35rem;
     cursor: pointer;
     padding: 0.25rem 0.5rem;
+    white-space: nowrap;
 
     .nav-text {
       text-transform: capitalize;
@@ -71,6 +82,7 @@
     top: 100%;
     // المحاذاة المنطقية التلقائية لبداية الصندوق (يسار في الإنجليزي / يمين في العربي)
     inset-inline-start: 0;
+    z-index: 10; // فوق تصنيفات السطر الثاني
     min-width: 220px;
     background-color: $white-color;
     border: 1px solid $border;
@@ -172,6 +184,23 @@
       opacity: 1;
       visibility: visible;
       transform: translateY(4px);
+    }
+  }
+
+  // آخر القوائم تفتح لداخل الشاشة
+  &:nth-last-child(-n + 3) .custom-menu-panel {
+    inset-inline: auto 0;
+  }
+
+  // على الشاشات الأصغر تفتح القائمة بعرض الهيدر تحت سطرها مباشرة
+  @media (max-width: 991.98px) {
+    position: static;
+
+    .custom-menu-panel,
+    &:nth-last-child(-n + 3) .custom-menu-panel {
+      top: auto;
+      inset-inline: 8px;
+      min-width: 0;
     }
   }
 }

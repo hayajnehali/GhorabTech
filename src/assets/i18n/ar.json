@@ -281,6 +281,8 @@
     "product-description": "وصف المنتج",
     "options-price": "سعر الخيارات",
     "order-now": "اطلب الان",
+    "whatsapp-inquiry": "استفسر عبر واتساب",
+    "whatsapp-message": "مرحبًا، أود الاستفسار عن سعر: {{name}}\n{{url}}",
     "product-details": "تفاصيل المنتج",
     "view-product": "عرض المنتج",
     "product-name": "اسم المنتج",

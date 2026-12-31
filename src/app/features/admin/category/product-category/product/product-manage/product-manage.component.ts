@@ -210,6 +210,7 @@ export class ProductManageComponent extends BaseManageComponent<
 
   private validateVariants(): boolean {
     this.variantErrors.clear();
+    if (this.variantRows.length === 0) return false;
     let valid = true;
     this.variantRows.forEach((v) => {
       const priceInvalid = v.price == null || isNaN(v.price) || v.price <= 0;

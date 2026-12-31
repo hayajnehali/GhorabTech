@@ -279,6 +279,8 @@
     "product-description": " Product Description",
     "options-price": "Options Price",
     "order-now": "Order Now",
+    "whatsapp-inquiry": "Ask via WhatsApp",
+    "whatsapp-message": "Hello, I would like to ask about the price of: {{name}}\n{{url}}",
     "product-details": "Product Details",
     "view-product": "View Product",
     "product-name": "Product Name",

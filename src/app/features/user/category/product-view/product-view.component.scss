@@ -11,3 +11,24 @@
 .fa-star:hover {
   color: #ffdb58; /* لون خفيف عند تمرير الماوس */
 }
+
+.btn-inquiry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-weight: 600;
+  background-color: #128c7e;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    background-color: #0f766e;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+  }
+}

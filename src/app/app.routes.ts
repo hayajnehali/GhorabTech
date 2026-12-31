@@ -78,7 +78,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)], // Initialize routing
+  imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' })], // Initialize routing
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

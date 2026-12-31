@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { BaseComponent } from '@core/base/base-component';
+import { phoneNumber } from '@core/model/social.config';
 import { CartItem } from '@models/cart-item';
 import { ProductResult } from '@models/product';
 import { ProductVariantResult } from '@models/product-variant';
@@ -46,6 +47,19 @@ export class ProductViewComponent extends BaseComponent implements OnInit {
           }
         }
       });
+  }
+
+  /** المنتج محمّل وما إله أي سعر مدخّل */
+  get hasNoPrice(): boolean {
+    return !!this.product.id && !this.product.variants?.length;
+  }
+
+  get inquiryUrl(): string {
+    const message = this.translate.instant('product.whatsapp-message', {
+      name: this.product.name?.local ?? '',
+      url: window.location.href,
+    });
+    return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
   }
 
   buildAttributeGroups(): void {

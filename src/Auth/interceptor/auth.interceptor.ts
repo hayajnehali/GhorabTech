@@ -19,7 +19,7 @@ export class Interceptor implements HttpInterceptor {
     req: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    const language = localStorage.getItem('language') || 'en';  
+    const language = localStorage.getItem('language') || 'ar';  
     const token = this.authService.getToken(); 
     const clonedRequest = req.clone({
       setHeaders: {
