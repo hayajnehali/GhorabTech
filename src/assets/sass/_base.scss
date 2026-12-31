@@ -333,7 +333,7 @@ input.ng-invalid.ng-touched {
 
 .error {
   color: #a90000;
-  font-size: x-small;
+  font-size: var(--fs-small);
 }
 .menu-icon {
   color: $primary-color;

@@ -506,3 +506,20 @@
 
  
 }
+
+// تقييم المنتج بالنجوم
+.product-view {
+  .fa-star {
+    color: #ccc; /* لون النجوم غير المختارة */
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .fa-star.checked {
+    color: #ffc107; /* اللون الذهبي للنجوم المختارة */
+  }
+
+  .fa-star:hover {
+    color: #ffdb58; /* لون خفيف عند تمرير الماوس */
+  }
+}

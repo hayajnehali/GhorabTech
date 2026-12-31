@@ -399,7 +399,16 @@
     "maxSize": "File {{name}} is larger than {{size}} MB",
     "invalidType": "File {{name}} is not an allowed image"
   },
+  "trust": {
+    "delivery-title": "Free same-day delivery",
+    "delivery-text": "On orders above 100 JOD",
+    "preview-title": "See your gift first",
+    "preview-text": "We send you a photo before delivery",
+    "payment-title": "Secure payment",
+    "payment-text": "All transactions are secure and encrypted"
+  },
   "slider": {
+    "shop-now": "Shop now",
     "add-slider": "Add Slider",
     "edit-slider": "Edit Slider",
     "slider-image": "The slideshow should contain only one image.",

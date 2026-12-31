@@ -403,7 +403,16 @@
     "maxSize": "الملف {{name}} أكبر من {{size}} ميغابايت",
     "invalidType": "الملف {{name}} ليس صورة مسموحة"
   },
+  "trust": {
+    "delivery-title": "توصيل مجاني بنفس اليوم",
+    "delivery-text": "للطلبات فوق 100 دينار",
+    "preview-title": "شاهد هديتك أولاً",
+    "preview-text": "نرسل لك صورتها قبل التوصيل",
+    "payment-title": "دفع آمن",
+    "payment-text": "جميع المعاملات آمنة ومشفرة"
+  },
   "slider": {
+    "shop-now": "تسوّق الآن",
     "add-slider": "إضافة شريط تمرير",
     "edit-slider": "تعديل شريط التمرير",
     "slider-image": "يجب أن يحتوي شريط الشرائح على صورة واحدة فقط",

@@ -1,3 +1,5 @@
+@use "variable" as *;
+
 // transition
 @mixin transition($args...) {
     -webkit-transition: $args;
@@ -5,4 +7,12 @@
     -ms-transition: $args;
     -o-transition: $args;
     transition: $args;
+}
+
+// شكل الكرت المشترك: خلفية بيضاء، إطار خفيف، زوايا وظل ناعم
+@mixin surface-card($radius: 18px) {
+  background: $white-color;
+  border: 1px solid $card-border;
+  border-radius: $radius;
+  box-shadow: $card-shadow;
 }

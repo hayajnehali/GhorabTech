@@ -210,11 +210,11 @@
       flex-shrink: 0;
       white-space: nowrap;
       padding: 0.25rem 0.55rem;
-      font-size: 0.72rem;
+      font-size: var(--fs-small);
       letter-spacing: 0.1px;
 
       i {
-        font-size: 0.68rem;
+        font-size: var(--fs-small);
       }
     }
   }
@@ -250,7 +250,7 @@
     }
 
     .sort-trigger__chevron {
-      font-size: 0.7rem;
+      font-size: var(--fs-small);
       color: V.$gray-500;
       transition: transform 0.3s ease;
     }
@@ -337,14 +337,14 @@
       justify-content: center;
       gap: 0.3rem;
       padding: 0.25rem 0.5rem;
-      font-size: 0.72rem;
+      font-size: var(--fs-small);
 
       i {
-        font-size: 0.68rem;
+        font-size: var(--fs-small);
       }
 
       .sort-trigger__chevron {
-        font-size: 0.6rem;
+        font-size: var(--fs-small);
       }
     }
 

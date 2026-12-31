@@ -264,3 +264,311 @@
     gap: 8px;
   }
 }
+
+// ===== سلايدر الصفحة الرئيسية =====
+app-slider-home {
+  .hero-slider {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .hero-swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide-bg img {
+    animation: kenBurns 8s ease-in-out forwards;
+  }
+
+  .slide-shape {
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .shape-1 {
+    width: min(400px, 50vw);
+    height: min(400px, 50vw);
+    background: radial-gradient(circle, rgba($accent-gold, 0.15), transparent 70%);
+    top: -10%;
+    inset-inline-end: -5%;
+    animation: floatShape 12s ease-in-out infinite;
+  }
+
+  .shape-2 {
+    width: min(300px, 40vw);
+    height: min(300px, 40vw);
+    background: radial-gradient(circle, rgba($primary-color, 0.2), transparent 70%);
+    bottom: -8%;
+    inset-inline-start: -3%;
+    animation: floatShape 15s ease-in-out infinite reverse;
+  }
+
+  .shape-3 {
+    width: min(180px, 25vw);
+    height: min(180px, 25vw);
+    background: radial-gradient(circle, rgba($accent-gold, 0.08), transparent 70%);
+    top: 40%;
+    inset-inline-start: 50%;
+    animation: floatShape 18s ease-in-out infinite 2s;
+  }
+
+  .slide-text-card {
+    max-width: 680px;
+    padding: 2.5rem 3rem;
+  }
+
+  // عناصر النص تبدأ مخفية وتتحرك فقط عندما تكون الشريحة فعّالة
+  // حتى تتكرر الحركة مع كل تنقل بين الشرائح
+  .slide-text-card,
+  .accent-line,
+  .slide-counter {
+    opacity: 0;
+  }
+
+  .hero-slide.swiper-slide-active .slide-text-card {
+    animation: fadeIn 0.6s ease 0.1s both;
+  }
+
+  .hero-slide.swiper-slide-active .accent-line {
+    animation: slideUp 0.8s ease 0.25s both;
+  }
+
+  .hero-slide.swiper-slide-active .slide-counter {
+    animation: fadeIn 0.8s ease 2.8s both;
+  }
+
+  // الحروف: تظهر حرفاً بعد حرف (تلاشٍ فقط لتحافظ على اتصال الحروف العربية)
+  .title-letter,
+  .desc-letter {
+    display: inline;
+    opacity: 0;
+  }
+
+  .hero-slide.swiper-slide-active .title-letter,
+  .hero-slide.swiper-slide-active .desc-letter {
+    animation: letterFade 0.45s ease forwards;
+  }
+
+  .accent-line {
+    width: 50px;
+    margin-bottom: 1.2rem;
+  }
+
+  .slide-title {
+    font-size: clamp(1.5rem, 1.1rem + 3vw, 4rem);
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 1rem;
+  }
+
+  .slide-desc {
+    font-size: clamp(0.9375rem, 0.85rem + 0.5vw, 1.375rem);
+    text-wrap: balance;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 992px) {
+    .slide-text-card {
+      padding: 2rem 1.5rem;
+    }
+
+    .slide-counter {
+      bottom: 24px;
+      inset-inline-end: 5%;
+    }
+
+    .shape-1,
+    .shape-2,
+    .shape-3 {
+      display: none;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .hero-slider {
+      height: auto;
+      aspect-ratio: 6 / 5;
+    }
+
+    .hero-swiper {
+      &::part(button-prev),
+      &::part(button-next) {
+        display: none;
+      }
+    }
+
+    .slide-text-card {
+      padding: 0.9rem 0.7rem;
+      border-radius: 13px;
+      max-width: 19rem;
+      background: rgba($white-color, 0.04);
+    }
+
+    .slide-badge {
+      font-size: 0.65rem;
+      padding: 3px 12px;
+    }
+
+    .accent-line {
+      width: 36px;
+      margin-bottom: 0.8rem;
+    }
+
+    .slide-title {
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-desc {
+      line-height: 1.5;
+    }
+
+    .slide-counter {
+      display: none;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      font-size: 0.95rem;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .hero-slider {
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .slide-text-card {
+      padding: 0.6rem 0.5rem;
+      border-radius: 11px;
+      max-width: 18rem;
+      background: rgba($white-color, 0.03);
+    }
+
+    .slide-badge {
+      font-size: 0.55rem;
+      padding: 2px 10px;
+      margin-bottom: 0.6rem;
+    }
+
+    .accent-line {
+      width: 28px;
+      margin-bottom: 0.6rem;
+    }
+
+    .social-link {
+      width: 32px;
+      height: 32px;
+      font-size: 0.85rem;
+    }
+  }
+
+  // من يفضّل تقليل الحركة يرى النص والصورة ثابتين
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide .title-letter,
+    .hero-slide .desc-letter {
+      opacity: 1;
+      animation: none !important;
+    }
+
+    .slide-shape,
+    .slide-bg img {
+      animation: none;
+    }
+  }
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes floatShape {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(20px, -20px) scale(1.05);
+  }
+  66% {
+    transform: translate(-10px, 15px) scale(0.95);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes letterFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// ===== هيرو المتجر: نص مقروء فوق أي صورة =====
+.hero-slider {
+  .slide-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba($white-color, 0.85),
+      rgba($white-color, 0.6) 40%,
+      transparent 70%
+    );
+
+    html[dir="rtl"] & {
+      background: linear-gradient(
+        to left,
+        rgba($white-color, 0.85),
+        rgba($white-color, 0.6) 40%,
+        transparent 70%
+      );
+    }
+  }
+
+  .slide-title,
+  .slide-desc,
+  .counter-num {
+    color: $gold-dark;
+  }
+
+  .counter-divider {
+    background: $gold-dark;
+  }
+
+  // الخط الذهبي فوق بداية العنوان مباشرة
+  .accent-line {
+    html[dir="rtl"] & {
+      margin-inline-start: 0;
+    }
+  }
+}

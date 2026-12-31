@@ -1,33 +1,26 @@
 <section class="reviews-section py-5 text-center">
   <div class="container">
     <!-- العنوان -->
-    <h3 class="section-title mb-3">
+    <h2 class="section-heading">
       {{ 'reviews-section.title' | translate }}
-    </h3>
+    </h2>
     <p class="section-subtitle mb-5">
       {{ 'reviews-section.subtitle' | translate }}
     </p>
 
     <!-- تقييمات -->
-    <div class="review-box mb-4 p-3 d-flex align-items-center shadow-sm rounded">
-      <img src="./assets/img/icon/facebook.svg" alt="Facebook" class="me-3" width="40" />
-      <div class="text-center w-100">
-        <h5 class="fw-bold mb-1">{{ 'reviews-section.fb.title' | translate }}</h5>
-        <div class="stars mb-1">
-          ⭐⭐⭐⭐⭐
-        </div>
-        <small>{{ 'reviews-section.fb.text' | translate }}</small>
+    <div class="reviews-grid">
+      <div class="review-box surface-card">
+        <img src="./assets/img/icon/facebook.svg" alt="Facebook" width="44" height="44" />
+        <h5>{{ 'reviews-section.fb.title' | translate }}</h5>
+        <div class="stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
+        <p>{{ 'reviews-section.fb.text' | translate }}</p>
       </div>
-    </div>
-
-    <div class="review-box mb-4 p-3 d-flex align-items-center shadow-sm rounded">
-      <img src="./assets/img/icon/download.svg" alt="Google" class="me-3" width="40" />
-      <div class="text-center w-100">
-        <h5 class="fw-bold mb-1">{{ 'reviews-section.google.title' | translate }}</h5>
-        <div class="stars mb-1">
-          ⭐⭐⭐⭐⭐
-        </div>
-        <small>{{ 'reviews-section.google.text' | translate }}</small>
+      <div class="review-box surface-card">
+        <img src="./assets/img/icon/download.svg" alt="Google" width="44" height="44" />
+        <h5>{{ 'reviews-section.google.title' | translate }}</h5>
+        <div class="stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
+        <p>{{ 'reviews-section.google.text' | translate }}</p>
       </div>
     </div>
 

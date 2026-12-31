@@ -25,6 +25,12 @@ export class SliderHomeComponent extends BaseListComponent<
   protected document = inject(DOCUMENT); 
   currentIndex = 1;
 
+  shopNow(): void {
+    this.document
+      .querySelector('app-product-collection-section')
+      ?.scrollIntoView({ block: 'start' });
+  }
+
   onSlideChange(event: Event) {
     const swiperEl = event.target as any;
     if (swiperEl?.swiper) {

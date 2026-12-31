@@ -252,27 +252,29 @@
                     }
                   </button>
 
-                  <div class="social-login-divider mt-4 d-flex align-items-center gap-2">
-                    <span class="flex-grow-1"></span>
-                    <span class="social-login-divider-text">
-                      {{ "general.or" | translate }}
-                    </span>
-                    <span class="flex-grow-1"></span>
-                  </div>
+                  @if (socialLinks.length > 0) {
+                    <div class="social-login-divider mt-4 d-flex align-items-center gap-2">
+                      <span class="flex-grow-1"></span>
+                      <span class="social-login-divider-text">
+                        {{ "general.or" | translate }}
+                      </span>
+                      <span class="flex-grow-1"></span>
+                    </div>
 
-                  <div class="social-login-icons mt-3 d-flex justify-content-center gap-3">
-                    @for (link of socialLinks; track link.platform) {
-                      <a
-                        class="social-login-icon"
-                        [href]="link.url"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        [attr.aria-label]="link.platform"
-                      >
-                        <i [class]="link.icon"></i>
-                      </a>
-                    }
-                  </div>
+                    <div class="social-login-icons mt-3 d-flex justify-content-center gap-3">
+                      @for (link of socialLinks; track link.platform) {
+                        <a
+                          class="social-login-icon"
+                          [href]="link.url"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          [attr.aria-label]="link.platform"
+                        >
+                          <i [class]="link.icon"></i>
+                        </a>
+                      }
+                    </div>
+                  }
                 </div>
               </div>
             </form>
