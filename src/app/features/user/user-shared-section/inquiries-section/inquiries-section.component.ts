@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { SOCIAL_LINKS, SocialLink } from '@core/model/social.config';
+import { phoneNumber, SOCIAL_LINKS, SocialLink } from '@core/model/social.config';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
@@ -11,4 +11,6 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class InquiriesSectionComponent {
   links: SocialLink[]  = SOCIAL_LINKS;
+  phoneUrl = `tel:+${phoneNumber}`;
+  whatsappUrl = `https://wa.me/${phoneNumber}`;
 }

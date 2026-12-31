@@ -22,6 +22,40 @@
   animation: kenBurns 8s ease-in-out forwards;
 }
 
+// ذهبي أغمق وتدرّج أبيض خفيف حتى يبقى النص مقروءاً فوق أي صورة
+$hero-text: #8a6d1d;
+
+.slide-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba($white-color, 0.85),
+    rgba($white-color, 0.6) 40%,
+    transparent 70%
+  );
+
+  html[dir="rtl"] & {
+    background: linear-gradient(
+      to left,
+      rgba($white-color, 0.85),
+      rgba($white-color, 0.6) 40%,
+      transparent 70%
+    );
+  }
+}
+
+.slide-title,
+.slide-desc,
+.counter-num {
+  color: $hero-text;
+}
+
+.counter-divider {
+  background: $hero-text;
+}
+
 .slide-shape {
   position: absolute;
   z-index: 1;
@@ -65,8 +99,7 @@
 // حتى تتكرر الحركة مع كل تنقل بين الشرائح
 .slide-text-card,
 .accent-line,
-.slide-counter,
-.slide-social {
+.slide-counter {
   opacity: 0;
 }
 
@@ -76,10 +109,6 @@
 
 .hero-slide.swiper-slide-active .accent-line {
   animation: slideUp 0.8s ease 0.25s both;
-}
-
-.hero-slide.swiper-slide-active .slide-social {
-  animation: fadeIn 0.8s ease 2.6s both;
 }
 
 .hero-slide.swiper-slide-active .slide-counter {

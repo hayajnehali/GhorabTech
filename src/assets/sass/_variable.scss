@@ -16,9 +16,11 @@ $border-1: #e1e1e1;
 $accent-gold: #d4af37; // لون ذهبي خافت للأسعار
 $gradient-bg: linear-gradient(135deg, $white-color 0%, #f0f2f5 100%);
 
-$fm-unna: "Unna", serif;
-$fm-nunito: "Nunito Sans", sans-serif;
-$fm-serif: "serif";
+// الإنجليزي بخط Nunito Sans، والعربي بخط Tajawal
+$fm-base: "Nunito Sans", "Tajawal", sans-serif;
+$fm-unna: $fm-base;
+$fm-nunito: $fm-base;
+$fm-serif: $fm-base;
 $hover-scale: 1.05;
 $line-color: #ddd;
 

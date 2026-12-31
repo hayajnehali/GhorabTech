@@ -11,6 +11,7 @@ import { environment } from '@shared/environment/environment';
 })
 export class FooterComponent {
   language=environment.language_KEY
+  currentYear = new Date().getFullYear();
   currentLang =localStorage.getItem(this.language) || 'ar';
   constructor(private translate: TranslateService, private router: Router) {}
   switchLanguage(language: string) {

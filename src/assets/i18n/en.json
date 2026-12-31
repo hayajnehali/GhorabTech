@@ -260,7 +260,7 @@
     "faqs": "FAQS",
     "about": "ABOUT US",
     "contact": "CONTACT US",
-    "copyright": "Copyright 2025 @Rusul.me",
+    "copyright": "Rusul. All rights reserved",
     "arabic": "العربية",
     "english": "English"
   },
@@ -301,6 +301,10 @@
     "select-variant": "Select Variant"
   },
   "cart": {
+    "empty-title": "Your cart is empty",
+    "empty-text": "Add products to your cart, then come back to complete your order.",
+    "increase-quantity": "Increase quantity",
+    "decrease-quantity": "Decrease quantity",
     "review-your-cart": "Review Your Cart",
     "checkout": "Checkout",
     "discover-more-products": "Discover More Products",

@@ -28,12 +28,21 @@
   --lh-body: 1.6;
 
   // ---- Font families ----
-  --ff-heading: sans-serif;
-  --ff-body: "Tajawal", sans-serif;
+  --ff-heading: "Nunito Sans", "Tajawal", sans-serif;
+  --ff-body: "Nunito Sans", "Tajawal", sans-serif;
 
   // ---- Dashboard KPI Cards ----
   --fs-card-label: clamp(0.75rem, 0.8vw, 0.875rem); // 12px -> 14px
   --fs-card-value: clamp(1.5rem, 2vw, 2.25rem); // 24px -> 36px
+}
+
+// Angular Material reads its fonts from these tokens (Roboto by default)
+:root {
+  @each $role in display, headline, title, body, label {
+    @each $size in small, medium, large {
+      --mat-sys-#{$role}-#{$size}-font: var(--ff-body);
+    }
+  }
 }
 
 // ===== Element Defaults =====

@@ -18,8 +18,7 @@
           color: $primary-color;
           text-transform: capitalize;
           font:
-            400 1rem / 1.5rem Roboto,
-            sans-serif;
+            400 1rem / 1.5rem $fm-base;
           font-weight: 500;
         }
       }
@@ -50,8 +49,7 @@
                 color: $primary-color;
                 text-transform: capitalize;
                 font:
-                  400 1rem / 1.5rem Roboto,
-                  sans-serif;
+                  400 1rem / 1.5rem $fm-base;
               }
 
               h5 {

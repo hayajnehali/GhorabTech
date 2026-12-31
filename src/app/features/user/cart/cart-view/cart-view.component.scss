@@ -118,3 +118,110 @@ input[type="text"] {
     transform: translateY(0);
   }
 }
+
+
+// السلة الفاضية
+.empty-cart {
+  padding: 3rem 1rem;
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1rem;
+    font-size: 56px;
+    color: $secondary-color;
+  }
+}
+
+.cart-items-table .qtybtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+
+  &:hover {
+    background: $background;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+  }
+}
+
+.cart-items-table tbody td.quantity__item .pro-qty-2 {
+  width: 128px;
+  padding: 2px;
+}
+
+// على الموبايل كل منتج يظهر ككرت بدل جدول أعرض من الشاشة
+@media (max-width: 767.98px) {
+  .cart-items-table {
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      grid-template-areas:
+        "image name name"
+        "image details details"
+        "image unit unit"
+        "quantity quantity subtotal";
+      column-gap: 1rem;
+      row-gap: 0.25rem;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    tbody td.product__cart__item,
+    tbody td.quantity__item,
+    tbody td.cart__price {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+
+    td:nth-child(1) {
+      grid-area: image;
+      align-self: start;
+    }
+
+    td:nth-child(2) {
+      grid-area: name;
+    }
+
+    td:nth-child(3) {
+      grid-area: details;
+    }
+
+    td.cart__unit-price {
+      grid-area: unit;
+      font-weight: 400;
+    }
+
+    td.quantity__item {
+      grid-area: quantity;
+      margin-top: 0.75rem;
+
+      .quantity {
+        justify-content: flex-start;
+      }
+    }
+
+    td.cart__subtotal {
+      grid-area: subtotal;
+      margin-top: 0.75rem;
+      white-space: nowrap;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+}

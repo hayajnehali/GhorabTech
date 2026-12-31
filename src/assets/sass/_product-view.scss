@@ -96,6 +96,62 @@
       }
     }
 
+    .product-name {
+      margin: 0 0 1rem;
+      font-size: var(--fs-h3);
+    }
+
+    .current-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+
+      &__now {
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: $primary-color;
+      }
+
+      &__old {
+        font-size: 1rem;
+        color: $gray-600;
+        text-decoration: line-through;
+      }
+    }
+
+    .quantity-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid $gray-400;
+      border-radius: 8px;
+
+      button {
+        width: 44px;
+        height: 44px;
+        font-size: 1.25rem;
+        color: $primary-color;
+        background: transparent;
+        border: 0;
+        border-radius: 8px;
+
+        &:hover {
+          background: $background;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $primary-color;
+        }
+      }
+
+      span {
+        min-width: 40px;
+        text-align: center;
+      }
+    }
+
     .customization {
       .customization-item {
         .item-title {
@@ -163,18 +219,18 @@
         line-height: 1.2;
 
         &:hover:not(:disabled) {
-          border-color: $warning-color;
-          color: $warning-color;
+          border-color: $primary-color;
+          color: $primary-color;
           background: $bg-light-blue;
         }
 
         &--selected {
-          border-color: $warning-color;
-          background: $warning-color;
+          border-color: $primary-color;
+          background: $primary-color;
           color: $white-color;
 
-          &:hover {
-            background: $blue-primary-hover;
+          &:hover:not(:disabled) {
+            background: $primary-color;
             color: $white-color;
           }
         }

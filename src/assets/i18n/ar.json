@@ -100,7 +100,7 @@
     "active": "نشط",
     "inactive": "غير نشط",
     "reset": "إعادة ضبط",
-    "quantity": "ألكمية",
+    "quantity": "الكمية",
     "stock": "المخزون",
     "available": "الكمية المتاحة",
     "number-sales": "عدد المبيعات",
@@ -262,7 +262,7 @@
     "faqs": "الأسئلة الشائعة",
     "about": "من نحن",
     "contact": "اتصل بنا",
-    "copyright": "Copyright 2025 @Rusul.me",
+    "copyright": "رُسُل. جميع الحقوق محفوظة",
     "arabic": "العربية",
     "english": "English"
   },
@@ -303,6 +303,10 @@
     "select-variant": "اختر المتغير"
   },
   "cart": {
+    "empty-title": "سلتك فاضية",
+    "empty-text": "أضف منتجات إلى السلة وارجع لإكمال طلبك.",
+    "increase-quantity": "زيادة الكمية",
+    "decrease-quantity": "تقليل الكمية",
     "review-your-cart": "مراجعة سلة التسوق الخاصة بك",
     "checkout": "ادفع",
     "discover-more-products": "اكتشف المزيد من المنتجات",

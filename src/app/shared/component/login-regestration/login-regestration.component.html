@@ -180,7 +180,9 @@
             >}
           </button>
 
+          @if (links.length > 0) {
           <p class="social-text">Or Sign up with social platforms</p>
+          }
           <div class="social-media">
             @for (item of links; track $index) {
             <a [href]="item.url" target="_blank" class="social-icon"
