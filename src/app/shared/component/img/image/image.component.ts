@@ -15,5 +15,6 @@ export class ImageComponent {
   @Input('name') name: string = 'viewImage';
   @Input() width: number = 100; // نسبة مئوية
   @Input() height: number = 100; // نسبة مئوية
+  @Input() loading: 'lazy' | 'eager' = 'lazy'; // eager لأول صورة ظاهرة بالصفحة
   url = environment.assetsUrl;
 }

@@ -97,6 +97,7 @@
             name="images"
             required
             [aspectRatio]="16 / 9"
+            [maxWidth]="1920"
             #images="ngModel"
             [(ngModel)]="entity.images"
           ></app-multi-image-upload>

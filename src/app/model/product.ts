@@ -19,7 +19,7 @@ export class Product extends ModelBase {
 export class ProductResult extends ModelBase {
   productId: number | undefined;
   name: LocalizedString = new LocalizedString();
-  productCategoryId?: number;
+  productCategoryId?: string;
   description: LocalizedString = new LocalizedString();
   productImages: ProductImage[] = [];
   productCategory: ProductCategoryResult = new ProductCategoryResult();

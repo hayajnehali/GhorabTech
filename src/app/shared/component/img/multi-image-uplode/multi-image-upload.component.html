@@ -73,7 +73,10 @@
           [maintainAspectRatio]="true"
           [aspectRatio]="aspectRatio"
           [roundCropper]="false"
-          format="png"
+          format="webp"
+          [imageQuality]="85"
+          [resizeToWidth]="maxWidth"
+          [onlyScaleDown]="true"
           (imageCropped)="onImageCropped($event)"
         ></image-cropper>
       </div>
