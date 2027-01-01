@@ -5,6 +5,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppComponent } from './app.component';
+import { versionQuery } from '@core/new-version';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { BrowserModule } from '@angular/platform-browser';
 import { SharedModule } from './shared/shared.module';
@@ -26,7 +27,7 @@ import { environment } from '@shared/environment/environment';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { PaginatorIntlService } from '@shared/services/paginator-intl.service';
 export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+  return new TranslateHttpLoader(http, './assets/i18n/', `.json${versionQuery()}`);
 }
 export function initAuth(authService: AuthService) {
   return () => authService.init();

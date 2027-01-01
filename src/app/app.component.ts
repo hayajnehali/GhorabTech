@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { environment } from '@shared/environment/environment';
+import { openNewVersionOnMissingFile } from '@core/new-version';
 import { SpinnerService } from '@shared/services/spinner.service';
 
 @Component({
@@ -22,7 +23,9 @@ export class AppComponent {
   spinnerService = inject(SpinnerService);
   constructor(
     private translate: TranslateService, 
-  ) {}
+  ) {
+    openNewVersionOnMissingFile();
+  }
   ngOnInit() {
     const storedLanguage = localStorage.getItem(this.language);
     if (storedLanguage) {

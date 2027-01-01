@@ -4,6 +4,34 @@
 <head>
     <base href="/">
     <meta charset="UTF-8">
+    <script>
+        // كل نشر يحذف ملفات النسخة السابقة. إذا كانت الصفحة المحفوظة في المتصفح تطلب ملفاً محذوفاً،
+        // تُحمّل النسخة الجديدة بدل صفحة بيضاء. مرة واحدة فقط كل 30 ثانية حتى لا تتكرر بلا نهاية.
+        window.loadNewVersion = function (url) {
+            var key = 'newVersionLoadedAt';
+            var target = url || location.href;
+            try {
+                if (Date.now() - Number(sessionStorage.getItem(key)) < 30000) return;
+                sessionStorage.setItem(key, String(Date.now()));
+            } catch (e) {
+                return;
+            }
+            fetch(target, { cache: 'reload' }).then(
+                function () {
+                    if (target === location.href) location.reload();
+                    else location.assign(target);
+                },
+                function () {
+                    sessionStorage.removeItem(key); // لا يوجد إنترنت: تبقى الصفحة كما هي
+                }
+            );
+        };
+        window.addEventListener('error', function (event) {
+            var element = event.target;
+            var file = element && (element.tagName === 'SCRIPT' ? element.src : element.tagName === 'LINK' ? element.href : '');
+            if (file && file.indexOf(document.baseURI) === 0) window.loadNewVersion();
+        }, true);
+    </script>
     <meta name="description" content="رُسُل لتوصيل الورود والهدايا في الأردن. باقات ورد طبيعي، عطور، وهدايا لكل المناسبات مع توصيل لجميع أنحاء الأردن.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
