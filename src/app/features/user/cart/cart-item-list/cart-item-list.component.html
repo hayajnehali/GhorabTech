@@ -64,6 +64,8 @@
       <div class="mt-4">
         <mat-paginator
           [length]="totalNumberOf"
+          [pageSize]="filter.pageSize"
+          [pageIndex]="filter.pageIndex - 1"
           (page)="onPageChange($event)"
           [pageSizeOptions]="pageSizeOptions"
           showFirstLastButtons

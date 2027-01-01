@@ -5,6 +5,7 @@ import { ProductService } from '@shared/services/product.service';
 import { BaseManageComponent } from '@core/base/base-manage-component';
 import { KeyAttributeService } from '@shared/services/key-attribute.service';
 import { KeyAttributeFilter, KeyAttributeResult } from '@models/key-attribute';
+import { ALL_ITEMS } from '@models/filter-base';
 import {
   ProductVariantDto,
   ProductVariantAttributeDto,
@@ -130,7 +131,7 @@ export class ProductManageComponent extends BaseManageComponent<
   private loadData(productId: string): void {
     this.subscribe(
       forkJoin({
-        attributes: this.keyAttributeService.getAll(new KeyAttributeFilter()),
+        attributes: this.keyAttributeService.getAll(this.allAttributesFilter()),
         product: this.productService.getById(productId),
       }).subscribe(({ attributes, product }) => {
         this.keyAttributeList = attributes.items ?? [];
@@ -141,10 +142,16 @@ export class ProductManageComponent extends BaseManageComponent<
     );
   }
 
+  private allAttributesFilter(): KeyAttributeFilter {
+    const filter = new KeyAttributeFilter();
+    filter.pageSize = ALL_ITEMS;
+    return filter;
+  }
+
   private loadKeyAttributes(): void {
     this.subscribe(
       this.keyAttributeService
-        .getAll(new KeyAttributeFilter())
+        .getAll(this.allAttributesFilter())
         .subscribe((result) => {
           this.keyAttributeList = result.items ?? [];
         })
