@@ -1,12 +1,14 @@
 import { Component, inject, ViewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatSidenav } from '@angular/material/sidenav';
 import { NavigationEnd, Router } from '@angular/router';
+import { CartService } from '@shared/services/cart.service';
 import { ResponsiveService } from '@shared/services/responsive.service';
-import { filter, map, startWith } from 'rxjs';
+import { filter, map, startWith, timer } from 'rxjs';
 import { routesAdmin } from '../../admin-routing.module';
 
 const COLLAPSED_KEY = 'adminMenuCollapsed';
+const NEW_ORDERS_EVERY_MS = 60_000;
 
 @Component({
   selector: 'app-admin-layout',
@@ -22,6 +24,8 @@ export class AdminLayOutComponent {
   isCollapsed = localStorage.getItem(COLLAPSED_KEY) === 'true';
   responsiveService = inject(ResponsiveService);
   private router = inject(Router);
+  private cartService = inject(CartService);
+  newOrders = this.cartService.newOrders;
 
   sectionTitle = toSignal(
     this.router.events.pipe(
@@ -31,6 +35,15 @@ export class AdminLayOutComponent {
     ),
     { initialValue: 'dashboard.dashboard' }
   );
+
+  constructor() {
+    timer(0, NEW_ORDERS_EVERY_MS)
+      .pipe(
+        filter(() => !document.hidden),
+        takeUntilDestroyed()
+      )
+      .subscribe(() => this.cartService.refreshNewOrders());
+  }
 
   private findSectionTitle(): string {
     const section = this.router.url.split(/[/?#]/)[2];

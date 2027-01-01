@@ -263,6 +263,26 @@ app-admin-layout {
     min-height: 100vh;
   }
 
+  .menu-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    margin-inline-start: auto;
+    padding-inline: 6px;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: $primary-color;
+    background: $warning-color;
+    border-radius: 999px;
+  }
+
+  .collapsed .menu-badge {
+    position: absolute;
+    top: 2px;
+    inset-inline-end: 4px;
+  }
+
   .admin-topbar {
     position: sticky;
     top: 0;

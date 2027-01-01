@@ -150,7 +150,7 @@
             <div class="image-container">
               @if (product.productImages[0]?.guidName) {
                 <app-image
-                  [src]="product.productImages[0].guidName"
+                  [src]="product.productImages[0]?.guidName"
                   class="main-img"
                   [alt]="product.name.local"
                 ></app-image>

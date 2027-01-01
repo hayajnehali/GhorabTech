@@ -166,8 +166,12 @@
                   placeholder="{{ 'general.email' | translate }}"
                   [(ngModel)]="cart.cartowner.email"
                   #cartownerEmail="ngModel"
-                  required
+                  email
+                  aria-describedby="emailHint"
                 />
+                <small id="emailHint" class="field-hint">{{
+                  "cart.email-hint" | translate
+                }}</small>
                 <app-form-error [control]="cartownerEmail"></app-form-error>
               </div>
               <!-- Phone Number -->
@@ -354,7 +358,7 @@
                     <td class="product__cart__item">
                       <div class="product__cart__item__pic">
                         <app-image
-                          [src]="cartItem.product.productImages[0].guidName"
+                          [src]="cartItem.product.productImages[0]?.guidName"
                           alt="product image"
                         ></app-image>
                       </div>
@@ -529,7 +533,11 @@
         </div>
         <!-- Checkout -->
         <div class="text-center">
-          <button type="submit" class="btn btn-primary px-5 py-2 w-100">
+          <button
+            type="submit"
+            class="btn btn-primary px-5 py-2 w-100"
+            [disabled]="submitting"
+          >
             {{ "cart.checkout" | translate }}
           </button>
         </div>

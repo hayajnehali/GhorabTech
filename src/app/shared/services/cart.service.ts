@@ -1,10 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { environment } from '@shared/environment/environment';
 import { LocalStorageService } from './local-storage-service.service';
 import { Cart, CartFilter, CartResult } from '@models/cart';
 import { CartItem } from '@models/cart-item';
 import { ServiceBase } from './base.service';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
+import { OrderSummary } from '@models/order-summary';
+import { SKIP_SPINNER } from './spinner.service';
 import { apiName } from '@shared/Enum/api-name';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { CartStatus, OrderExitStatus } from '@shared/Enum/cart-enum';
@@ -16,6 +18,9 @@ import { PagedResult } from '@models/results/search-filter';
 })
 export class CartService extends ServiceBase<Cart, CartResult, CartFilter> {
   private readonly CART_KEY = environment.CART_KEY;
+  private readonly CHECKOUT_KEY = 'checkoutOrder';
+  /** طلبات بانتظار مراجعة المتجر، لعدّاد لوحة الأدمن */
+  newOrders = signal(0);
   private cartTotal = new BehaviorSubject<number>(0);
   cartTotal$ = this.cartTotal.asObservable();
 
@@ -153,5 +158,47 @@ export class CartService extends ServiceBase<Cart, CartResult, CartFilter> {
         params,
       }
     );
+  }
+
+  /** السلة تبقى حتى يتأكد الدفع، فنتذكر أي طلب يخصها */
+  startCheckout(orderId: string): void {
+    this.storage.set(this.CHECKOUT_KEY, orderId);
+  }
+
+  /** طلب خرج الزبون منه إلى صفحة الدفع ولم نعرف نتيجته */
+  get openCheckout(): string | null {
+    return this.storage.get<string>(this.CHECKOUT_KEY);
+  }
+
+  /** فتح رابط طلب قديم لا يمسح سلة جديدة */
+  finishCheckout(orderId: string): void {
+    if (this.storage.get<string>(this.CHECKOUT_KEY) !== orderId) return;
+    this.storage.remove(this.CHECKOUT_KEY);
+    this.clearCart();
+  }
+
+  getSummary(id: string, inBackground = false): Observable<Result<OrderSummary>> {
+    return this.http.get<Result<OrderSummary>>(
+      `${this.baseUrl}/order-summary/${id}`,
+      { context: new HttpContext().set(SKIP_SPINNER, inBackground) }
+    );
+  }
+
+  cancelPayment(id: string): Observable<Result<void>> {
+    return this.http.post<Result<void>>(
+      `${this.baseUrl}/cancel-payment/${id}`,
+      {}
+    );
+  }
+
+  refreshNewOrders(): void {
+    this.http
+      .get<Result<number>>(`${this.baseUrl}/new-orders-count`, {
+        context: new HttpContext().set(SKIP_SPINNER, true),
+      })
+      .subscribe({
+        next: (res) => this.newOrders.set(res.data ?? 0),
+        error: () => {}, // العدّاد إضافة، وفشله لا يوقف الصفحة
+      });
   }
 }

@@ -13,6 +13,8 @@
   <span class="admin-topbar__title">{{ title() | translate }}</span>
   <a
     routerLink="/user"
+    [queryParams]="{ view: 'store' }"
+    target="_blank"
     class="btn btn-secondary admin-topbar__store"
     [attr.aria-label]="'general.view-store' | translate"
   >

@@ -371,11 +371,14 @@
     "orders": "Orders",
     "manage-orders": "Customer orders with payment and delivery status",
     "customer": "Customer",
-    "search-orders": "Search by name, phone or email...",
+    "search-orders": "Search by order number, name, phone or email...",
     "order-details": "Order details",
     "update-order-status": "Update payment and delivery status",
     "choose-delivery-date": "Choose delivery date",
-    "delivery-information": "Delivery information"
+    "delivery-information": "Delivery information",
+    "email-hint": "Optional, so we can send you the order details.",
+    "out-of-stock": "There is not enough stock of \"{{name}}\". Change the quantity and try again.",
+    "new-orders": "{{n}} new orders"
   },
   "keyAttribute": {
     "key-attribute": "Key Attribute",
@@ -631,5 +634,37 @@
     "range": "{{from}} - {{to}} of {{total}}"
   },
   "nameAr": "Arabic name",
-  "nameEn": "English name"
+  "nameEn": "English name",
+  "order": {
+    "number": "Order number:",
+    "paid": "Payment received, thank you",
+    "paid-text": "We have your order and started preparing it.",
+    "received": "We received your order",
+    "transfer-text": "One step left: transfer the amount with CliQ and send us the receipt so we can confirm your order.",
+    "confirming": "Confirming your payment",
+    "confirming-text": "This takes a few moments, please keep this page open.",
+    "confirming-late": "We have not received the payment confirmation yet. Refresh in a moment, and do not pay again.",
+    "unpaid": "Payment not completed",
+    "unpaid-text": "This order is not paid and will not be prepared. Go back to your cart to order again.",
+    "back-to-cart": "Back to cart",
+    "cancelled": "Order cancelled",
+    "cancelled-text": "If you have a question, contact us on WhatsApp with your order number.",
+    "transfer-title": "Transfer details",
+    "cliq-id": "CliQ ID",
+    "cliq-name": "Recipient name",
+    "amount": "Amount",
+    "copy": "Copy",
+    "copied": "Copied",
+    "send-receipt": "Send the receipt on WhatsApp",
+    "items": "Order details",
+    "save": "Save the order on WhatsApp",
+    "receipt-message": "Hello, this is the transfer receipt for order #{{number}}, {{total}} JOD.",
+    "save-message": "My Rusul order #{{number}}, total {{total}} JOD.\n{{url}}",
+    "not-found": "We could not find this order",
+    "not-found-text": "Check the link, or contact us on WhatsApp.",
+    "ask-cliq-id": "Contact us on WhatsApp and we will send you the transfer details.",
+    "contact-text": "One step left: contact us on WhatsApp to complete the payment and confirm your order.",
+    "ask-on-whatsapp": "Contact us to complete the payment",
+    "ask-message": "Hello, I want to complete the CliQ payment for order #{{number}}, {{total}} JOD."
+  }
 }

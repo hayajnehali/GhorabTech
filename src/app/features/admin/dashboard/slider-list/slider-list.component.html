@@ -32,7 +32,7 @@
       @for (slideItem of dataSource.data; track $index) {
       <swiper-slide class="hero-slide">
         <div class="slide-bg">
-          <app-image [src]="slideItem.images[0].guidName" [flipImage]="flipImage"></app-image>
+          <app-image [src]="slideItem.images[0]?.guidName" [flipImage]="flipImage"></app-image>
         </div>
         <div class="slide-overlay"></div>
 

@@ -19,6 +19,15 @@ export class NotificationService {
 
   showError(error: HttpErrorResponse) {
     const body = error.error;
+    if (body?.error?.code === 'OutOfStock') {
+      this.showWarning(
+        this.translate.instant('cart.out-of-stock', {
+          name: body.error.description,
+        }),
+        this.translate.instant('validation.warning')
+      );
+      return;
+    }
     if (body && typeof body === 'object' && body.isSuccess === false && body.error?.code) {
       this.toastr.error(
         body.error.description ?? body.error.code,

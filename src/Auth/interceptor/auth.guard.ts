@@ -2,6 +2,8 @@ import { inject } from '@angular/core';
 import { CanActivateChildFn, CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '@shared/services/auth.service';
 
+const VIEW_STORE_KEY = 'adminViewsStore';
+
 export const authChildGuard: CanActivateChildFn = (route, state) => {
   const router = inject(Router);
   const authService = inject(AuthService);
@@ -26,7 +28,12 @@ export const authChildGuard: CanActivateChildFn = (route, state) => {
   }
 
   // منع الإدمن من دخول صفحات المستخدم العادي العامة أو المحمية
-  if (token && authService.isAdmin() && state.url.startsWith('/user')) {
+  // إلا إذا فتح المتجر من زر "عرض المتجر"، ويبقى ذلك في نفس التبويب فقط
+  if (route.queryParams['view'] === 'store') {
+    sessionStorage.setItem(VIEW_STORE_KEY, 'true');
+  }
+  const viewsStore = sessionStorage.getItem(VIEW_STORE_KEY) === 'true';
+  if (token && authService.isAdmin() && !viewsStore && state.url.startsWith('/user')) {
     router.navigate(['/admin/dashboard']);
     return false;
   }

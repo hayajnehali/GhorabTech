@@ -17,6 +17,13 @@
                 <span class="link-label">{{
                   r.data?.["label"] ?? "" | translate
                 }}</span>
+                @if (r.path === "cart" && newOrders() > 0) {
+                  <span
+                    class="menu-badge"
+                    [attr.aria-label]="'cart.new-orders' | translate: { n: newOrders() }"
+                    >{{ newOrders() }}</span
+                  >
+                }
               </span>
             </li>
           }
@@ -70,6 +77,13 @@
                 <span class="menu-label">{{
                   r.data?.["label"] ?? "" | translate
                 }}</span>
+              }
+              @if (r.path === "cart" && newOrders() > 0) {
+                <span
+                  class="menu-badge"
+                  [attr.aria-label]="'cart.new-orders' | translate: { n: newOrders() }"
+                  >{{ newOrders() }}</span
+                >
               }
             </div>
           </a>

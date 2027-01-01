@@ -49,6 +49,7 @@ export class CartItemListComponent extends BaseListComponent<
           if (res.isSuccess && res.data) {
             this.cart.orderExitStatus = res.data.orderExitStatus;
             this.cart.paymentStatus = res.data.paymentStatus;
+            this.cartService.refreshNewOrders();
           }
         },
         complete: () => {
