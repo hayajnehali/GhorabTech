@@ -1,78 +1,56 @@
-<div class="container">
-  <h3 class="text-titel">{{ "cart.cart-list" | translate }}</h3>
+<div class="customer-order-items">
+  <div class="customer-order-items__head">
+    <h2>{{ "cart.order-details" | translate }}</h2>
+    <button
+      type="button"
+      class="icon-button"
+      [attr.aria-label]="'general.close' | translate"
+      (click)="dialogRef.close()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
   @if (hasData) {
-    <div class="table-responsive cart-table">
-      <table mat-table [dataSource]="dataSource" class="table">
-        <ng-container matColumnDef="img">
-          <th mat-header-cell *matHeaderCellDef>
-            {{ "general.image" | translate }}
-          </th>
-          <td mat-cell *matCellDef="let element">
-            <div class="table__img">
-              <app-image
-                [src]="element.product.productImages?.[0]?.guidName"
-              ></app-image>
-            </div>
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="product-name">
-          <th mat-header-cell *matHeaderCellDef>
-            {{ "product.product-name" | translate }}
-          </th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.product.name.local }}
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="quantity">
-          <th mat-header-cell *matHeaderCellDef>
-            {{ "general.quantity" | translate }}
-          </th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.quantity }}
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="total">
-          <th mat-header-cell *matHeaderCellDef>
-            {{ "general.total" | translate }}
-          </th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.total }}
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="details">
-          <th mat-header-cell *matHeaderCellDef>
-            {{ "general.details" | translate }}
-          </th>
-          <td mat-cell *matCellDef="let element">
-            <div class="table__details">
-              @if (element.productVariant?.attributes) {
-                @for (attr of element.productVariant!.attributes; track $index) {
-                  <small class="m-1">
+    <search-page
+      [disableSearchContainer]="true"
+      [(pagedResult)]="dataEntity"
+      [filter]="filter"
+      (pageChange)="onPageChange($event)"
+    >
+      <grid-result-body>
+        <grid-column label="product.product-name" field="product">
+          <ng-template let-data>
+            <div class="cell-product">
+              <span class="cell-product__image">
+                <app-image
+                  [src]="data.product?.productImages?.[0]?.guidName"
+                  [alt]="data.product?.name?.local"
+                ></app-image>
+              </span>
+              <span class="cell-stack">
+                <strong>{{ data.product?.name?.local }}</strong>
+                @for (attr of data.productVariant?.attributes; track $index) {
+                  <span class="cell-sub">
                     {{ attr.keyAttributeName?.local }}: {{ attr.value?.local }}
-                  </small>
-                  <hr class="m-0" style="width: 50px;" />
+                  </span>
                 }
-              }
+              </span>
             </div>
-          </td>
-        </ng-container>
-
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-      </table>
-
-      <div class="mt-4">
-        <mat-paginator
-          [length]="totalNumberOf"
-          [pageSize]="filter.pageSize"
-          [pageIndex]="filter.pageIndex - 1"
-          (page)="onPageChange($event)"
-          [pageSizeOptions]="pageSizeOptions"
-          showFirstLastButtons
-        ></mat-paginator>
-      </div>
-    </div>
-  } @else {
+          </ng-template>
+        </grid-column>
+        <grid-column label="general.quantity" field="quantity"></grid-column>
+        <grid-column label="general.total" field="total">
+          <ng-template let-data>
+            <strong class="cell-amount">
+              {{ data.total | number: "1.0-2" }}
+              {{ "general.currency-short" | translate }}
+            </strong>
+          </ng-template>
+        </grid-column>
+      </grid-result-body>
+    </search-page>
+  } @else if (loaded) {
     <app-no-data></app-no-data>
   }
 </div>

@@ -3,14 +3,18 @@ import { RouterModule, Routes } from '@angular/router';
 import { ProductListComponent } from './category/product-category/product/product-list/product-list.component';
 import { SliderComponent } from './dashboard/slider/slider.component';
 import { SliderListComponent } from './dashboard/slider-list/slider-list.component';
+/** مجموعات القائمة الجانبية بترتيب ظهورها. الصفحة بدون menuGroup لا تظهر في القائمة */
+export const MENU_GROUPS = [
+  'dashboard.menu-sales',
+  'dashboard.menu-products',
+  'dashboard.menu-store',
+];
+
 export const routesAdmin: Routes = [
   {
     path: '',
     loadChildren: () =>
       import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
-    data: {
-      showInSidebar: false,
-    },
   },
   {
     path: 'dashboard',
@@ -19,7 +23,7 @@ export const routesAdmin: Routes = [
     data: {
       label: 'dashboard.dashboard',
       icon: 'analytics',
-      showInSidebar: true,
+      menuGroup: 'dashboard.menu-sales',
     },
   },
   {
@@ -28,7 +32,7 @@ export const routesAdmin: Routes = [
     data: {
       label: 'cart.orders',
       icon: 'receipt_long',
-      showInSidebar: true,
+      menuGroup: 'dashboard.menu-sales',
     },
   },
   {
@@ -37,7 +41,7 @@ export const routesAdmin: Routes = [
     data: {
       label: 'product.product-list',
       icon: 'inventory_2',
-      showInSidebar: true,
+      menuGroup: 'dashboard.menu-products',
     },
   },
   {
@@ -47,7 +51,7 @@ export const routesAdmin: Routes = [
     data: {
       label: 'category.category',
       icon: 'category',
-      showInSidebar: true,
+      menuGroup: 'dashboard.menu-products',
     },
   },
   {
@@ -59,7 +63,7 @@ export const routesAdmin: Routes = [
     data: {
       label: 'keyAttribute.key-attribute',
       icon: 'tune',
-      showInSidebar: true,
+      menuGroup: 'dashboard.menu-products',
     },
   },
   {
@@ -71,7 +75,7 @@ export const routesAdmin: Routes = [
     data: {
       label: 'product-collection.product-collections',
       icon: 'collections_bookmark',
-      showInSidebar: true,
+      menuGroup: 'dashboard.menu-products',
     },
   },
   {
@@ -80,7 +84,7 @@ export const routesAdmin: Routes = [
     data: {
       label: 'slider.sliders',
       icon: 'view_carousel',
-      showInSidebar: true,
+      menuGroup: 'dashboard.menu-store',
     },
   },
   {
@@ -90,7 +94,7 @@ export const routesAdmin: Routes = [
     data: {
       label: 'delivery.delivery',
       icon: 'local_shipping',
-      showInSidebar: true,
+      menuGroup: 'dashboard.menu-store',
     },
   },
   {
@@ -99,7 +103,7 @@ export const routesAdmin: Routes = [
     data: {
       label: 'user.users',
       icon: 'groups',
-      showInSidebar: true,
+      menuGroup: 'dashboard.menu-store',
     },
   },
   // أي مسار غير معروف داخل user

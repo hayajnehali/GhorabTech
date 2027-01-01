@@ -23,54 +23,32 @@ import { TranslateModule } from '@ngx-translate/core';
   styles: `
     @use 'variable' as *;
 
-    @use 'sass:color';
-    /* Container styling */
     .header-container {
-      border-bottom: 1px solid #f3f4f6; /* border-b border-gray-100 */
       display: flex;
-      flex-direction: column;
-      gap: 1rem; /* gap-4 */
-    }
-
-    /* Responsive adjustments for the container */
-    @media (min-width: 768px) {
-      .header-container {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
     }
 
     /* Typography & Titles */
     .header-title {
-      position: relative;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-
       margin: 0;
-      padding-bottom: 0.5rem;
-
-      font-size: 1.5rem;
+      font-size: var(--fs-h4);
       font-weight: 700;
 
-      &::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        bottom: 0;
-
-        width: 100%;
-        height: 2px;
-
-        background: linear-gradient(90deg, $accent-gold 0%, transparent 100%);
+      .material-icons {
+        color: $gold-dark;
       }
     }
 
     .header-label {
-      font-size: 0.875rem; /* text-sm */
-      color: #6b7280; /* text-gray-500 */
-      margin-top: 0.25rem; /* mt-1 */
+      margin: 0.25rem 0 0;
+      font-size: var(--fs-small);
+      color: $para-color;
     }
 
     /* Action button wrapper */

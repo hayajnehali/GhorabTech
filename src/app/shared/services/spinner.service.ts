@@ -37,6 +37,10 @@ export class SpinnerService {
     this.isSideBarOpen.update((v) => !v);
   }
 
+  closeSideBar() {
+    this.isSideBarOpen.set(false);
+  }
+
   openSideCart() {
     this.isOpen.set(true);
   }

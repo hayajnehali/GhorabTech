@@ -1,22 +1,17 @@
 <header class="admin-topbar">
-  @if (responsiveService.isMobile()) {
-    <button
-      type="button"
-      class="admin-topbar__menu"
-      [attr.aria-label]="'general.menu' | translate"
-      (click)="responsiveService.navBarOpen()"
-    >
-      <mat-icon>menu</mat-icon>
-    </button>
-  }
-  <img src="./assets/img/R.png" alt="Rusul" class="admin-topbar__logo" />
-  <span class="admin-topbar__title">{{ title() | translate }}</span>
+  <button
+    type="button"
+    class="icon-button"
+    [attr.aria-label]="'general.menu' | translate"
+    (click)="menuToggle.emit()"
+  >
+    <mat-icon>{{ collapsed() || responsiveService.isMobile() ? "menu" : "menu_open" }}</mat-icon>
+  </button>
   <a
     routerLink="/user"
     [queryParams]="{ view: 'store' }"
     target="_blank"
     class="btn btn-secondary admin-topbar__store"
-    [attr.aria-label]="'general.view-store' | translate"
   >
     <mat-icon>storefront</mat-icon>
     <span>{{ "general.view-store" | translate }}</span>

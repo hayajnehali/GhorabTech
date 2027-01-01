@@ -1,49 +1,48 @@
-@use "variable" as *; 
+// شكل واحد لكل جداول الموقع: رأس فاتح، وصفوف بيضاء يفصلها خط خفيف
+@use "variable" as *;
 
 table {
-  border-radius: 15px;
-  overflow: hidden; // لضمان ظهور انحناء الزوايا 
-  margin: 1rem 0;
   width: 100%;
+  margin: 1rem 0;
+  overflow: hidden; // لضمان ظهور انحناء الزوايا
   background: $white-color;
+  border-radius: 12px;
 
-  // تنسيق الهيدر (العناوين)
   .mat-mdc-header-row {
-    background-color: $primary-color;
+    height: 48px;
+    background: $table-head;
 
     .mat-mdc-header-cell {
-      color: $white-color;
-      padding: 16px;
-      border: none;
-      text-transform: capitalize;
-      letter-spacing: 0.5px;
+      padding: 0.5rem 0.9rem;
+      font-size: var(--fs-small);
+      font-weight: 700;
+      color: $gold-darker;
+      white-space: nowrap;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid $card-border;
     }
   }
 
-  // تنسيق الأسطر (البيانات)
   .mat-mdc-row {
+    background: $white-color;
     transition: background-color 0.2s ease;
 
     &:hover {
-      background-color: rgba($primary-color, 0.03); // تغيير بسيط عند التمرير
+      background: $cream;
+    }
+
+    &:last-child .mat-mdc-cell {
+      border-bottom: 0;
     }
 
     .mat-mdc-cell {
-      padding: 16px;
-      font-size: 0.95rem;
-      color: #444;
-      border-bottom: 1px solid #eee;
+      padding: 0.7rem 0.9rem;
+      font-size: var(--fs-label);
+      color: $heading-color-2;
+      vertical-align: middle;
+      border: 0;
+      border-bottom: 1px solid $card-border;
     }
-
-    &:nth-child(even) {
-      background-color: $background-2;
-    }
-  }
-
-  // تنسيق خاص لعمود المعرف (ID)
-  .mat-column-id {
-    font-weight: bold;
-    color: $primary-color;
-    width: 80px;
   }
 }

@@ -1,156 +1,158 @@
 @if (responsiveService.isMobile()) {
-  <div class="modern-mobile-sidebar animate-fade-in">
-    <div class="sidebar-scroll-wrapper">
-      <div class="sidebar-nav-content">
-        <div class="search-block-zone mb-3 animate-item">
-          <app-search class="w-100"></app-search>
-        </div>
+  <div class="store-drawer">
+    <app-search></app-search>
 
-        <a
-          class="sidebar-action-home animate-item"
-          routerLink="/user"
-          routerLinkActive="active-link"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="spinnerService.toggleSideBar()"
+    <nav class="store-drawer__group" [attr.aria-label]="'general.menu' | translate">
+      <a
+        class="store-drawer__link"
+        routerLink="/user"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="spinnerService.closeSideBar()"
+      >
+        <mat-icon>home</mat-icon>
+        <span>{{ "general.home" | translate }}</span>
+      </a>
+
+      @for (category of categoryResult; track category.id) {
+        <mat-expansion-panel
+          class="store-drawer__panel"
+          [class.is-active]="isActive(category.id)"
+          [expanded]="isActive(category.id)"
         >
-          <div class="link-core">
-            <mat-icon class="link-icon">home</mat-icon>
-            <span class="link-text">{{ "general.home" | translate }}</span>
-          </div>
-          <mat-icon class="arrow-indicator">chevron_left</mat-icon>
-        </a>
+          <mat-expansion-panel-header class="store-drawer__link">
+            {{ category.name.local }}
+          </mat-expansion-panel-header>
 
-        <div class="categories-accordion-group my-2">
-          @for (category of categoryResult; track $index) {
-            <mat-expansion-panel
-              class="modern-expansion-panel animate-item"
-              [expanded]="false"
+          <div class="store-drawer__sub">
+            <a
+              [routerLink]="['/user', 'category', category.id, 'products']"
+              routerLinkActive="is-active"
+              (click)="spinnerService.closeSideBar()"
             >
-              <mat-expansion-panel-header class="modern-panel-header">
-                <mat-panel-title class="panel-title-wrapper">
-                  <span class="category-dot"></span>
-                  <span class="panel-title-text">{{
-                    category.name.local
-                  }}</span>
-                </mat-panel-title>
-              </mat-expansion-panel-header>
-
-              <div class="sub-links-container">
-                <a
-                  class="sub-category-item"
-                  (click)="spinnerService.toggleSideBar()"
-                  [routerLink]="['/user', 'category', category.id, 'products']"
-                  routerLinkActive="active-sub-link"
-                >
-                  <span class="sub-indicator"></span>
-                  <span class="sub-text">
-                    {{ "general.all-of" | translate: { name: category.name.local } }}
-                  </span>
-                </a>
-                @for (categorie of category.productCategories; track $index) {
-                  <a
-                    class="sub-category-item"
-                    (click)="spinnerService.toggleSideBar()"
-                    [routerLink]="[
-                      '/user',
-                      'category',
-                      categorie.categoryId,
-                      'product-category',
-                      categorie.id,
-                      'product',
-                    ]"
-                    routerLinkActive="active-sub-link"
-                  >
-                    <span class="sub-indicator"></span>
-                    <span class="sub-text">{{ categorie.name.local }}</span>
-                  </a>
-                }
-              </div>
-            </mat-expansion-panel>
-          }
-        </div>
-
-        <hr class="sidebar-divider my-4" />
-
-        <div class="sidebar-footer-actions animate-item">
-          <div class="action-item-row" (click)="spinnerService.toggleSideBar()">
-            <app-language-button></app-language-button>
-          </div>
-
-          <div class="action-item-row" (click)="spinnerService.toggleSideBar()">
-            <app-login-logout-button></app-login-logout-button>
-          </div>
-
-          <a
-            class="sidebar-cart-button mt-3"
-            (click)="
-              spinnerService.toggleSideCart(); spinnerService.toggleSideBar()
-            "
-          >
-            <div class="cart-left-side">
-              <div class="cart-icon-wrapper">
-                <mat-icon>shopping_cart</mat-icon>
-                <span class="cart-floating-badge">{{ cartCount }}</span>
-              </div>
-              <span
-                class="cart-btn-label"
-                >{{ "cart.cart" | translate}}</span
+              {{ "general.all-of" | translate: { name: category.name.local } }}
+            </a>
+            @for (categorie of category.productCategories; track categorie.id) {
+              <a
+                [routerLink]="[
+                  '/user',
+                  'category',
+                  categorie.categoryId,
+                  'product-category',
+                  categorie.id,
+                  'product',
+                ]"
+                routerLinkActive="is-active"
+                (click)="spinnerService.closeSideBar()"
               >
-            </div>
-            <span class="cart-total-badge"
-              >{{ "general.JOD" | translate }} {{ cartTotal }}</span
-            >
-          </a>
-        </div>
-      </div>
+                {{ categorie.name.local }}
+              </a>
+            }
+          </div>
+        </mat-expansion-panel>
+      }
+    </nav>
+
+    <div class="store-drawer__group store-drawer__group--account">
+      @if (authService.isAuthenticatedSignal() && !authService.isAdmin()) {
+        <a
+          class="store-drawer__link"
+          routerLink="/user/my-cart"
+          routerLinkActive="is-active"
+          (click)="spinnerService.closeSideBar()"
+        >
+          <mat-icon>receipt_long</mat-icon>
+          <span>{{ "cart.my-orders" | translate }}</span>
+        </a>
+      }
+      <app-login-logout-button
+        (click)="spinnerService.closeSideBar()"
+      ></app-login-logout-button>
+      <app-language-button></app-language-button>
     </div>
+
+    <button
+      type="button"
+      class="btn btn-primary store-drawer__cart"
+      (click)="spinnerService.toggleSideCart(); spinnerService.closeSideBar()"
+    >
+      <mat-icon>shopping_cart</mat-icon>
+      <span>{{ "cart.cart" | translate }} ({{ cartCount }})</span>
+      <span class="store-drawer__total">
+        {{ cartTotal | number: "1.0-2" }} {{ "general.currency-short" | translate }}
+      </span>
+    </button>
   </div>
 } @else {
-  <nav class="custom-navigation mt-3">
-    <div
-      class="nav-container d-flex justify-content-center align-items-center"
-    > 
-      @for (category of categoryResult; track category.id) {
-        <div class="custom-dropdown">
-          <div class="dropdown-trigger">
-            <span class="nav-text">{{ category.name.local }}</span>
-            <span class="custom-arrow"></span>
-          </div>
-
-          <div class="custom-menu-panel">
-            <div class="menu-scroll-container">
-              <a
-                [routerLink]="['/user', 'category', category.id, 'products']"
-                class="custom-menu-item"
-              >
-                <span class="item-indicator"></span>
-                <span class="item-label">
-                  {{ "general.all-of" | translate: { name: category.name.local } }}
-                </span>
-              </a>
-              @for (
-                categorie of category.productCategories;
-                track categorie.id
-              ) {
-                <span
-                  [routerLink]="[
-                    '/user',
-                    'category',
-                    categorie.categoryId,
-                    'product-category',
-                    categorie.id,
-                    'product',
-                  ]"
-                  class="custom-menu-item"
-                >
-                  <span class="item-indicator"></span>
-                  <span class="item-label">{{ categorie.name.local }}</span>
-              </span>
-              }
-            </div>
-          </div>
-        </div>
-      }
+  <nav class="store-nav" [attr.aria-label]="'general.menu' | translate">
+    <div class="store-nav__item">
+      <a
+        class="store-nav__link"
+        routerLink="/user"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        {{ "general.home-short" | translate }}
+      </a>
     </div>
+
+    @for (category of categoryResult; track category.id) {
+      <div
+        class="store-nav__item"
+        [class.is-open]="openId() === category.id"
+        (pointerenter)="onPointer($event, category.id)"
+        (pointerleave)="onPointer($event, category.id)"
+        (focusout)="onFocusOut($event)"
+      >
+        <a
+          class="store-nav__link"
+          [class.is-active]="isActive(category.id)"
+          [routerLink]="['/user', 'category', category.id, 'products']"
+          (click)="closePanel()"
+        >
+          {{ category.name.local }}
+        </a>
+
+        @if (category.productCategories.length) {
+          <button
+            type="button"
+            class="store-nav__toggle"
+            [attr.aria-expanded]="openId() === category.id"
+            [attr.aria-label]="
+              'general.sections-of' | translate: { name: category.name.local }
+            "
+            (click)="togglePanel(category.id)"
+          >
+            <mat-icon>expand_more</mat-icon>
+          </button>
+
+          <div class="store-nav__panel">
+            @for (categorie of category.productCategories; track categorie.id) {
+              <a
+                [routerLink]="[
+                  '/user',
+                  'category',
+                  categorie.categoryId,
+                  'product-category',
+                  categorie.id,
+                  'product',
+                ]"
+                routerLinkActive="is-active"
+                (click)="closePanel()"
+              >
+                {{ categorie.name.local }}
+              </a>
+            }
+            <a
+              class="store-nav__all"
+              [routerLink]="['/user', 'category', category.id, 'products']"
+              (click)="closePanel()"
+            >
+              {{ "general.all-of" | translate: { name: category.name.local } }}
+            </a>
+          </div>
+        }
+      </div>
+    }
   </nav>
 }
