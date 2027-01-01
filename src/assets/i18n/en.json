@@ -187,7 +187,13 @@
     "overlay-login-title": "Welcome Back",
     "overlay-login-subtitle": "Sign in to continue your shopping journey",
     "overlay-register-title": "Join Us",
-    "overlay-register-subtitle": "Create your new account in minutes and start shopping"
+    "overlay-register-subtitle": "Create your new account in minutes and start shopping",
+    "yes": "Yes",
+    "no": "No",
+    "image-not-found": "No image",
+    "menu": "Menu",
+    "view-store": "View store",
+    "unexpected-error": "Something went wrong. Please try again."
   },
   "validation": {
     "required": "This field is required",
@@ -268,15 +274,17 @@
   },
   "category": {
     "category": "Main Categories",
-    "add-category": "Add Category",
+    "add-category": "Add category",
     "edit-category": "Edit Category",
     "category-list": "Category List",
-    "add-product-category": "Add Product Category",
-    "edit-product-category": "Edit Product Category",
-    "subCategory": "Types"
+    "add-product-category": "Add subcategory",
+    "edit-product-category": "Edit subcategory",
+    "subCategory": "Types",
+    "manage-categories": "Main categories in the store menu"
   },
   "productCategory": {
-    "product-category-list": "Product Category List"
+    "product-category-list": "Subcategories",
+    "manage-product-categories": "Subcategories inside this category"
   },
   "product": {
     "product-list": "Product List",
@@ -310,7 +318,14 @@
     "combination": "Combination",
     "at-least-one-variant": "Keep at least one variant",
     "variant-validation-message": "Please enter a price greater than zero and a valid stock (0 or more) for each variant",
-    "select-variant": "Select Variant"
+    "select-variant": "Select Variant",
+    "manage-products": "Products with their prices and stock",
+    "search-by-name": "Search by product name...",
+    "attributes": "Options",
+    "no-variants": "This product has no price yet",
+    "select-all-attributes": "Select all options",
+    "without-price": "No price",
+    "with-price": "Has a price"
   },
   "cart": {
     "empty-title": "Your cart is empty",
@@ -352,13 +367,22 @@
     "time-evening": "Evening period",
     "add-gift-card": "Add a gift card",
     "express-yourfeelings-words": "Express your feelings in words.",
-    "cart": "Cart"
+    "cart": "Cart",
+    "orders": "Orders",
+    "manage-orders": "Customer orders with payment and delivery status",
+    "customer": "Customer",
+    "search-orders": "Search by name, phone or email...",
+    "order-details": "Order details",
+    "update-order-status": "Update payment and delivery status",
+    "choose-delivery-date": "Choose delivery date",
+    "delivery-information": "Delivery information"
   },
   "keyAttribute": {
     "key-attribute": "Key Attribute",
     "add-key-attribute": "Add Key Attribute",
     "edit-key-attribute": "Edit Key Attribute",
-    "key-attribute-list": "Key Attribute List"
+    "key-attribute-list": "Key Attribute List",
+    "manage-key-attributes": "Product options such as color and size"
   },
   "keyAttributeValue": {
     "key-attribute-value": "Key Attribute Value",
@@ -386,7 +410,8 @@
     "Paid": "Paid",
     "Refunded": "Refunded",
     "Failed": "Failed",
-    "Canceled": "Canceled"
+    "Canceled": "Canceled",
+    "Reserved": "Reserved"
   },
   "paymentMethod": {
     "Visa": "Visa",
@@ -426,7 +451,8 @@
     "slider-image": "The slideshow should contain only one image.",
     "sliders": "User Sliders",
     "featured": "Featured",
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "manage-sliders": "Images at the top of the home page"
   },
   "login": {
     "subject": "Welcome back to Russel",
@@ -434,12 +460,12 @@
   },
   "user": {
     "user-list": "User List",
-    "users": "Users"
+    "users": "Users",
+    "manage-users": "Registered customer accounts"
   },
   "backend": {
     "invalid": "Invalid"
   },
-
   "comments": {
     "title": "Comments",
     "placeholder": "Add your comment...",
@@ -571,7 +597,11 @@
     "delivery-time-slot-list": "Delivery Schedule List",
     "add-delivery-time-slot": "Add Delivery Time Slot",
     "edit-delivery-time-slot": "Edit Delivery Time Slot",
-    "field-manage-delivery-time-slot": "Please fill in the fields below to accurately manage the delivery time slot."
+    "field-manage-delivery-time-slot": "Please fill in the fields below to accurately manage the delivery time slot.",
+    "manage-zones": "Areas and the delivery cost of each",
+    "manage-time-slots": "Delivery times customers can choose",
+    "add-zone": "Add area",
+    "search-zone": "Search by area name..."
   },
   "sort": {
     "price-asc": "Price: low to high",
@@ -591,5 +621,15 @@
     "clear": "Clear filter",
     "empty": "No products at this price",
     "count": "Products: {{n}}"
-  }
+  },
+  "paginator": {
+    "items-per-page": "Items per page:",
+    "next": "Next page",
+    "previous": "Previous page",
+    "first": "First page",
+    "last": "Last page",
+    "range": "{{from}} - {{to}} of {{total}}"
+  },
+  "nameAr": "Arabic name",
+  "nameEn": "English name"
 }

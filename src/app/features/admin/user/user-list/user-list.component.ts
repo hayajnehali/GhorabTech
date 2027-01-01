@@ -16,6 +16,5 @@ export class UserListComponent extends BaseListComponent<
 > {
   constructor(private userService: UserService) {
     super(userService, UserFilter);
-    this.displayedColumns = ['name', 'email','country', 'phone' ];
   }
 }

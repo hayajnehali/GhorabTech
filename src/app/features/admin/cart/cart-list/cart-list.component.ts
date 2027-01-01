@@ -39,25 +39,22 @@ export class CartListComponent extends BaseListComponent<
     });
   }
 
-  deleteCart(data: CartResult): void {
-    if (
-      !confirm(
-        this.translate.instant('general.confirm-delete') ||
-          'Are you sure you want to delete this cart?',
-      )
-    ) {
-      return;
-    }
-    this.cartService.delete(data.id!).subscribe({
-      next: () => {
-        this.notificationService.showSuccess(
-          this.translate.instant('general.success-message'),
-          this.translate.instant('general.success'),
-        );
-        this.search();
-      },
-      error: (err) => this.notificationService.showError(err),
-    });
+  /** بيانات الزبون المسجّل تأتي من حسابه إذا لم يكتبها في الطلب */
+  customer(order: any): { name: string; phone: string; email: string } {
+    const owner = order.cartOwner;
+    return {
+      name: owner?.fullName || owner?.user?.fullName || '-',
+      phone: owner?.phoneNumber || owner?.user?.phoneNumber || '-',
+      email: owner?.email || owner?.user?.email || '-',
+    };
+  }
+
+  /** RequiresAction تصبح status-badge--requires-action */
+  badgeClass(status: string | undefined): string {
+    const name = (status ?? 'Draft')
+      .replace(/([a-z])([A-Z])/g, '$1-$2')
+      .toLowerCase();
+    return `status-badge--${name}`;
   }
 
   getCartStatusName(status: number): string {

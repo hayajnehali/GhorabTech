@@ -6,56 +6,45 @@
   (pageChange)="onPageChange($event)"
 >
   <page-header
-    [title]="'keyAttribute.key-attribute-list' | translate"
-    [label]="'keyAttribute.key-attribute-list' | translate"
-    [icon]="'key'"
+    [title]="'keyAttribute.key-attribute' | translate"
+    [label]="'keyAttribute.manage-key-attributes' | translate"
+    icon="tune"
   >
     <header-actions>
-      <div class="btn-container">
-        <button
-          class="btn-icon-outline"
-          icon="add"
-          tooltip="keyAttribute.add-new"
-          [routerLink]="['/admin/keyAttribute/manage']"
-        >
-          <mat-icon>add</mat-icon>
-        </button>
-      </div>
+      <button
+        type="button"
+        class="btn btn-primary btn-add"
+        [routerLink]="['/admin/keyAttribute/manage']"
+      >
+        <mat-icon>add</mat-icon>
+        {{ "keyAttribute.add-key-attribute" | translate }}
+      </button>
     </header-actions>
   </page-header>
 
-  <grid-result-body [allowExpand]="false">
-    <grid-column label="general.name" field="name">
-      <ng-template let-data>
-        {{ data.name?.local }}
-      </ng-template>
-    </grid-column>
+  <grid-result-body>
+    <grid-column label="general.name" field="name.local"></grid-column>
     <grid-column label="general.actions" field="actions">
       <ng-template let-data>
         <div class="action-cell">
-          <div class="btn-container">
-            <button
-              class="btn-icon-ghost"
-              [routerLink]="[data.id, 'product-category']"
-              title="{{ 'keyAttributeValue.key-attribute-value-list' | translate }}"
-            >
-              <span class="material-symbols-outlined">list</span>
-            </button>
-            <button
-              class="btn-icon-ghost"
-              [routerLink]="['manage', data.id]"
-              title="{{ 'general.edit' | translate }}"
-            >
-              <span class="material-symbols-outlined">edit_document</span>
-            </button>
-            <button
-              class="btn-icon-ghost"
-              (click)="delete(data.id)"
-              title="{{ 'general.delete' | translate }}"
-            >
-              <span class="material-symbols-outlined">delete</span>
-            </button>
-          </div>
+          <ui-button
+            icon="edit"
+            iconOnly
+            variant="ghost"
+            variantIcon="ghost"
+            size="xs"
+            [routerLink]="['manage', data.id]"
+            tooltip="general.edit"
+          ></ui-button>
+          <ui-button
+            icon="delete"
+            iconOnly
+            variant="ghost"
+            variantIcon="danger"
+            size="xs"
+            (click)="delete(data.id)"
+            tooltip="general.delete"
+          ></ui-button>
         </div>
       </ng-template>
     </grid-column>

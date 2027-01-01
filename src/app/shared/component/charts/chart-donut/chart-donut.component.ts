@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { BaseComponent } from '@core/base/base-component';
 import { PaymentMethodResult } from '@models/dashboard/payment-method';
 import { NgApexchartsModule } from 'ng-apexcharts';
+import { CHART_FONT, chartTitle } from '../chart-options';
 import {
   ApexChart,
   ApexDataLabels,
@@ -24,6 +25,7 @@ export class ChartDonutComponent extends BaseComponent implements OnChanges {
   chartDetails: ApexChart = {
     type: 'donut' as any,
     height: 300,
+    fontFamily: CHART_FONT,
   };
   chartResponsive: ApexResponsive[] = [];
   chartLabels: string[] = [];
@@ -54,9 +56,9 @@ export class ChartDonutComponent extends BaseComponent implements OnChanges {
             value.toLocaleString() + ' ' + this.translate.instant('general.orders'),
         },
       };
-      this.chartTitle = {
-        text: this.translate.instant('general.sales-by-payment-method'),
-      };
+      this.chartTitle = chartTitle(
+        this.translate.instant('general.sales-by-payment-method')
+      );
     }
   }
 }

@@ -35,6 +35,7 @@ export class ProductFilter extends FilterBase {
   categoryId?: string | null;
   minPrice?: number | null;
   maxPrice?: number | null;
+  hasPrice?: boolean;
   productCategoryId?: string | null;
   name: string | null | undefined;
 }

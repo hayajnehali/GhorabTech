@@ -1,23 +1,17 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { SOCIAL_LINKS, SocialLink } from '@core/model/social.config';
-import { TranslateModule } from '@ngx-translate/core'; 
-import { TopBarComponent } from "@shared/component/top-header/top-bar.component";  
+import { Component, inject, input } from '@angular/core';
+import { MatIcon } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { ResponsiveService } from '@shared/services/responsive.service';
-import { MatIcon } from "@angular/material/icon";
 
 @Component({
-    selector: 'app-admin-header-section',
-    imports: [CommonModule, TranslateModule, TopBarComponent, MatIcon],
-    templateUrl: './admin-header-section.component.html',
-    styleUrl: './admin-header-section.component.scss'
+  selector: 'app-admin-header-section',
+  imports: [TranslateModule, MatIcon, RouterLink],
+  templateUrl: './admin-header-section.component.html',
+  styleUrl: './admin-header-section.component.scss',
 })
 export class AdminHeaderSectionComponent {
-
-  links: SocialLink[]  = SOCIAL_LINKS;
+  /** مفتاح ترجمة اسم القسم المفتوح */
+  title = input.required<string>();
   responsiveService = inject(ResponsiveService);
-  constructor(private router: Router) {}
-
-
 }

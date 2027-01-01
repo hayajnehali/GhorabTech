@@ -39,7 +39,7 @@ export class CartFilter extends FilterBase {
   paymentStatus?: CartStatus;
   orderExitStatus?: OrderExitStatus;
   payWay?: PayWay;
-  email?:string
+  search?: string;
 }
 
 export class CartOwner {

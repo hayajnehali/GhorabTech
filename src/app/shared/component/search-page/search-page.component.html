@@ -4,14 +4,16 @@
       <ng-content select="page-header"></ng-content>
       <ng-content select="page-filter"></ng-content>
 
-      <div class="btn-container">
-        <button (click)="reset()" class="btn btn-secondary">
-          <span class="btn-label">{{ "general.cancel" | translate }}</span>
-        </button>
-        <button type="submit" class="btn btn-primary" (click)="search()">
-          <span class="btn-label">{{ "general.search" | translate }}</span>
-        </button>
-      </div>
+      @if (pageFilter()) {
+        <div class="btn-container">
+          <button type="button" (click)="reset()" class="btn btn-secondary">
+            {{ "general.reset" | translate }}
+          </button>
+          <button type="button" class="btn btn-primary" (click)="search()">
+            {{ "general.search" | translate }}
+          </button>
+        </div>
+      }
     </div>
   }
   <div class="search-page__body">
@@ -19,6 +21,7 @@
       [data]="items()"
       [totalRecords]="totalRecords()"
       [pageSize]="filter().pageSize"
+      [pageIndex]="filter().pageIndex - 1"
       [loading]="isLoading()"
       (onLazyLoad)="loadData($event)"
       [(selection)]="selectedItems"

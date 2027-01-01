@@ -7,19 +7,18 @@
 >
   <page-header
     [title]="'delivery.delivery-time-slot-list' | translate"
-    [label]="'product-collection.manage-collections' | translate"
-    [icon]="'category'"
+    [label]="'delivery.manage-time-slots' | translate"
+    icon="schedule"
   >
     <header-actions>
-      <div class="btn-container">
-        <button
-          class="btn-icon-outline"
-          (click)="manageZone(undefined)"
-          title="{{ 'add' | translate }}"
-        >
-          <mat-icon>add</mat-icon>
-        </button>
-      </div>
+      <button
+        type="button"
+        class="btn btn-primary btn-add"
+        (click)="manageZone(undefined)"
+      >
+        <mat-icon>add</mat-icon>
+        {{ "delivery.add-delivery-time-slot" | translate }}
+      </button>
     </header-actions>
   </page-header>
 

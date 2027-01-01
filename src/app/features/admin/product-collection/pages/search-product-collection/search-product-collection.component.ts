@@ -52,25 +52,4 @@ export class SearchProductCollectionComponent extends BaseListComponent<
       error: (err) => this.notificationService.showError(err),
     });
   }
-
-  deleteCollection(item: ProductCollectionResponse): void {
-    if (
-      !confirm(
-        this.translate.instant('general.confirm-delete') ||
-          'Are you sure you want to delete this collection?',
-      )
-    ) {
-      return;
-    }
-    this.collectionService.delete(item.id!).subscribe({
-      next: () => {
-        this.notificationService.showSuccess(
-          this.translate.instant('general.success-message'),
-          this.translate.instant('general.success'),
-        );
-        this.search();
-      },
-      error: (err) => this.notificationService.showError(err),
-    });
-  }
 }

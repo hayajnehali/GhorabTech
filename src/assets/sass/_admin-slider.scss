@@ -2,27 +2,6 @@
 @use "variable" as *;
 
 app-slider-list {
-  .admin-slider-page {
-    min-height: 400px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .admin-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .admin-title {
-    font-family: $fm-unna;
-    font-size: 1.5rem;
-    color: $primary-color;
-    margin: 0;
-  }
-
   .slider-preview {
     position: relative;
     width: 100%;
@@ -53,32 +32,8 @@ app-slider-list {
     pointer-events: auto;
   }
 
-  .btn-icon-circle.edit-btn {
-    background-color: rgba($white-color, 0.15);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba($white-color, 0.2);
-    color: $white-color;
-
-    &:hover {
-      background-color: $info-color;
-      border-color: $info-color;
-      color: $white-color;
-      box-shadow: 0 0 16px rgba($info-color, 0.4);
-    }
-  }
-
-  .btn-icon-circle.delete-btn {
-    background-color: rgba($white-color, 0.15);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba($white-color, 0.2);
-    color: $white-color;
-
-    &:hover {
-      background-color: $danger-color;
-      border-color: $danger-color;
-      color: $white-color;
-      box-shadow: 0 0 16px rgba($danger-color, 0.4);
-    }
+  .btn-icon-circle:not(:hover) {
+    background-color: rgba($white-color, 0.9);
   }
 
   .slide-text-card {

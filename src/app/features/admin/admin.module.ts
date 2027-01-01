@@ -5,7 +5,6 @@ import { AdminLayOutComponent } from './layout/admin-layout/admin-layout.compone
 import { RouterModule } from '@angular/router';
 import { TruncatePipe } from '@shared/pipe/truncate.pipe';
 import { SharedModule } from '@shared/shared.module';
-import { FooterComponent } from '@shared/component/footer/footer.component';
 import { ImageComponent } from '@shared/component/img/image/image.component';
 import { MultiImageUploadComponent } from '@shared/component/img/multi-image-uplode/multi-image-upload.component';
 import { AdminHeaderSectionComponent } from './layout/admin-header-section/admin-header-section.component';
@@ -19,7 +18,6 @@ import { LanguageButtonComponent } from '@shared/component/language-button/langu
     AdminModuleRoutingModule,
     SharedModule,
     RouterModule,
-    FooterComponent,
     ImageComponent,
     MultiImageUploadComponent,
     AdminHeaderSectionComponent,

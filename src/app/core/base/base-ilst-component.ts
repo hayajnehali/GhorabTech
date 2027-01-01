@@ -61,10 +61,19 @@ export abstract class BaseListComponent<
   }
   processAfterComplete() {}
 
+  /** الحذف لكل القوائم: تأكيد ثم حذف ثم تحديث القائمة */
   delete(id: string) {
-    const sub = this.service.delete(id).subscribe(() => this.loadData());
+    if (!confirm(this.translate.instant('general.confirm-delete'))) return;
+
+    const sub = this.service.delete(id).subscribe({
+      next: () => {
+        this.notificationService.showSuccess();
+        this.loadData();
+      },
+      error: (err) => this.notificationService.showError(err),
+    });
     this.subscribe(sub);
-  } 
+  }
   
   onPageChange(event: PageEvent) {
     this.filter.pageIndex = event.pageIndex + 1;
@@ -83,6 +92,7 @@ export abstract class BaseListComponent<
       this.myForm.control.markAllAsTouched();
       return;
     }
+    this.filter.pageIndex = 1; // النتائج الجديدة تبدأ من أول صفحة
     this.loadData();
   }
   reset() {

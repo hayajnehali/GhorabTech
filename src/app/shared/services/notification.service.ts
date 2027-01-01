@@ -44,7 +44,10 @@ export class NotificationService {
         });
       }
     } else {
-      this.toastr.error('An unexpected error occurred', 'Error');
+      this.toastr.error(
+        this.translate.instant('general.unexpected-error'),
+        this.translate.instant('general.error')
+      );
     }
   }
 

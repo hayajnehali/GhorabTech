@@ -40,7 +40,6 @@ export class DashboardComponent implements OnInit {
   totalQuantitySold: number = 0;
   totalOrders: number = 0;
   selectedFilter: DashboardDateFilter = 'year';
-  expandedCardIndex: number | null = null;
 
   constructor() {
     this.filter.groupBy = GroupByChartResult.years;
@@ -136,9 +135,5 @@ export class DashboardComponent implements OnInit {
       minimumFractionDigits: currency ? 2 : 0,
     }).format(value);
     return currency ? `${formatted} ${this.translate.instant('general.currency-short')}` : formatted;
-  }
-
-  toggleCard(index: number): void {
-    this.expandedCardIndex = this.expandedCardIndex === index ? null : index;
   }
 }

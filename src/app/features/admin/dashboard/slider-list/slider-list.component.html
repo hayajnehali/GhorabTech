@@ -1,9 +1,21 @@
-<div class="admin-slider-page list">
-  <div class="admin-header">
-    <h3 class="text-titel">{{ 'slider.sliders' | translate }}</h3>
-    <button class="btn btn-primary" [routerLink]="['/admin', 'dashboard', 'slider-manage']">
-      {{ "add" | translate }}
-    </button>
+<div class="search-page">
+  <div class="search-page__header">
+    <page-header
+      [title]="'slider.sliders' | translate"
+      [label]="'slider.manage-sliders' | translate"
+      icon="view_carousel"
+    >
+      <header-actions>
+        <button
+          type="button"
+          class="btn btn-primary btn-add"
+          [routerLink]="['/admin', 'dashboard', 'slider-manage']"
+        >
+          <mat-icon>add</mat-icon>
+          {{ "slider.add-slider" | translate }}
+        </button>
+      </header-actions>
+    </page-header>
   </div>
 
   <div class="slider-preview">
@@ -25,12 +37,22 @@
         <div class="slide-overlay"></div>
 
         <div class="admin-actions">
-          <a class="btn-icon-outline " [routerLink]="['/admin', 'dashboard', 'slider-manage', slideItem.id]" [attr.title]="'edit'">
+          <button
+            type="button"
+            class="btn-icon-circle"
+            [routerLink]="['/admin', 'dashboard', 'slider-manage', slideItem.id]"
+            [attr.aria-label]="'general.edit' | translate"
+          >
             <mat-icon>edit</mat-icon>
-          </a>
-          <a class="btn-icon-outline " (click)="delete(slideItem.id!)" [attr.title]="'delete'">
+          </button>
+          <button
+            type="button"
+            class="btn-icon-circle btn-icon-circle--danger"
+            (click)="delete(slideItem.id!)"
+            [attr.aria-label]="'general.delete' | translate"
+          >
             <mat-icon>delete</mat-icon>
-          </a>
+          </button>
         </div>
 
         <div class="slide-content">

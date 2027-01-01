@@ -337,6 +337,25 @@
   }
 }
 
+// زر إضافة في رأس قوائم الأدمن
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  font-weight: 600;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
+.btn-icon-circle--danger:hover {
+  background-color: $danger-color;
+}
+
 // استفسار عبر واتساب لمنتج بدون سعر
 .btn-inquiry {
   display: inline-flex;

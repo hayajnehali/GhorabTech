@@ -20,8 +20,16 @@ export class ProductCategoryListComponent extends BaseListComponent<
 > {
   constructor(private productCategoryService: ProductCategoryService) {
     super(productCategoryService,ProductCategoryFilter);
-    this.displayedColumns = ['categoryName', 'action'];
-    // this.displayedColumns = ['Id', 'categoryName', 'action'];
-    this.filter.CategoryId = this.activatedRoute.snapshot.paramMap.get('id') ?? null;
+    this.setCategory();
+  }
+
+  private setCategory(): void {
+    this.filter.CategoryId = this.activatedRoute.snapshot.paramMap.get('id');
+  }
+
+  override reset(): void {
+    this.filter = new ProductCategoryFilter();
+    this.setCategory();
+    this.loadData();
   }
 }

@@ -12,10 +12,8 @@ import {
   output,
   signal,
 } from '@angular/core';
-import {
-  GridResultComponent,
-  LazyLoadEvent,
-} from '../grid-result/grid-result.component';
+import { GridResultComponent } from '../grid-result/grid-result.component';
+import { PageFilterComponent } from './components/page-filter.component';
 import { GridResultBodyComponent } from './components/grid-result-body.component'; 
 import { PagedResult } from '@models/results/search-filter';
 import { FilterBase } from '@models/filter-base';
@@ -57,10 +55,9 @@ export class SearchPageComponent<T extends FilterBase>
   public isLoading = signal<boolean>(false);
   public selectedItems = signal<T[]>([]);
   filter = input.required<T>();
-  pageSize(): number {
-throw new Error('Method not implemented.');
-}
   disableSearchContainer = input<boolean>(false);
+  /** أزرار البحث تظهر فقط إذا كان في الصفحة فلتر ظاهر */
+  pageFilter = contentChild(PageFilterComponent);
   searchBase = output<void>();
   resetBase = output<void>();
   pageChange = output<PageEvent>();

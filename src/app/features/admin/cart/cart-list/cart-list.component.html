@@ -6,27 +6,29 @@
   (pageChange)="onPageChange($event)"
 >
   <page-header
-    [title]="'cart.cart-list' | translate"
-    [label]="'cart.manage-carts' | translate"
-    [icon]="'shopping_cart'"
+    [title]="'cart.orders' | translate"
+    [label]="'cart.manage-orders' | translate"
+    icon="receipt_long"
   >
     <header-actions>
-      <div class="btn-container">
-        <button
-          class="btn-icon-ghost"
-          (click)="toggleFilter()"
-          [class.active]="filterVisible()"
-        >
-          <mat-icon>filter_list</mat-icon>
-        </button>
-        <button
-          type="button"
-          class="btn-icon-outline"
-          title="{{ 'general.refresh' | translate }}"
-        >
-          <mat-icon>refresh</mat-icon>
-        </button>
-      </div>
+      <ui-button
+        icon="filter_list"
+        iconOnly
+        variant="ghost"
+        variantIcon="ghost"
+        size="sm"
+        (click)="toggleFilter()"
+        tooltip="product-collection.filter"
+      ></ui-button>
+      <ui-button
+        icon="refresh"
+        iconOnly
+        variant="ghost"
+        variantIcon="ghost"
+        size="sm"
+        (click)="loadData()"
+        tooltip="general.refresh"
+      ></ui-button>
     </header-actions>
   </page-header>
 
@@ -45,9 +47,9 @@
                   type="text"
                   id="searchText"
                   name="searchText"
-                  [(ngModel)]="filter.email"
+                  [(ngModel)]="filter.search"
                   class="form-control filter-input"
-                  [placeholder]="'cart.search-by-email' | translate"
+                  [placeholder]="'cart.search-orders' | translate"
                   #searchText="ngModel"
                 />
               </div>
@@ -114,12 +116,20 @@
   }
 
   <grid-result-body [allowExpand]="true">
-    <grid-column label="general.email" field="cartOwner.email">
+    <grid-column label="cart.customer" field="cartOwner">
       <ng-template let-data>
-        <div class="cell">
-          <span class="material-icons cell-icon">email</span>
-          <span class="cell-text">{{ data.cartOwner.email }}</span>
+        <div class="cell-stack">
+          <strong>{{ customer(data).name }}</strong>
+          <bdi dir="ltr" class="cell-sub">{{ customer(data).phone }}</bdi>
         </div>
+      </ng-template>
+    </grid-column>
+    <grid-column label="general.total" field="total">
+      <ng-template let-data>
+        <strong class="cell-amount">
+          {{ data.total | number: "1.0-2" }}
+          {{ "general.currency-short" | translate }}
+        </strong>
       </ng-template>
     </grid-column>
     <grid-column label="cart.payment-method" field="payWay">
@@ -138,14 +148,7 @@
       <ng-template let-data>
         <span
           class="status-badge"
-          [class.status-badge--draft]="data.paymentStatus === 0"
-          [class.status-badge--pending]="data.paymentStatus === 1"
-          [class.status-badge--requires-action]="data.paymentStatus === 2"
-          [class.status-badge--processing]="data.paymentStatus === 3"
-          [class.status-badge--paid]="data.paymentStatus === 4"
-          [class.status-badge--refunded]="data.paymentStatus === 5"
-          [class.status-badge--failed]="data.paymentStatus === 6"
-          [class.status-badge--canceled]="data.paymentStatus === 7"
+          [ngClass]="badgeClass(getCartStatusName(data.paymentStatus))"
         >
           <span class="status-badge__dot"></span>
           {{
@@ -158,16 +161,7 @@
       <ng-template let-data>
         <span
           class="status-badge"
-          [class.status-badge--pending]="data.orderExitStatus === 0"
-          [class.status-badge--processing]="data.orderExitStatus === 1"
-          [class.status-badge--shipped]="data.orderExitStatus === 2"
-          [class.status-badge--in-transit]="data.orderExitStatus === 3"
-          [class.status-badge--delivered]="data.orderExitStatus === 4"
-          [class.status-badge--rejected]="data.orderExitStatus === 5"
-          [class.status-badge--canceled]="data.orderExitStatus === 6"
-          [class.status-badge--returned]="data.orderExitStatus === 7"
-          [class.status-badge--delivery-failed]="data.orderExitStatus === 8"
-          [class.status-badge--ready-pickup]="data.orderExitStatus === 9"
+          [ngClass]="badgeClass(getorderExitStatus(data.orderExitStatus))"
         >
           <span class="status-badge__dot"></span>
           {{
@@ -181,9 +175,7 @@
       <ng-template let-data>
         <div class="cell">
           <span class="material-icons cell-icon">calendar_today</span>
-          <span class="cell-text">{{
-            data.createStamp | date: "mediumDate"
-          }}</span>
+          <span class="cell-text">{{ data.createStamp | localDate }}</span>
         </div>
       </ng-template>
     </grid-column>
@@ -197,7 +189,7 @@
             variantIcon="ghost"
             size="xs"
             (click)="navigateToCartItems(data.id)"
-            tooltip="{{ 'cart.cart-item-list' | translate }}"
+            tooltip="cart.order-details"
           >
           </ui-button>
           <ui-button
@@ -206,10 +198,9 @@
             variant="ghost"
             variantIcon="danger"
             size="xs"
-            (click)="deleteCart(data)"
-            tooltip="{{ 'general.delete' | translate }}"
-          >
-          </ui-button>
+            (click)="delete(data.id)"
+            tooltip="general.delete"
+          ></ui-button>
         </div>
       </ng-template>
     </grid-column>
@@ -220,25 +211,25 @@
           <div class="expanded-section">
             <div class="expanded-section-heading">
               <span class="material-icons">person</span>
-              <span translate>cart.cart-owner</span>
+              <span translate>cart.customer</span>
             </div>
             <div class="expanded-meta">
               <div class="meta-chip">
                 <span class="meta-chip-label" translate>general.name</span>
                 <span class="meta-chip-value">{{
-                  data.cartOwner.fullName || "-"
+                  customer(data).name
                 }}</span>
               </div>
               <div class="meta-chip">
                 <span class="meta-chip-label" translate>general.phone</span>
                 <span class="meta-chip-value">{{
-                  data.cartOwner.phoneNumber || "-"
+                  customer(data).phone
                 }}</span>
               </div>
               <div class="meta-chip">
                 <span class="meta-chip-label" translate>general.email</span>
                 <span class="meta-chip-value">{{
-                  data.cartOwner.email || "-"
+                  customer(data).email
                 }}</span>
               </div>
               <div class="meta-chip">
@@ -256,6 +247,43 @@
           </div>
           <div class="expanded-divider"></div>
           <div class="expanded-section-heading">
+            <span class="material-icons">local_shipping</span>
+            <span translate>cart.recipient-information</span>
+          </div>
+          <div class="expanded-meta">
+            <div class="meta-chip">
+              <span class="meta-chip-label" translate>general.recipient-name</span>
+              <span class="meta-chip-value">{{
+                data.recipientInfo?.fullName || "-"
+              }}</span>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-chip-label" translate>general.phone</span>
+              <bdi dir="ltr" class="meta-chip-value">{{
+                data.recipientInfo?.phoneNumber || "-"
+              }}</bdi>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-chip-label" translate>cart.delivery-area</span>
+              <span class="meta-chip-value">{{
+                data.recipientInfo?.city || "-"
+              }}</span>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-chip-label" translate>general.addressLine</span>
+              <span class="meta-chip-value">{{
+                data.recipientInfo?.addressLine || "-"
+              }}</span>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-chip-label" translate>cart.delivery-date</span>
+              <span class="meta-chip-value">{{
+                data.deliveryDate | localDate
+              }}</span>
+            </div>
+          </div>
+          <div class="expanded-divider"></div>
+          <div class="expanded-section-heading">
             <span class="material-icons">info</span>
             <span translate>general.details</span>
           </div>
@@ -268,15 +296,11 @@
             </div>
             <div class="meta-chip">
               <span class="meta-chip-label" translate>general.create-date</span>
-              <span class="meta-chip-value">{{
-                data.createStamp | date: "mediumDate"
-              }}</span>
+              <span class="meta-chip-value">{{ data.createStamp | localDate }}</span>
             </div>
             <div class="meta-chip">
               <span class="meta-chip-label" translate>general.updated</span>
-              <span class="meta-chip-value">{{
-                (data.updateStamp | date: "mediumDate") || "-"
-              }}</span>
+              <span class="meta-chip-value">{{ data.updateStamp | localDate }}</span>
             </div>
           </div>
         </div>

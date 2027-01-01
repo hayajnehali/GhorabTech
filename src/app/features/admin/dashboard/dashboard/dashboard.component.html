@@ -1,10 +1,8 @@
-<div class="row">
+<div class="dashboard-cards">
   @for (card of cards; track $index) {
-  <div class="col-6 col-sm-6 col-md-3 col-lg-2 dashboard-card-col">
+  <div class="dashboard-card-col">
     <div
       class="dashboard-card dashboard-card--{{card.color}}"
-      [class.dashboard-card--expanded]="expandedCardIndex === $index"
-      (click)="toggleCard($index)"
       matTooltip="{{ (card.label | translate) + ' — ' + formatValueFull(card.value, card.currency) }}{{ card.tooltip ? ' — ' + (card.tooltip | translate) : '' }}"
       matTooltipPosition="above"
     >
@@ -27,7 +25,7 @@
   }
 </div>
 
-<div class="btn-container">
+<div class="btn-container dashboard-periods">
   <button
     type="button"
     class="btn btn-secondary"
@@ -74,7 +72,7 @@
     @if(data.length > 0){
     <app-chart-line [data]="data" [labelType]="chartLabelType"></app-chart-line>
     }@else {
-    <p class=""> {{ "general.no-data" | translate }}</p>
+    <p class="dashboard-empty">{{ "general.no-data" | translate }}</p>
     }
   </div>
   <div class="charts-row__item">
@@ -95,14 +93,14 @@
     @if(topProducts.length > 0){
     <app-chart-bar [data]="topProducts"></app-chart-bar>
     }@else {
-    <p class=""> {{ "general.no-data" | translate }}</p>
+    <p class="dashboard-empty">{{ "general.no-data" | translate }}</p>
     }
   </div>
   <div class="charts-row__item">
     @if(paymentMethods.length > 0){
     <app-chart-donut [data]="paymentMethods"></app-chart-donut>
     }@else {
-    <p class=""> {{ "general.no-data" | translate }}</p>
+    <p class="dashboard-empty">{{ "general.no-data" | translate }}</p>
     }
   </div>
 </div>
@@ -151,6 +149,6 @@
     </table>
   </div>
   }@else {
-  <p class="">{{ "general.no-low-stock" | translate }}</p>
+  <p class="dashboard-empty">{{ "general.no-low-stock" | translate }}</p>
   }
 </div>

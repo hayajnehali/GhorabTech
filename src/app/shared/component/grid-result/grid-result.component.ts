@@ -7,8 +7,6 @@ import {
   contentChildren,
   input,
   model,
-  OnDestroy,
-  OnInit,
   output,
   signal,
 } from '@angular/core';
@@ -21,20 +19,11 @@ import {
   GridExpandedDirective,
 } from './components/grid-column.directive';
 import { SelectionModel } from '@angular/cdk/collections';
-import { debounceTime, Subject } from 'rxjs';
 import { PageEvent } from '../pagination/pagination.component';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSortModule } from '@angular/material/sort';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { A11yModule } from '@angular/cdk/a11y';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-
-export interface LazyLoadEvent {
-  first: number;
-  rows: number;
-  sortField: string | null;
-  sortOrder: 1 | -1 | null;
-}
 
 @Component({
   selector: 'grid-result',
@@ -46,7 +35,6 @@ export interface LazyLoadEvent {
     CommonModule,
     MatTableModule,
     MatPaginatorModule,
-    MatSortModule,
     MatCheckboxModule,
     MatIconModule,
     MatButtonModule,
@@ -55,13 +43,14 @@ export interface LazyLoadEvent {
     TranslateModule
   ],
 })
-export class GridResultComponent implements OnInit, OnDestroy {
+export class GridResultComponent {
   /* ── inputs ── */
   data = input<any[]>([]);
   totalRecords = input<number>(0);
   loading = input<boolean>(false);
   dataKey = input<string>('id');
   pageSize = input<number>(5);
+  pageIndex = input<number>(0); // يبدأ من 0
   allowSelection = input<boolean>(false);
   allowExpand = input<boolean>(false);
   externalColumns = input<readonly GridColumnDirective[]>([]);
@@ -101,43 +90,12 @@ export class GridResultComponent implements OnInit, OnDestroy {
 
   /* ── internal state ── */
   expandedRow = signal<any>(null); // one row open at a time (Material pattern)
-  pageIndex = signal<number>(0);
-  sortField = signal<string | null>(null);
-  sortOrder = signal<1 | -1 | null>(null);
 
   /** CDK SelectionModel — source of truth for checkboxes */
   selModel = new SelectionModel<any>(true, []);
-  private lazySubject = new Subject<LazyLoadEvent>();
-  private destroy$ = new Subject<void>();
-
-  ngOnInit() {
-    this.lazySubject
-      .pipe(debounceTime(100))
-      .subscribe( 
-    );
-    this.emitLazy(); // trigger initial load
-  }
-
-  ngOnDestroy() {
-    this.lazySubject.complete();
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-
   /* ── pagination ── */
   onPage(event: PageEvent) { 
     this.onLazyLoad.emit(event);
-  }
-
-  /* ── sort ── */
-  onSort(sort: any) {
-    //Sort) {
-    this.sortField.set(sort.active || null);
-    this.sortOrder.set(
-      sort.direction === 'asc' ? 1 : sort.direction === 'desc' ? -1 : null,
-    );
-    this.pageIndex.set(0);
-    this.emitLazy(0);
   }
 
   /* ── selection ── */
@@ -180,15 +138,6 @@ export class GridResultComponent implements OnInit, OnDestroy {
     return (
       field.split('.').reduce<any>((acc, key) => acc?.[key], rowData) ?? null
     );
-  }
-
-  private emitLazy(pageIndex = this.pageIndex(), pageSize = this.pageSize()) {
-    this.lazySubject.next({
-      first: pageIndex * pageSize,
-      rows: pageSize,
-      sortField: this.sortField(),
-      sortOrder: this.sortOrder(),
-    });
   }
 
   readonly isDetailRow = (_index: number, _row: any) => this.allowExpand();
