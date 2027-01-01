@@ -7,6 +7,7 @@ import { ImageComponent } from '@shared/component/img/image/image.component';
 import { CommonModule } from '@angular/common';
 import { AdminModuleRoutingModule } from 'app/features/admin/admin-routing.module';
 import { register } from 'swiper/element/bundle';
+import { ProductPriceComponent } from '@shared/component/product-price/product-price.component';
 import { SharedModule } from '@shared/shared.module';
 import { ProductCollectionService } from '@shared/services/product-collection.service';
 import {
@@ -23,6 +24,7 @@ register();
     ImageComponent,
     AdminModuleRoutingModule,
     SharedModule,
+    ProductPriceComponent,
   ],
   templateUrl: './product-collection-section.component.html',
   styleUrl: './product-collection-section.component.scss',

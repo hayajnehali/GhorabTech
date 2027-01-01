@@ -48,6 +48,8 @@
     "upload-images": "Upload Images",
     "save": "Save",
     "back": "Back",
+    "sort-by": "Sort by",
+    "all-of": "All {{name}}",
     "filter-by": "Filter By",
     "home": "Home",
     "JOD": "JOD",
@@ -290,6 +292,7 @@
     "close-image": "Close image",
     "previous-image": "Previous image",
     "next-image": "Next image",
+    "price-from": "From",
     "whatsapp-inquiry": "Ask via WhatsApp",
     "whatsapp-message": "Hello, I would like to ask about the price of: {{name}}\n{{url}}",
     "product-details": "Product Details",
@@ -569,5 +572,24 @@
     "add-delivery-time-slot": "Add Delivery Time Slot",
     "edit-delivery-time-slot": "Edit Delivery Time Slot",
     "field-manage-delivery-time-slot": "Please fill in the fields below to accurately manage the delivery time slot."
+  },
+  "sort": {
+    "price-asc": "Price: low to high",
+    "price-desc": "Price: high to low",
+    "newest": "Newest"
+  },
+  "price-filter": {
+    "title": "Price",
+    "up-to": "Up to {{max}} JOD",
+    "between": "{{min}} - {{max}} JOD",
+    "from": "{{min}} JOD and over",
+    "min": "From",
+    "max": "To",
+    "min-label": "Lowest price",
+    "max-label": "Highest price",
+    "apply": "Apply",
+    "clear": "Clear filter",
+    "empty": "No products at this price",
+    "count": "Products: {{n}}"
   }
 }

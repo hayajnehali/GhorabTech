@@ -295,12 +295,9 @@
                 </div>
                 <div class="card-body text-center">
                   <p class="text-truncate px-2">{{ similar.name.local }}</p>
-                  @if (similar.variants?.[0]?.price != null) {
-                    <div class="price-tag">
-                      <small>{{ "general.currency-short" | translate }}</small>
-                      {{ similar.variants?.[0]?.price }}
-                    </div>
-                  }
+                  <app-product-price
+                    [variants]="similar.variants"
+                  ></app-product-price>
                 </div>
               </a>
             </div>

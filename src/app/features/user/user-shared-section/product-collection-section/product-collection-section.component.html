@@ -74,12 +74,9 @@
 
               <div class="card-body text-center">
                 <p class="text-truncate px-2">{{ item.product.name.local }}</p>
-                @if (item.product.variants?.[0]?.price != null) {
-                  <div class="price-tag">
-                    <small>{{ "general.currency-short" | translate }}</small>
-                    {{ item.product.variants?.[0]?.price }}
-                  </div>
-                }
+                <app-product-price
+                  [variants]="item.product.variants"
+                ></app-product-price>
               </div>
             </div>
           </div>

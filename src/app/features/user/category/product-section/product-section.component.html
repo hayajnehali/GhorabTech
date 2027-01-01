@@ -1,131 +1,191 @@
-<div class="container">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <div class="row w-100">
-      <div class="col-12 my-4">
-        <div class="row">
-          <div class="col-md-10 col-8">
-            <div class="breadcrumb-nav" aria-label="breadcrumb">
-              <ol class="breadcrumb-list">
-                <li class="breadcrumb-item">
-                  <a class="breadcrumb-link" [routerLink]="['/']">
-                    <i class="fa-solid fa-house"></i>
-                    <span>{{ "general.home" | translate }}</span>
-                  </a>
-                </li>
-                @if (!fromSearch && hasData) { 
-                  <li class="breadcrumb-item active">
-                    <span class="breadcrumb-link">
-                      <span>{{
-                        dataSource.data[0].productCategory.name.local
-                      }}</span>
-                    </span>
-                  </li>
-                } @else {
-                  <li class="breadcrumb-item active">
-                    <span class="breadcrumb-link">
-                      <span
-                        >{{ "general.result-for" | translate }}
-                        {{ filter.name }}</span
-                      >
-                    </span>
-                  </li>
-                }
-              </ol>
-            </div>
-          </div>
-          <div class="col-md-2 col-4">
-            <nav class="sort-nav" aria-label="sort">
-              <button
-                type="button"
-                class="sort-trigger"
-                [class.open]="sortMenuOpen"
-                (click)="toggleSortMenu()"
+<div class="container product-listing">
+  <div class="product-listing__head">
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item">
+          <a class="breadcrumb-link" [routerLink]="['/']">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>{{ "general.home" | translate }}</span>
+          </a>
+        </li>
+        @if (fromSearch) {
+          <li class="breadcrumb-item active">
+            <span class="breadcrumb-link">
+              {{ "general.result-for" | translate }} {{ filter.name }}
+            </span>
+          </li>
+        } @else if (categoryName) {
+          @if (filter.productCategoryId) {
+            <li class="breadcrumb-item">
+              <a
+                class="breadcrumb-link"
+                [routerLink]="['/user/category', filter.categoryId, 'products']"
               >
-                <i class="fa-solid fa-arrow-down-wide-short"></i>
-                <span>{{ "general.filter-by" | translate }}</span>
-                <i class="fa-solid fa-chevron-down sort-trigger__chevron"></i>
-              </button>
-              <ul class="sort-menu" [class.open]="sortMenuOpen">
-                <li>
-                  <a
-                    class="sort-menu__item"
-                    (click)="onSort('name', orderBy.Asc); closeSortMenu()"
-                  >
-                    <i class="fa-solid fa-arrow-up-a-z"></i>
-                    {{ "general.A-Z" | translate }}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    class="sort-menu__item"
-                    (click)="onSort('name', orderBy.Desc); closeSortMenu()"
-                  >
-                    <i class="fa-solid fa-arrow-down-z-a"></i>
-                    {{ "general.Z-A" | translate }}
-                  </a>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-0 col-sm-0"></div>
-      <div class="col-md-12 col-sm-12">
-        @if (dataSource.data.length > 0) {
-          <div class="row g-4 product-section">
-            @for (product of dataSource.data; track $index) {
-              <div class="card-container">
-                <div
-                  class="product-card"
-                  [routerLink]="
-                    fromSearch
-                      ? ['/user/category/view-product', product.id]
-                      : [product.id]
-                  "
-                >
-                  <div class="image-container">
-                    <!-- @if (product.discountRated) {
-                      <div class="discountRated">
-                        {{ product.discountRated }}
-                        {{ "general.percent-off" | translate }}
-                      </div>
-                    }  -->
-                    @for (item of product.productImages; track $index) {
-                      @if (item && item?.guidName && $index == 0) {
-                        <app-image
-                          [src]="item.guidName"
-                          class="main-img"
-                          [alt]="product.name.local"
-                        ></app-image>
-                      }
-                    }
-                  </div>
-
-                  <div class="card-body text-center">
-                    <p class="text-truncate px-2">{{ product.name.local }}</p>
-                    @if (product.variants?.[0]?.price != null) {
-                      <div class="price-tag">
-                        <small>{{ "general.currency-short" | translate }}</small>
-                        {{ product.variants?.[0]?.price }}
-                      </div>
-                    }
-                  </div>
-                </div>
-              </div>
-            }
-          </div>
-        } @else {
-          <app-no-data></app-no-data>
+                {{ categoryName.local }}
+              </a>
+            </li>
+            <li class="breadcrumb-item active">
+              <span class="breadcrumb-link">{{ subCategoryName?.local }}</span>
+            </li>
+          } @else {
+            <li class="breadcrumb-item active">
+              <span class="breadcrumb-link">{{ categoryName.local }}</span>
+            </li>
+          }
         }
-      </div>
-      <div class="col-12">
-        <app-pagination
-          [length]="totalNumberOf"
-          (page)="onPageChange($event)"
-          [pageSizeOptions]="pageSizeOptions"
-          showFirstLastButtons
-        ></app-pagination>
-      </div>
+      </ol>
+    </nav>
+
+    <div class="sort-nav">
+      <button
+        type="button"
+        class="sort-trigger"
+        [class.open]="sortMenuOpen"
+        [attr.aria-expanded]="sortMenuOpen"
+        (click)="toggleSortMenu()"
+      >
+        <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
+        <span>
+          {{ activeSort?.label ?? "general.sort-by" | translate }}
+        </span>
+        <i
+          class="fa-solid fa-chevron-down sort-trigger__chevron"
+          aria-hidden="true"
+        ></i>
+      </button>
+      <ul class="sort-menu" [class.open]="sortMenuOpen">
+        @for (option of sortOptions; track option.key) {
+          <li>
+            <button
+              type="button"
+              class="sort-menu__item"
+              [class.sort-menu__item--active]="option === activeSort"
+              [attr.aria-pressed]="option === activeSort"
+              (click)="selectSort(option)"
+            >
+              <i class="fa-solid {{ option.icon }}" aria-hidden="true"></i>
+              {{ option.label | translate }}
+            </button>
+          </li>
+        }
+      </ul>
     </div>
   </div>
+
+  <div
+    class="price-filter"
+    role="group"
+    [attr.aria-label]="'price-filter.title' | translate"
+  >
+    <span class="price-filter__title">
+      {{ "price-filter.title" | translate }}
+    </span>
+    <div class="price-filter__ranges">
+      @for (range of priceRanges; track range.label) {
+        <button
+          type="button"
+          class="price-filter__chip"
+          [class.price-filter__chip--active]="isActiveRange(range)"
+          [attr.aria-pressed]="isActiveRange(range)"
+          (click)="selectRange(range)"
+        >
+          {{ range.label | translate: { min: range.min, max: range.max } }}
+        </button>
+      }
+    </div>
+
+    <form class="price-filter__custom" (ngSubmit)="applyCustomPrice()">
+      <input
+        type="number"
+        inputmode="decimal"
+        min="0"
+        step="any"
+        name="minPrice"
+        [(ngModel)]="minInput"
+        [placeholder]="'price-filter.min' | translate"
+        [attr.aria-label]="'price-filter.min-label' | translate"
+      />
+      <span aria-hidden="true">-</span>
+      <input
+        type="number"
+        inputmode="decimal"
+        min="0"
+        step="any"
+        name="maxPrice"
+        [(ngModel)]="maxInput"
+        [placeholder]="'price-filter.max' | translate"
+        [attr.aria-label]="'price-filter.max-label' | translate"
+      />
+      <button type="submit" class="btn btn-primary">
+        {{ "price-filter.apply" | translate }}
+      </button>
+    </form>
+
+    @if (hasPriceFilter) {
+      <button type="button" class="price-filter__clear" (click)="clearPrice()">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        {{ "price-filter.clear" | translate }}
+      </button>
+    }
+  </div>
+
+  @if (loaded) {
+    <p class="product-listing__count" aria-live="polite">
+      {{ "price-filter.count" | translate: { n: totalNumberOf } }}
+    </p>
+  }
+
+  @if (dataSource.data.length > 0) {
+    <div class="row g-4 product-section">
+      @for (product of dataSource.data; track product.id) {
+        <div class="card-container">
+          <a
+            class="product-card"
+            [routerLink]="
+              filter.productCategoryId
+                ? ['./', product.id]
+                : ['/user/category/view-product', product.id]
+            "
+          >
+            <div class="image-container">
+              @if (product.productImages[0]?.guidName) {
+                <app-image
+                  [src]="product.productImages[0].guidName"
+                  class="main-img"
+                  [alt]="product.name.local"
+                ></app-image>
+              }
+            </div>
+
+            <div class="card-body text-center">
+              <p class="text-truncate px-2">{{ product.name.local }}</p>
+              <app-product-price
+                [variants]="product.variants"
+              ></app-product-price>
+            </div>
+          </a>
+        </div>
+      }
+    </div>
+
+    <app-pagination
+      [length]="totalNumberOf"
+      [pageSize]="filter.pageSize"
+      [pageIndex]="filter.pageIndex - 1"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="onPageChange($event)"
+    ></app-pagination>
+  } @else if (loaded) {
+    @if (hasPriceFilter) {
+      <div class="surface-card product-listing__empty">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <h2>{{ "price-filter.empty" | translate }}</h2>
+        <button type="button" class="btn btn-primary" (click)="clearPrice()">
+          {{ "price-filter.clear" | translate }}
+        </button>
+      </div>
+    } @else {
+      <app-no-data></app-no-data>
+    }
+  }
 </div>

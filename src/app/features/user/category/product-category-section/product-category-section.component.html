@@ -30,7 +30,7 @@
               <div class="navbar-collapse">
                 <ul class="navbar-nav">
                   <li class="nav-item header__top__hover mx-2">
-                    <span>{{ "general.filter-by" | translate }}</span>
+                    <span>{{ "general.sort-by" | translate }}</span>
                     <ul class="dropdown-menu-list">
                       <li>
                         <a
@@ -116,6 +116,8 @@
         <mat-paginator
           class="mat-paginator"
           [length]="totalNumberOf"
+          [pageSize]="filter.pageSize"
+          [pageIndex]="filter.pageIndex - 1"
           (page)="onPageChange($event)"
           [pageSizeOptions]="[5, 10, 20]"
           showFirstLastButtons

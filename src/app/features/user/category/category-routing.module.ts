@@ -29,4 +29,9 @@ export const categoryRoutes: Routes = [
     path: 'view-product/:productId',
     component: ProductViewComponent,
   },
+  // بعد list-product وview-product حتى لا يطابق بحثاً كلمته products
+  {
+    path: ':id/products',
+    component: ProductSectionComponent,
+  },
 ];

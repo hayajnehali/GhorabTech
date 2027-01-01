@@ -50,6 +50,8 @@
     "upload-images": "تحميل الصور",
     "save": "حفظ",
     "back": "العوده",
+    "sort-by": "ترتيب حسب",
+    "all-of": "كل {{name}}",
     "filter-by": "تصفية حسب",
     "home": "ألصفحة الرئيسية",
     "JOD": "دينار أردني",
@@ -292,6 +294,7 @@
     "close-image": "إغلاق الصورة",
     "previous-image": "الصورة السابقة",
     "next-image": "الصورة التالية",
+    "price-from": "من",
     "whatsapp-inquiry": "استفسر عبر واتساب",
     "whatsapp-message": "مرحبًا، أود الاستفسار عن سعر: {{name}}\n{{url}}",
     "product-details": "تفاصيل المنتج",
@@ -572,5 +575,24 @@
     "add-delivery-time-slot": "إضافة موعد تسليم",
     "edit-delivery-time-slot": "تعديل موعد تسليم",
     "field-manage-delivery-time-slot": "يرجى تعبئة الحقول أدناه لإدارة موعد التسليم بدقة."
+  },
+  "sort": {
+    "price-asc": "الأقل سعراً",
+    "price-desc": "الأعلى سعراً",
+    "newest": "الأحدث"
+  },
+  "price-filter": {
+    "title": "السعر",
+    "up-to": "حتى {{max}} د.أ",
+    "between": "{{min}} - {{max}} د.أ",
+    "from": "{{min}} د.أ فأكثر",
+    "min": "من",
+    "max": "إلى",
+    "min-label": "أقل سعر",
+    "max-label": "أعلى سعر",
+    "apply": "تطبيق",
+    "clear": "امسح الفلتر",
+    "empty": "لا توجد منتجات بهذا السعر",
+    "count": "عدد المنتجات: {{n}}"
   }
 }

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { environment } from '@shared/environment/environment'; 
 
@@ -13,12 +13,10 @@ export class FooterComponent {
   language=environment.language_KEY
   currentYear = new Date().getFullYear();
   currentLang =localStorage.getItem(this.language) || 'ar';
-  constructor(private translate: TranslateService, private router: Router) {}
+  constructor(private translate: TranslateService) {}
   switchLanguage(language: string) {
     this.translate.use(language); 
     localStorage.setItem(this.language, language);
-    this.router.navigate([this.router.url]).then(() => {
-      window.location.reload();
-    });
+    window.location.reload(); // يبقى على نفس الرابط مع الترتيب والفلترة
   }
 }

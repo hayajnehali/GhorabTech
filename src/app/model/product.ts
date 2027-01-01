@@ -32,6 +32,9 @@ export class ProductResult extends ModelBase {
 }
 
 export class ProductFilter extends FilterBase {
+  categoryId?: string | null;
+  minPrice?: number | null;
+  maxPrice?: number | null;
   productCategoryId?: string | null;
   name: string | null | undefined;
 }
