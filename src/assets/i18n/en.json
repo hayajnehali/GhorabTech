@@ -264,22 +264,19 @@
     },
     "follow-us": "FOLLOW US"
   },
-  "reviews-section": {
-    "title": "Flower Delivery Amman Jordan | Gifts Online | Send Flowers To Amman And Jordan",
-    "subtitle": "The top rated service for Flower Delivery in Amman and Jordan",
-    "fb": {
-      "title": "Rusul Flower & Gift Delivery",
-      "text": "4.8 Stars - Based on 680 User Reviews"
-    },
-    "google": {
-      "title": "Rusul Flowers & Gifts",
-      "text": "4.8 Stars - Based on +100 User Reviews"
-    },
-    "delivery": {
-      "title": "FREE AND SAME-DAY*",
-      "text": "FLOWER DELIVERY IN AMMAN, IRBID, ZARQA, ALSALT, MADABA, AJLUN, JERASH & MAFRAQ",
-      "note": "* Orders above 100 JOD"
-    }
+  "home": {
+    "categories-title": "Shop by category",
+    "offers-title": "Offers",
+    "offers-text": "Lower prices on items available now.",
+    "newest-title": "New arrivals",
+    "recent-title": "Recently viewed",
+    "steps-title": "How to order",
+    "step-choose-title": "Choose your gift",
+    "step-choose-text": "Browse flowers, cakes and perfumes, and add what you like to the cart.",
+    "step-schedule-title": "Set the time and address",
+    "step-schedule-text": "Enter the recipient's address and choose the delivery day and time.",
+    "step-preview-title": "See it before delivery",
+    "step-preview-text": "We send you a photo of your gift before it reaches your loved one."
   },
   "footer": {
     "tagline": "Carefully chosen flowers and gifts, delivered across Jordan.",
@@ -311,6 +308,9 @@
     "manage-product-categories": "Subcategories inside this category"
   },
   "product": {
+    "sold-out": "Sold out",
+    "discount-badge": "{{n}}% off",
+    "price-before": "Price before discount",
     "product-list": "Product List",
     "product-description": " Product Description",
     "options-price": "Options Price",

@@ -283,26 +283,7 @@
         <div class="row product-section">
           @for (similar of similarProducts; track similar.id) {
             <div class="card-container">
-              <a
-                class="product-card"
-                [routerLink]="['/user/category/view-product', similar.id]"
-              >
-                <div class="image-container">
-                  @if (similar.productImages[0]?.guidName) {
-                    <app-image
-                      [src]="similar.productImages[0]?.guidName"
-                      class="main-img"
-                      [alt]="similar.name.local"
-                    ></app-image>
-                  }
-                </div>
-                <div class="card-body text-center">
-                  <p class="text-truncate px-2">{{ similar.name.local }}</p>
-                  <app-product-price
-                    [variants]="similar.variants"
-                  ></app-product-price>
-                </div>
-              </a>
+              <app-store-product-card [product]="similar"></app-store-product-card>
             </div>
           }
         </div>
@@ -358,6 +339,3 @@
     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
   </button>
 </dialog>
-
-<hr class="mx-5" />
-<app-reviews-section></app-reviews-section>

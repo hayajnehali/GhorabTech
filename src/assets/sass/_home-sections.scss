@@ -1,4 +1,4 @@
-// أقسام الصفحة الرئيسية: شريط الثقة، التقييمات، والتواصل
+// أقسام الصفحة الرئيسية: شريط الثقة، الأقسام، سطر المنتجات، خطوات الطلب، والتواصل
 @use "variable" as *;
 
 .trust-bar {
@@ -45,36 +45,6 @@
     li {
       padding: 0.75rem 1rem;
     }
-  }
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 380px));
-  justify-content: center;
-  gap: 1.25rem;
-
-  @media (max-width: 575.98px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.review-box {
-  padding: 1.5rem 1.25rem;
-
-  h5 {
-    margin: 0.75rem 0 0.35rem;
-    font-weight: 700;
-  }
-
-  .stars {
-    margin-bottom: 0.35rem;
-    letter-spacing: 2px;
-  }
-
-  p {
-    margin: 0;
-    color: $para-color;
   }
 }
 
@@ -128,5 +98,218 @@
       color: $white-color;
       background-color: $primary-color;
     }
+  }
+}
+
+// المسافة واحدة بين كل سكشنز الرئيسية
+.home-section.home-section {
+  padding: 1.5rem 0.75rem;
+
+  .home-section__text {
+    margin: -0.25rem 0 0.5rem;
+    color: $para-color;
+    text-align: center;
+  }
+}
+
+// تسوّق حسب القسم
+.home-categories__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.category-tile {
+  position: relative;
+  flex: 0 1 calc((100% - 3 * 1.25rem) / 4);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: $table-head;
+  border-radius: 18px;
+  box-shadow: $card-shadow;
+
+  // ثلاثة أقسام أو أقل: كروت أعرض بدل فراغ على الجانبين
+  &:first-child:nth-last-child(-n + 3),
+  &:first-child:nth-last-child(-n + 3) ~ & {
+    flex-basis: calc((100% - 2 * 1.25rem) / 3);
+    aspect-ratio: 4 / 3;
+  }
+
+  img {
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  &__name {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 3rem 1.1rem 1rem;
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    color: $white-color;
+    background: linear-gradient(transparent, rgba($primary-color, 0.82));
+
+    i {
+      font-size: 1rem;
+      color: $accent-gold;
+
+      html[dir="rtl"] & {
+        transform: scaleX(-1);
+      }
+    }
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $gold-dark;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 991.98px) {
+    &,
+    &:first-child:nth-last-child(-n + 3),
+    &:first-child:nth-last-child(-n + 3) ~ & {
+      flex-basis: calc((100% - 0.75rem) / 2);
+      aspect-ratio: 1;
+    }
+
+    // عدد فردي: أول قسم بعرض السطر
+    &:first-child:nth-last-child(odd) {
+      flex-basis: 100%;
+      aspect-ratio: 2 / 1;
+    }
+
+    &__name {
+      padding: 2rem 0.8rem 0.75rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .home-categories__grid {
+    gap: 0.75rem;
+  }
+}
+
+// سطر منتجات: خمسة كروت بمحاذاة باقي السكشنز
+.home-section .product-row.product-section {
+  gap: 1.25rem;
+  margin-inline: 0;
+
+  .card-container {
+    width: calc((100% - 4 * 1.25rem) / 5);
+    margin-bottom: 0;
+    padding: 0;
+  }
+}
+
+// على التابلت والموبايل سحب جانبي بدل صفوف ناقصة
+@media (max-width: 991.98px) {
+  .home-section .product-row.product-section {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    margin-inline: -0.75rem;
+    padding: 0.5rem 0.75rem 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card-container {
+      flex: 0 0 30%;
+      scroll-snap-align: start;
+      scroll-margin-inline: 0.75rem;
+
+      // كرت واحد يبقى في الوسط، وإذا زادت الكروت يبدأ السحب من أولها
+      &:first-child {
+        margin-inline-start: auto;
+      }
+
+      &:last-child {
+        margin-inline-end: auto;
+      }
+
+      @media (max-width: 767.98px) {
+        flex-basis: 46%;
+      }
+    }
+  }
+}
+
+// كيف تطلب
+.order-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 2rem 1.25rem 1.5rem;
+    text-align: center;
+  }
+
+  &__number {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    font-weight: 800;
+    color: $primary-color;
+    background: $accent-gold;
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  i {
+    font-size: 1.9rem;
+    color: $gold-dark;
+  }
+
+  h3 {
+    margin: 0.85rem 0 0.4rem;
+    font-size: var(--fs-h5);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--fs-label);
+    line-height: 1.7;
+    color: $para-color;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    li {
+      padding: 1.5rem 1rem 1.25rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-tile img {
+    transition: none;
   }
 }

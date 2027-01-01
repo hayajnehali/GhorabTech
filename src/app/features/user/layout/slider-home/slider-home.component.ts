@@ -27,7 +27,7 @@ export class SliderHomeComponent extends BaseListComponent<
 
   shopNow(): void {
     this.document
-      .querySelector('app-product-collection-section')
+      .querySelector('.home-section')
       ?.scrollIntoView({ block: 'start' });
   }
 
