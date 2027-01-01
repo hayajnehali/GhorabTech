@@ -1,3 +1,4 @@
+import { ALL_ITEMS } from '@models/filter-base';
 import { CommonModule } from '@angular/common';
 import { Component, Inject, inject, OnInit } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -66,7 +67,7 @@ export class LoginLogoutDialogComponent
 
   loadDeliveryZones() {
     let deliveryZoneFilter = new DeliveryZoneFilter();
-    deliveryZoneFilter.pageSize = 0; // Set pageSize to 0 to fetch all delivery zones
+    deliveryZoneFilter.pageSize = ALL_ITEMS;
     this.deliveryZoneService.getAll(deliveryZoneFilter).subscribe({
       next: (res) => {
         this.deliveryZones = res.items ?? [];
