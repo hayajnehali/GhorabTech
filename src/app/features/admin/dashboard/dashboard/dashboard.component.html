@@ -1,3 +1,10 @@
+<page-header
+  class="dashboard-header"
+  [title]="'dashboard.dashboard' | translate"
+  label="dashboard.overview"
+  icon="analytics"
+></page-header>
+
 <div class="dashboard-cards">
   @for (card of cards; track $index) {
   <div class="dashboard-card-col">

@@ -6,12 +6,13 @@
       icon="receipt_long"
     ></page-header>
 
+    <div class="search-page__filters">
     <div class="filter-panel">
       <form #myForm="ngForm">
         <div class="filter-row">
           <div class="filter-field">
             <label for="orderExitStatus" class="form-label-custom">
-              {{ "cart.order-exit-status" | translate }}
+              {{ "cart.order-status" | translate }}
             </label>
             <div class="filter-input-wrapper">
               <span class="material-icons filter-input-icon"
@@ -58,16 +59,17 @@
             </div>
           </div>
         </div>
-        <div class="btn-container">
-          <button
-            type="button"
-            class="btn btn-primary"
-            (click)="saveStatuses()"
-          >
-            {{ "general.save" | translate }}
-          </button>
-        </div>
       </form>
+    </div>
+    <div class="btn-container">
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="saveStatuses()"
+      >
+        {{ "general.save" | translate }}
+      </button>
+    </div>
     </div>
   </div>
 </div>

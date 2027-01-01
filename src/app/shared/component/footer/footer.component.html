@@ -1,41 +1,97 @@
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-content">
-
-      <div class="footer-section links">
-        <a routerLink="overview/about" class="footer-link">{{ "footer.about" | translate }}</a>
-        <span class="separator"></span>
-        <a routerLink="overview/privacy" class="footer-link">{{ "footer.privacy" | translate }}</a>
-        <span class="separator"></span>
-        <a routerLink="overview/terms" class="footer-link">{{ "footer.terms" | translate }}</a>
-        <span class="separator"></span>
-        <a routerLink="overview/contact" class="footer-link">{{ "footer.contact" | translate }}</a>
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a routerLink="/user" class="site-footer__logo">
+          <img
+            src="./assets/img/R.png"
+            [alt]="'general.store-name' | translate"
+            loading="lazy"
+          />
+        </a>
+        <p>{{ "footer.tagline" | translate }}</p>
       </div>
 
-      <div class="footer-section copyright">
-        <p>&copy; {{ currentYear }} {{ "footer.copyright" | translate }}</p>
-      </div>
+      @if (categories().length > 0) {
+        <nav aria-labelledby="footer-sections">
+          <h2 id="footer-sections">{{ "footer.sections" | translate }}</h2>
+          <ul>
+            @for (category of categories().slice(0, 6); track category.id) {
+              <li>
+                <a [routerLink]="['/user', 'category', category.id, 'products']">
+                  {{ category.name.local }}
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
 
-      <div class="footer-section payment">
-        <div class="payment-wrapper">
-          <span class="pay-icon apple" title="Apple Pay"><i class="fab fa-apple-pay"></i></span>
-          <span class="pay-icon visa" title="VISA"><i class="fab fa-cc-visa"></i></span>
-          <span class="pay-icon paypal" title="PayPal"><i class="fab fa-cc-paypal"></i></span>
-        </div>
-      </div>
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links">{{ "footer.links" | translate }}</h2>
+        <ul>
+          @if (authService.isAuthenticatedSignal() && !authService.isAdmin()) {
+            <li>
+              <a routerLink="/user/my-cart">{{ "cart.my-orders" | translate }}</a>
+            </li>
+          }
+          <li>
+            <a routerLink="/user/overview/about">{{ "footer.about" | translate }}</a>
+          </li>
+          <li>
+            <a routerLink="/user/overview/terms">{{ "footer.terms" | translate }}</a>
+          </li>
+          <li>
+            <a routerLink="/user/overview/privacy">{{ "footer.privacy" | translate }}</a>
+          </li>
+        </ul>
+      </nav>
 
+      <div>
+        <h2>{{ "footer.contact-title" | translate }}</h2>
+        <ul>
+          <li>
+            <a
+              [href]="'https://wa.me/' + phoneNumber"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              <bdi dir="ltr">+{{ phoneNumber }}</bdi>
+            </a>
+          </li>
+          <li>{{ "contact.hours-value" | translate }}</li>
+          <li>
+            <a routerLink="/user/overview/contact">{{ "footer.contact" | translate }}</a>
+          </li>
+        </ul>
+        @if (socialLinks.length > 0) {
+          <div class="site-footer__social">
+            @for (link of socialLinks; track link.url) {
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+                <i [class]="link.icon" aria-hidden="true"></i>
+              </a>
+            }
+          </div>
+        }
+      </div>
     </div>
 
-    <div class="footer-bottom">
-      <div class="footer-section languages">
-        <a (click)="switchLanguage('ar')"
-           [class.active]="currentLang === 'ar'"
-           class="lang-link">العربية</a>
-        <span class="separator"></span>
-        <a (click)="switchLanguage('en')"
-           [class.active]="currentLang === 'en'"
-           class="lang-link">English</a>
+    <div class="site-footer__bottom">
+      <p>&copy; {{ currentYear }} {{ "footer.copyright" | translate }}</p>
+      <div class="payment-marks" [attr.aria-label]="'footer.pay-with' | translate">
+        <span class="payment-marks__item">
+          <img src="./assets/img/icon/visa.svg" alt="Visa" loading="lazy" />
+        </span>
+        <span class="payment-marks__item payment-marks__item--cliq">
+          <img
+            src="./assets/img/icon/final_cliq_logo-02_1_0.png"
+            alt="CliQ"
+            loading="lazy"
+          />
+        </span>
       </div>
+      <app-language-button></app-language-button>
     </div>
   </div>
 </footer>

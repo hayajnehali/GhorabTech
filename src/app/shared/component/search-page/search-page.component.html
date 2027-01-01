@@ -2,9 +2,10 @@
   @if (!disableSearchContainer()) {
     <div class="search-page__header">
       <ng-content select="page-header"></ng-content>
-      <ng-content select="page-filter"></ng-content>
+      <div class="search-page__filters" [hidden]="!pageFilter()">
+        <ng-content select="page-filter"></ng-content>
 
-      @if (pageFilter()) {
+        @if (pageFilter()) {
         <div class="btn-container">
           <button type="button" (click)="reset()" class="btn btn-secondary">
             {{ "general.reset" | translate }}
@@ -13,7 +14,8 @@
             {{ "general.search" | translate }}
           </button>
         </div>
-      }
+        }
+      </div>
     </div>
   }
   <div class="search-page__body">

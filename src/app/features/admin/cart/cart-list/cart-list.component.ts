@@ -6,6 +6,7 @@ import {
   OrderExitStatus,
   PaymentMethod,
 } from '@shared/Enum/cart-enum';
+import { statusBadgeClass } from '@shared/Enum/order-status-badge';
 import { CartService } from '@shared/services/cart.service';
 
 @Component({
@@ -49,13 +50,7 @@ export class CartListComponent extends BaseListComponent<
     };
   }
 
-  /** RequiresAction تصبح status-badge--requires-action */
-  badgeClass(status: string | undefined): string {
-    const name = (status ?? 'Draft')
-      .replace(/([a-z])([A-Z])/g, '$1-$2')
-      .toLowerCase();
-    return `status-badge--${name}`;
-  }
+  readonly badgeClass = statusBadgeClass;
 
   getCartStatusName(status: number): string {
     return CartStatus[status];

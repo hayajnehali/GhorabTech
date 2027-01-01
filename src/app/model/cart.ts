@@ -22,6 +22,8 @@ export class Cart extends ModelBase {
   registrationWay: typeof RegistrationWay;
 }
 export class CartResult extends ModelBase {
+  orderNumber?: string;
+  total?: number;
   userName?: string;
   cartItems: CartItemResult[] = [];
   paymentStatus?: CartStatus;

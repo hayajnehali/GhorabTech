@@ -9,6 +9,11 @@
   "addProduct": "Add Product",
   "add": "Add",
   "general": {
+    "home-short": "Home",
+    "store-name": "Rusul",
+    "my-account": "My account",
+    "close": "Close",
+    "sections-of": "{{name}} sections",
     "no-data": "No Data Available",
     "year": "Year",
     "month": "Month",
@@ -263,11 +268,16 @@
     }
   },
   "footer": {
-    "terms": "TERMS & CONDITIONS",
-    "privacy": "PRIVACY POLICY",
+    "tagline": "Carefully chosen flowers and gifts, delivered across Jordan.",
+    "sections": "Categories",
+    "links": "Useful links",
+    "contact-title": "Contact us",
+    "pay-with": "We accept",
+    "terms": "Terms & conditions",
+    "privacy": "Privacy policy",
     "faqs": "FAQS",
-    "about": "ABOUT US",
-    "contact": "CONTACT US",
+    "about": "About us",
+    "contact": "Contact us",
     "copyright": "Rusul. All rights reserved",
     "arabic": "العربية",
     "english": "English"
@@ -328,6 +338,11 @@
     "with-price": "Has a price"
   },
   "cart": {
+    "my-orders": "My orders",
+    "my-orders-text": "Follow your orders and open any of them to see its items.",
+    "order-number": "Order number",
+    "order": "Order",
+    "order-status": "Order status",
     "empty-title": "Your cart is empty",
     "empty-text": "Add products to your cart, then come back to complete your order.",
     "increase-quantity": "Increase quantity",
@@ -397,7 +412,7 @@
     "Pending": "Pending",
     "Processing": "Processing",
     "Shipped": "Shipped",
-    "InTransit": "InTransit",
+    "InTransit": "In transit",
     "Delivered": "Delivered",
     "Rejected": "Rejected",
     "Cancelled": "Cancelled",
@@ -408,7 +423,7 @@
   "cartStatus": {
     "Draft": "Draft",
     "Pending": "Pending",
-    "RequiresAction": "RequiresAction",
+    "RequiresAction": "Requires action",
     "Processing": "Processing",
     "Paid": "Paid",
     "Refunded": "Refunded",
@@ -421,6 +436,10 @@
     "Cliq": "Cliq"
   },
   "dashboard": {
+    "overview": "Sales, orders and stock at a glance",
+    "menu-sales": "Sales",
+    "menu-products": "Products",
+    "menu-store": "Store",
     "dashboard": "Dashboard",
     "total-sales": "Total Sales",
     "total-orders": "Total Orders",

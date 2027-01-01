@@ -1,83 +1,49 @@
-@if (responsiveService.isMobile() && responsiveService.isNavBarOpen()) {
-  <nav class="mobile-nav-overlay">
-    <div class="nav-container">
-      <ul class="nav-list">
-        <li class="nav-item">
-          <span class="nav-link">
-            <mat-icon class="menu_icon" (click)="responsiveService.navBarOpen()"
-              >close</mat-icon
-            >
-          </span>
-        </li>
-        @for (r of routesList; track $index) {
-          @if (r.data?.["showInSidebar"]) {
-            <li class="nav-item">
-              <span class="nav-link" (click)="goToPath(r.path)">
-                <mat-icon class="menu_icon">{{ r.data?.["icon"] }}</mat-icon>
-                <span class="link-label">{{
-                  r.data?.["label"] ?? "" | translate
-                }}</span>
-                @if (r.path === "cart" && newOrders() > 0) {
-                  <span
-                    class="menu-badge"
-                    [attr.aria-label]="'cart.new-orders' | translate: { n: newOrders() }"
-                    >{{ newOrders() }}</span
-                  >
-                }
-              </span>
-            </li>
-          }
-        }
-
-        <li class="nav-item special-item">
-          <app-login-logout-button></app-login-logout-button>
-        </li>
-        <li class="nav-item special-item">
-          <app-language-button></app-language-button>
-        </li>
-      </ul>
-    </div>
-  </nav>
-}
 <mat-sidenav-container autosize>
   <mat-sidenav
     class="admin-mat-sidenav"
-    [ngClass]="{ collapsed: isCollapsed }"
+    [class.collapsed]="isCollapsed && !responsiveService.isMobile()"
     [mode]="responsiveService.isMobile() ? 'over' : 'side'"
-    [opened]="!responsiveService.isMobile()"
+    [opened]="!responsiveService.isMobile() || responsiveService.isNavBarOpen()"
+    (closedStart)="responsiveService.isNavBarOpen.set(false)"
   >
-    <div class="sidebar-header">
-      <button
-        mat-icon-button
-        (click)="toggleMenu()"
-        class="toggle-btn"
-        [attr.aria-label]="'general.menu' | translate"
+    <div class="admin-menu__head">
+      <a
+        routerLink="dashboard"
+        class="admin-menu__logo"
+        [attr.aria-label]="'dashboard.dashboard' | translate"
+        (click)="closeOnMobile()"
       >
-        <mat-icon>{{ isCollapsed ? "menu" : "menu_open" }}</mat-icon>
-      </button>
+        <img src="./assets/img/R.png" alt="" />
+      </a>
+      @if (responsiveService.isMobile()) {
+        <button
+          type="button"
+          class="icon-button"
+          [attr.aria-label]="'general.close' | translate"
+          (click)="closeOnMobile()"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      }
     </div>
 
-    <div class="sidebar-nav-list-admin-layout">
-      @for (r of routesList; track $index) {
-        @if (r.data?.["showInSidebar"] ?? false) {
-          <a
-            [routerLink]="[r.path]"
-            routerLinkActive="active-link"
-            [attr.title]="
-              isCollapsed ? (r.data?.['label'] ?? '' | translate) : null
-            "
-            class="nav-item-admin-layout"
-          >
-            <div class="entry-admin-layout">
-              <mat-icon
-                [ngClass]="['menu-icon-admin-layout ', r.data?.['class'] || '']"
-                [fontIcon]="r.data?.['icon']"
-              ></mat-icon>
-              @if (!isCollapsed) {
-                <span class="menu-label">{{
-                  r.data?.["label"] ?? "" | translate
-                }}</span>
-              }
+    <nav class="admin-menu" [attr.aria-label]="'general.menu' | translate">
+      @for (group of menuGroups; track group.label) {
+        <div class="admin-menu__group">
+          <p class="admin-menu__title">{{ group.label | translate }}</p>
+          @for (r of group.routes; track r.path) {
+            <a
+              [routerLink]="[r.path]"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              class="admin-menu__link"
+              [attr.title]="isCollapsed ? (r.data?.['label'] | translate) : null"
+              (click)="closeOnMobile()"
+            >
+              <mat-icon>{{ r.data?.["icon"] }}</mat-icon>
+              <span class="admin-menu__label">{{
+                r.data?.["label"] | translate
+              }}</span>
               @if (r.path === "cart" && newOrders() > 0) {
                 <span
                   class="menu-badge"
@@ -85,24 +51,22 @@
                   >{{ newOrders() }}</span
                 >
               }
-            </div>
-          </a>
-        }
+            </a>
+          }
+        </div>
       }
-    </div>
+    </nav>
 
-    <div class="sidebar-footer">
-      <div class="footer-divider"></div>
-      <div class="nav-item-admin-layout footer-btn">
-        <app-login-logout-button></app-login-logout-button>
-      </div>
-      <div class="nav-item-admin-layout footer-btn">
-        <app-language-button></app-language-button>
-      </div>
+    <div class="admin-menu__footer">
+      <app-language-button></app-language-button>
+      <app-login-logout-button></app-login-logout-button>
     </div>
   </mat-sidenav>
   <mat-sidenav-content class="content-wrapper">
-    <app-admin-header-section [title]="sectionTitle()"></app-admin-header-section>
+    <app-admin-header-section
+      [collapsed]="isCollapsed"
+      (menuToggle)="toggleMenu()"
+    ></app-admin-header-section>
 
     <main class="page-content">
       <div class="container">

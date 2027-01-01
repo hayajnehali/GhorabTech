@@ -181,3 +181,34 @@
   font-size: var(--fs-small);
   color: $para-color;
 }
+
+// صفحة "طلباتي" ونافذة منتجات الطلب
+.customer-orders {
+  min-height: 50vh;
+
+  &__text {
+    margin-bottom: 1.25rem;
+    color: $para-color;
+    text-align: center;
+  }
+}
+
+.customer-order-items {
+  max-height: 88vh;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  background: $white-color;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+
+    h2 {
+      margin: 0;
+      font-size: var(--fs-h4);
+      font-weight: 700;
+    }
+  }
+}

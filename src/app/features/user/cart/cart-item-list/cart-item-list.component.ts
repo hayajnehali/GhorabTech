@@ -1,9 +1,8 @@
-import { Component, Inject, inject } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { BaseListComponent } from '@core/base/base-ilst-component'; 
+import { BaseListComponent } from '@core/base/base-ilst-component';
 import { CartItem, CartItemFilter, CartItemResult } from '@models/cart-item';
 import { CartItemService } from '@shared/services/cart-item.service';
-import { CartService } from '@shared/services/cart.service';
 
 @Component({
   selector: 'app-cart-item-list',
@@ -16,40 +15,25 @@ export class CartItemListComponent extends BaseListComponent<
   CartItemResult,
   CartItemFilter
 > {
-  paymentStatus: string[] = [];
-  cartService = inject(CartService);
-  loadingCart = true;
+  loaded = false;
+
   constructor(
-    readonly cartItemService: CartItemService,
+    private cartItemService: CartItemService,
     public dialogRef: MatDialogRef<CartItemListComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { cartId: string }
+    @Inject(MAT_DIALOG_DATA) data: { cartId: string },
   ) {
     super(cartItemService, CartItemFilter);
-    this.activatedRoute.params.subscribe((params) => {
-      this.filter.cartId = data.cartId ?? null;
-    });
-
-    this.displayedColumns = [
-      'img',
-      'product-name',
-      'details',
-      'quantity',
-      'total',
-    ];
+    this.filter.cartId = data.cartId;
   }
 
- override   loadData(): void {
-    this.loading = false;
+  override loadData(): void {
     const sub = this.cartItemService.getAllMyCartItem(this.filter).subscribe({
       next: (data) => {
-        if (data.items) this.dataSource.data = data.items;
-        this.totalNumberOf = data.totalCount;
-        this.loading = true;
+        this.dataEntity = data;
+        this.dataSource.data = data.items ?? [];
+        this.loaded = true;
       },
-      complete: () => {
-        this.processAfterComplete();
-      },
-      error: (err) => {},
+      error: (err) => this.notificationService.showError(err),
     });
     this.subscribe(sub);
   }

@@ -1,25 +1,47 @@
 <mat-sidenav-container autosize>
   <mat-sidenav
+    class="store-sidenav"
     mode="over"
     position="start"
+    [fixedInViewport]="true"
     [opened]="spinnerService.isSideBarOpen()"
+    (closedStart)="spinnerService.closeSideBar()"
   >
-    <div class="d-flex justify-content-end m-3">
-      <button mat-icon-button (click)="spinnerService.toggleSideBar()">
-        <mat-icon>arrow_back</mat-icon>
-      </button>
-    </div>
-    <app-navbar
-      [categoryResult]="categoryResult"
-      [productCategories]="productCategories"
-      [cartCount]="cartCount"
-      [cartTotal]="cartTotal"
-    ></app-navbar>
+    @if (responsiveService.isMobile()) {
+      <div class="store-sidenav__head">
+        <img src="./assets/img/R.png" [alt]="'general.store-name' | translate" />
+        <button
+          type="button"
+          class="icon-button"
+          [attr.aria-label]="'general.close' | translate"
+          (click)="spinnerService.closeSideBar()"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <app-navbar
+        [categoryResult]="categoryResult"
+        [cartCount]="cartCount"
+        [cartTotal]="cartTotal"
+      ></app-navbar>
+    }
   </mat-sidenav>
-  <mat-sidenav mode="over" position="end" [opened]="spinnerService.isOpen()">
-    <div class="d-flex justify-content-end m-3">
-      <button mat-icon-button (click)="spinnerService.toggleSideCart()">
-        <mat-icon>arrow_back</mat-icon>
+  <mat-sidenav
+    class="store-sidenav"
+    mode="over"
+    position="end"
+    [fixedInViewport]="true"
+    [opened]="spinnerService.isOpen()"
+    (closedStart)="spinnerService.closeSideCart()"
+  >
+    <div class="store-sidenav__head">
+      <button
+        type="button"
+        class="icon-button"
+        [attr.aria-label]="'general.close' | translate"
+        (click)="spinnerService.closeSideCart()"
+      >
+        <mat-icon>close</mat-icon>
       </button>
     </div>
     <app-card-sidenav
@@ -27,94 +49,72 @@
     ></app-card-sidenav>
   </mat-sidenav>
   <mat-sidenav-content>
-    <!-- Offcanvas Menu Begin -->
-    <div class="offcanvas-menu-overlay"></div>
-    <!-- Header Section Begin -->
+    <app-top-bar> </app-top-bar>
 
-    <header class="header">
-      <!-- Top Bar -->
-      <app-top-bar> </app-top-bar>
-      <!-- Main Header -->
-      <div class="container containerMenu">
-        <div class="row align-items-center">
-          <!-- Search + Lang -->
-          <div
-            class="col-2 col-md-4 mb-2 mb-md-0 d-flex flex-wrap justify-content-between"
-          >
-            @if (responsiveService.isMobile()) {
-              <mat-icon
-                class="menu-icon"
-                (click)="spinnerService.toggleSideBar()"
-                >menu</mat-icon
-              >
-            } @else {
-              <app-search class="search-wrapper flex-grow-1 me-2">></app-search>
-              <app-language-button
-                class="lang mt-2 mt-sm-0 d-flex align-items-center"
-              ></app-language-button>
-            }
-          </div>
-
-          <!-- Logo -->
-          <div
-            class="col-8 col-md-4 text-center mb-md-0"
-            [routerLink]="['/user']"
-          >
-            <img
-              src="./assets/img/R.png"
-              alt="Logo"
-              style="height: 70px; width: auto"
-              class="img-fluid"
-            />
-          </div>
-
-          <!-- Cart -->
-          <div
-            class="col-2 col-md-4 text-md-start text-center mt-2 header-cart-zone"
-          >
-            <p class="mb-0 d-inline-flex align-items-center gap-3">
-              @if (!responsiveService.isMobile()) {
-                <app-login-logout-button></app-login-logout-button>
-              }
-
-              <a
-                (click)="spinnerService.toggleSideCart()"
-                class="text-dark position-relative cart-icon-btn d-flex align-items-center"
-                aria-label="Shopping cart"
-              >
-                <i class="fa fa-shopping-cart fs-5"></i>
-
-                <span
-                  class="custom-cart-badge badge rounded-pill bg-danger shadow-sm"
-                >
-                  {{ cartCount }}
-                </span>
-              </a>
-
-              @if (!responsiveService.isMobile()) {
-                <span class="fw-semibold total-price-text">
-                  {{ "general.JOD" | translate }} {{ cartTotal }}
-                </span>
-              }
-            </p>
-          </div>
+    <header class="store-header">
+      <div class="container store-header__bar">
+        <div class="store-header__start">
+          @if (responsiveService.isMobile()) {
+            <button
+              type="button"
+              class="icon-button"
+              [attr.aria-label]="'general.menu' | translate"
+              (click)="spinnerService.toggleSideBar()"
+            >
+              <mat-icon>menu</mat-icon>
+            </button>
+          } @else {
+            <app-search></app-search>
+            <app-language-button></app-language-button>
+          }
         </div>
 
-        <hr class="my-0 py-0" />
-        @if (!responsiveService.isMobile()) {
-          <app-navbar
-            [categoryResult]="categoryResult"
-            [productCategories]="productCategories"
-            [cartCount]="cartCount"
-            [cartTotal]="cartTotal"
-          ></app-navbar>
-        }
+        <a
+          class="store-header__logo"
+          routerLink="/user"
+          [attr.aria-label]="'general.home' | translate"
+        >
+          <img src="./assets/img/R.png" [alt]="'general.store-name' | translate" />
+        </a>
+
+        <div class="store-header__end">
+          @if (!responsiveService.isMobile()) {
+            <app-login-logout-button
+              [accountMenu]="true"
+            ></app-login-logout-button>
+          }
+          <button
+            type="button"
+            class="store-header__cart"
+            [attr.aria-label]="'cart.cart' | translate"
+            (click)="spinnerService.toggleSideCart()"
+          >
+            <span class="store-header__cart-icon">
+              <mat-icon>shopping_cart</mat-icon>
+              @if (cartCount > 0) {
+                <span class="store-header__badge">{{ cartCount }}</span>
+              }
+            </span>
+            <span class="store-header__total">
+              {{ cartTotal | number: "1.0-2" }}
+              {{ "general.currency-short" | translate }}
+            </span>
+          </button>
+        </div>
       </div>
+
+      @if (!responsiveService.isMobile()) {
+        <app-navbar
+          [categoryResult]="categoryResult"
+          [cartCount]="cartCount"
+          [cartTotal]="cartTotal"
+        ></app-navbar>
+      }
     </header>
     <div class="mx-2 p-0 bo">
       <router-outlet></router-outlet>
     </div>
-    <app-footer></app-footer>
+    <app-footer [categories]="categoryResult ?? []"></app-footer>
   </mat-sidenav-content>
 </mat-sidenav-container>
 <button type="button" class="btn-whatsapp" (click)="openWhatsApp()">

@@ -1,24 +1,13 @@
-<!-- <div class="d-inline-flex">
-  @if(currentLang === 'ar' || currentLang !== 'en'){ 
-  <span> <mat-icon class="menu-icon">language</mat-icon> </span>
-  <a (click)="switchLanguage('en')">English</a>
-  } @if( currentLang === 'en'){ 
-  <span> <mat-icon class="menu-icon">language</mat-icon></span>
-  <a (click)="switchLanguage('ar')">عربي</a>
-  }
-</div> -->
-
-
-<div class="auth-wrapper language-switcher d-inline-flex align-items-center"  (click)="switchLanguage()">
+<button
+  type="button"
+  class="auth-wrapper language-switcher"
+  [lang]="currentLang === 'ar' ? 'en' : 'ar'"
+  (click)="switchLanguage()"
+>
   <span class="icon-container">
     <mat-icon class="menu-icon">language</mat-icon>
   </span>
-
   <span class="link-container">
-    @if (currentLang === 'ar') {
-      <a class="auth-link" >English</a>
-    } @else {
-      <a class="auth-link">عربي</a>
-    }
+    <span class="auth-link">{{ currentLang === "ar" ? "English" : "عربي" }}</span>
   </span>
-</div>
+</button>

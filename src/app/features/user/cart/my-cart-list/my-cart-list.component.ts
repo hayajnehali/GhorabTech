@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { BaseListComponent } from '@core/base/base-ilst-component';
 import { Cart, CartFilter, CartResult } from '@models/cart';
@@ -7,7 +7,7 @@ import {
   OrderExitStatus,
   PaymentMethod,
 } from '@shared/Enum/cart-enum';
-import { AuthService } from '@shared/services/auth.service';
+import { statusBadgeClass } from '@shared/Enum/order-status-badge';
 import { CartService } from '@shared/services/cart.service';
 import { CartItemListComponent } from '../cart-item-list/cart-item-list.component';
 
@@ -22,58 +22,41 @@ export class MyCartListComponent extends BaseListComponent<
   CartResult,
   CartFilter
 > {
-  paymentStatus: string[] = [];
-  orderExitStatus: string[] = []; 
-  constructor(private cartService: CartService,private dialog: MatDialog) {
+  readonly cartStatus = CartStatus;
+  readonly orderStatus = OrderExitStatus;
+  readonly paymentMethod = PaymentMethod;
+  readonly badgeClass = statusBadgeClass;
+  /** حتى لا تظهر "لا توجد بيانات" قبل وصول الطلبات */
+  loaded = false;
+
+  constructor(
+    private cartService: CartService,
+    private dialog: MatDialog,
+  ) {
     super(cartService, CartFilter);
-
-    this.displayedColumns = [
-      'payment-method',
-      'payment-status',
-      'order-exit-status',
-      'createDate',
-      'action',
-    ];
-
-    this.paymentStatus = Object.keys(CartStatus).filter((key) =>
-      isNaN(Number(key))
-    );
-    this.orderExitStatus = Object.keys(OrderExitStatus).filter((key) =>
-      isNaN(Number(key))
-    );
-  }
-  getCartStatusName(status: number): string {
-    return CartStatus[status];
-  }
-  getorderExitStatus(status: number): string {
-    return OrderExitStatus[status];
-  }
-  getPaymentMethodStatus(status: number): string {
-    return PaymentMethod[status];
   }
 
-  override loadData(): void { 
+  override loadData(): void {
     const sub = this.cartService.getCartsByUser(this.filter).subscribe({
       next: (data) => {
-        if (data.items) this.dataSource.data = data.items;
-        this.totalNumberOf = data.totalCount; 
+        this.dataEntity = data;
+        this.dataSource.data = data.items ?? [];
+        this.loaded = true;
       },
-      complete: () => { 
-      },
-      error: (err) => {console.log(err); },
+      error: (err) => this.notificationService.showError(err),
     });
     this.subscribe(sub);
   }
-    openCartItems(id: string) {
+
+  openCartItems(id: string) {
     if (!this.authService.isAuthenticatedSignal()) {
       this.router.navigate(['/user']);
-    } else {
-      const dialogRef = this.dialog.open(CartItemListComponent, {
-        width: '80%',
-        data: { cartId: id },
-        panelClass: 'custom-dialog',
-      });
+      return;
     }
+    this.dialog.open(CartItemListComponent, {
+      width: 'min(760px, 94vw)',
+      data: { cartId: id },
+      panelClass: 'custom-dialog',
+    });
   }
-
 }

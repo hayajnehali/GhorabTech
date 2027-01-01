@@ -84,7 +84,7 @@
             </div>
             <div class="filter-field">
               <label for="orderExitStatus" class="form-label-custom">
-                {{ "cart.order-exit-status" | translate }}
+                {{ "cart.order-status" | translate }}
               </label>
               <div class="filter-input-wrapper">
                 <span class="material-icons filter-input-icon"
@@ -116,12 +116,19 @@
   }
 
   <grid-result-body [allowExpand]="true">
+    <grid-column label="cart.order" field="orderNumber">
+      <ng-template let-data>
+        <div class="cell-stack">
+          <bdi dir="ltr"><strong>#{{ data.orderNumber }}</strong></bdi>
+          <span class="cell-sub">{{ data.createStamp | localDate }}</span>
+        </div>
+      </ng-template>
+    </grid-column>
     <grid-column label="cart.customer" field="cartOwner">
       <ng-template let-data>
         <div class="cell-stack">
           <strong>{{ customer(data).name }}</strong>
           <bdi dir="ltr" class="cell-sub">{{ customer(data).phone }}</bdi>
-          <bdi dir="ltr" class="cell-sub">#{{ data.orderNumber }}</bdi>
         </div>
       </ng-template>
     </grid-column>
@@ -158,7 +165,7 @@
         </span>
       </ng-template>
     </grid-column>
-    <grid-column label="cart.order-exit-status" field="orderExitStatus">
+    <grid-column label="cart.order-status" field="orderExitStatus">
       <ng-template let-data>
         <span
           class="status-badge"
@@ -170,14 +177,6 @@
               | translate
           }}
         </span>
-      </ng-template>
-    </grid-column>
-    <grid-column label="general.create-date" field="createStamp">
-      <ng-template let-data>
-        <div class="cell">
-          <span class="material-icons cell-icon">calendar_today</span>
-          <span class="cell-text">{{ data.createStamp | localDate }}</span>
-        </div>
       </ng-template>
     </grid-column>
     <grid-column label="product-collection.actions" field="actions">

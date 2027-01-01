@@ -11,6 +11,11 @@
   "addProduct": "إضافة المنتج",
   "add": "إضافة",
   "general": {
+    "home-short": "الرئيسية",
+    "store-name": "رُسُل",
+    "my-account": "حسابي",
+    "close": "إغلاق",
+    "sections-of": "أقسام {{name}}",
     "no-data": "لا توجد بيانات",
     "year": "السنة",
     "month": "الشهر",
@@ -265,6 +270,11 @@
     }
   },
   "footer": {
+    "tagline": "ورد وهدايا مختارة بعناية، نوصّلها إلى كل أنحاء الأردن.",
+    "sections": "الأقسام",
+    "links": "روابط تهمك",
+    "contact-title": "تواصل معنا",
+    "pay-with": "طرق الدفع",
     "terms": "شروط والاستخدام",
     "privacy": "سياسة الخصوصية",
     "faqs": "الأسئلة الشائعة",
@@ -330,6 +340,11 @@
     "with-price": "له سعر"
   },
   "cart": {
+    "my-orders": "طلباتي",
+    "my-orders-text": "تابع حالة طلباتك وافتح أي طلب لترى منتجاته.",
+    "order-number": "رقم الطلب",
+    "order": "الطلب",
+    "order-status": "حالة الطلب",
     "empty-title": "سلتك فاضية",
     "empty-text": "أضف منتجات إلى السلة وارجع لإكمال طلبك.",
     "increase-quantity": "زيادة الكمية",
@@ -423,6 +438,10 @@
     "Cliq": "كليك"
   },
   "dashboard": {
+    "overview": "ملخص المبيعات والطلبات والمخزون",
+    "menu-sales": "المبيعات",
+    "menu-products": "المنتجات",
+    "menu-store": "المتجر",
     "dashboard": "لوحة التحكم",
     "total-sales": "إجمالي المبيعات",
     "total-orders": "إجمالي الطلبات",

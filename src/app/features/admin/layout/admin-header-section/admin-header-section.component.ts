@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -11,7 +11,7 @@ import { ResponsiveService } from '@shared/services/responsive.service';
   styleUrl: './admin-header-section.component.scss',
 })
 export class AdminHeaderSectionComponent {
-  /** مفتاح ترجمة اسم القسم المفتوح */
-  title = input.required<string>();
+  collapsed = input(false);
+  menuToggle = output<void>();
   responsiveService = inject(ResponsiveService);
 }
