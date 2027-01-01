@@ -1,57 +1,59 @@
 <section class="inquiries-section py-5 text-center">
   <div class="container">
-    <h3 class="section-titlee mb-3">
+    <h2 class="section-heading">
       {{ "inquiries-section.title" | translate }}
-    </h3>
+    </h2>
     <p class="section-subtitle mb-5">
       {{ "inquiries-section.subtitle" | translate }}
     </p>
 
-    <div class="row mb-5">
-      <div class="col-4">
+    <div class="contact-grid">
+      <a class="contact-method surface-card surface-card--hover" [href]="phoneUrl">
         <i class="fa fa-phone fa-2x mb-3"></i>
         <h5 class="fw-bold">
           {{ "inquiries-section.phone.title" | translate }}
         </h5>
         <!-- <p>{{ "inquiries-section.phone.text" | translate }}</p> -->
-      </div>
-      <div class="col-4">
+      </a>
+      <a class="contact-method surface-card surface-card--hover" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
         <i class="fab fa-whatsapp fa-2x mb-3"></i>
         <h5 class="fw-bold">
           {{ "inquiries-section.whatsapp.title" | translate }}
         </h5>
         <!-- <p>{{ "inquiries-section.whatsapp.text" | translate }}</p> -->
-      </div>
-      <div class="col-4">
+      </a>
+      <div class="contact-method surface-card">
         <i class="fa fa-envelope fa-2x mb-3"></i>
         <h5 class="fw-bold">
           {{ "inquiries-section.email.title" | translate }}
         </h5>
         <!-- <p>{{ "inquiries-section.email.text" | translate }}</p> -->
       </div>
-      <p class="mt-3">{{ "inquiries-section.email.text" | translate }}</p> 
     </div>
+    <p class="mt-4 mb-5">{{ "inquiries-section.email.text" | translate }}</p>
 
     <!-- ملاحظة -->
-    <div class="mb-5">
+    <div>
       <i class="fa fa-gift fa-3x mb-3"></i>
       <h5 class="fw-bold">{{ "inquiries-section.gift.title" | translate }}</h5>
       <p>{{ "inquiries-section.gift.text" | translate }}</p>
     </div>
 
     <!-- تابعنا -->
-    <div class="follow-us">
-      <p class="fw-bold mb-3">
-        {{ "inquiries-section.follow-us" | translate }}
-      </p>
-      <div class="d-flex justify-content-center gap-3">
-        <a
-          [href]="item.url"
-          *ngFor="let item of links"
-          target="_blank" 
-          ><i [class]="item.icon"></i
-        ></a> 
+    @if (links.length > 0) {
+      <div class="follow-us">
+        <p class="fw-bold mb-3">
+          {{ "inquiries-section.follow-us" | translate }}
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+          <a
+            [href]="item.url"
+            *ngFor="let item of links"
+            target="_blank" 
+            ><i [class]="item.icon"></i
+          ></a> 
+        </div>
       </div>
-    </div>
+    }
   </div>
 </section>

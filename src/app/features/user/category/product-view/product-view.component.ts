@@ -1,11 +1,16 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { BaseComponent } from '@core/base/base-component';
+import { phoneNumber } from '@core/model/social.config';
 import { CartItem } from '@models/cart-item';
-import { ProductResult } from '@models/product';
+import { ProductFilter, ProductResult } from '@models/product';
+import { ProductImage } from '@models/Images';
 import { ProductVariantResult } from '@models/product-variant';
 import { CartService } from '@shared/services/cart.service';
 import { ProductService } from '@shared/services/product.service';
 import { SpinnerService } from '@shared/services/spinner.service';
+import { EMPTY, switchMap } from 'rxjs';
+
+const SIMILAR_PRODUCTS_COUNT = 4;
 
 @Component({
   selector: 'app-product-view',
@@ -24,28 +29,140 @@ export class ProductViewComponent extends BaseComponent implements OnInit {
   stars = [1, 2, 3, 4, 5];
   attributeGroups: AttributeGroup[] = [];
   selectedByGroup: Map<string, string> = new Map();
+  similarProducts: ProductResult[] = [];
+  activeImage = 0;
+  lightboxOpen = false;
+
+  @ViewChild('gallery') gallery?: ElementRef;
+  @ViewChild('lightbox') lightbox!: ElementRef<HTMLDialogElement>;
 
   constructor(readonly productService: ProductService) {
     super();
   }
 
   ngOnInit(): void {
-    this.getProductById();
-  }
-
-  getProductById() {
-    this.id = this.activatedRoute.snapshot.paramMap.get('productId');
-    if (this.id != null)
-      this.productService.getById(this.id).subscribe((req) => {
-        if (req.data) {
-          this.product = req.data!;
-          if (this.product.variants && this.product.variants.length > 0) {
+    // الانتقال من منتج لمنتج مشابه يبقي نفس الكومبوننت، فنتابع تغيّر الرابط
+    this.subscribe(
+      this.activatedRoute.paramMap
+        .pipe(
+          switchMap((params) => {
+            this.resetProduct(params.get('productId'));
+            return this.id ? this.productService.getById(this.id) : EMPTY;
+          })
+        )
+        .subscribe((res) => {
+          if (!res.data) return;
+          this.product = res.data;
+          if (this.product.variants?.length) {
             this.buildAttributeGroups();
             this.selectVariant(this.product.variants[0]);
-            this.preselectFirstVariant();
           }
-        }
-      });
+          this.loadSimilarProducts();
+        })
+    );
+  }
+
+  private resetProduct(id: string | null): void {
+    this.id = id;
+    this.product = new ProductResult();
+    this.item = new CartItem();
+    this.selectedVariant = null;
+    this.selectedByGroup.clear();
+    this.attributeGroups = [];
+    this.similarProducts = [];
+    this.currentRating = 0;
+    this.activeImage = 0;
+  }
+
+  private loadSimilarProducts(): void {
+    const { id, productCategoryId } = this.product;
+    if (!productCategoryId) return;
+
+    const filter = new ProductFilter();
+    filter.productCategoryId = productCategoryId;
+    filter.pageSize = SIMILAR_PRODUCTS_COUNT + 1; // واحد زيادة لأن المنتج نفسه قد يرجع معهم
+    this.subscribe(
+      this.productService.getAll(filter).subscribe((res) => {
+        if (this.product.id !== id) return;
+        this.similarProducts = (res.items ?? [])
+          .filter((p) => p.id !== id)
+          .slice(0, SIMILAR_PRODUCTS_COUNT);
+      })
+    );
+  }
+
+  get images(): ProductImage[] {
+    return this.product.productImages ?? [];
+  }
+
+  imageAlt(index: number): string {
+    const name = this.product.name?.local ?? '';
+    return index === 0
+      ? name
+      : `${name} - ${this.translate.instant('product.image-number', { n: index + 1 })}`;
+  }
+
+  showImage(index: number): void {
+    if (index < 0 || index >= this.images.length) return;
+    this.activeImage = index;
+    this.gallery?.nativeElement.swiper?.slideTo(index);
+  }
+
+  onSlideChange(): void {
+    this.activeImage =
+      this.gallery?.nativeElement.swiper?.activeIndex ?? this.activeImage;
+  }
+
+  openLightbox(index: number): void {
+    this.showImage(index);
+    this.lightboxOpen = true;
+    this.lightbox.nativeElement.showModal();
+  }
+
+  closeOnBackdrop(event: MouseEvent): void {
+    if (event.target === this.lightbox.nativeElement) {
+      this.lightbox.nativeElement.close();
+    }
+  }
+
+  onLightboxKey(event: KeyboardEvent): void {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const forwardKey =
+      document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+    this.showImage(this.activeImage + (event.key === forwardKey ? 1 : -1));
+  }
+
+  get discountPercent(): number {
+    const { price = 0, priceBeforeDiscount = 0 } = this.selectedVariant ?? {};
+    return priceBeforeDiscount && priceBeforeDiscount > price
+      ? Math.round((1 - price / priceBeforeDiscount) * 100)
+      : 0;
+  }
+
+  get outOfStock(): boolean {
+    return !!this.selectedVariant && this.selectedVariant.availableStock <= 0;
+  }
+
+  get total(): number {
+    return this.item.quantity * (this.selectedVariant?.price ?? 0);
+  }
+
+  /** تقييم المستخدم إن قيّم الآن، وإلا متوسط المنتج */
+  get shownRating(): number {
+    return this.currentRating || Math.round(this.product.averageRating);
+  }
+
+  /** المنتج محمّل وما إله أي سعر مدخّل */
+  get hasNoPrice(): boolean {
+    return !!this.product.id && !this.product.variants?.length;
+  }
+
+  get inquiryUrl(): string {
+    const message = this.translate.instant('product.whatsapp-message', {
+      name: this.product.name?.local ?? '',
+      url: window.location.href,
+    });
+    return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
   }
 
   buildAttributeGroups(): void {
@@ -61,52 +178,55 @@ export class ProductViewComponent extends BaseComponent implements OnInit {
           groups.set(groupId, { keyAttributeId: groupId, name, values: [] });
         }
         const group = groups.get(groupId)!;
-        if (!group.values.some((v) => v.value === value)) {
-          group.values.push({ value, available: variant.availableStock > 0 });
+        const inStock = variant.availableStock > 0;
+        const option = group.values.find((v) => v.value === value);
+        if (option) {
+          // متوفر إذا كان أي نوع يحمل هذه القيمة متوفراً
+          option.available ||= inStock;
+        } else {
+          group.values.push({ value, available: inStock });
         }
       }
     }
     this.attributeGroups = [...groups.values()];
   }
 
+  /** يختار النوع الأقرب لاختيارات الزبون الحالية من بين الأنواع التي تحمل القيمة */
   selectAttributeValue(groupId: string, value: string): void {
-    if (this.selectedByGroup.get(groupId) === value) {
-      this.selectedByGroup.delete(groupId);
-    } else {
-      this.selectedByGroup.set(groupId, value);
-    }
-    this.resolveVariant();
-  }
+    let best: ProductVariantResult | null = null;
+    let bestScore = -1;
+    for (const variant of this.product.variants ?? []) {
+      const values = this.attributeValues(variant);
+      if (values.get(groupId) !== value) continue;
 
-  resolveVariant(): void {
-    if (this.attributeGroups.length === 0) return;
-    if (this.selectedByGroup.size !== this.attributeGroups.length) {
-      this.selectedVariant = null;
-      return;
-    }
-    const match = (this.product.variants ?? []).find((variant) =>
-      (variant.attributes ?? []).every((attr) => {
-        const groupId = attr.keyAttributeId ?? attr.keyAttributeValueId;
-        return this.selectedByGroup.get(groupId) === (attr.value?.local ?? '');
-      })
-    );
-    this.selectedVariant = match ?? null;
-  }
-
-  preselectFirstVariant(): void {
-    const first = this.product.variants?.[0];
-    if (!first) return;
-    this.selectedByGroup.clear();
-    for (const attr of first.attributes ?? []) {
-      const groupId = attr.keyAttributeId ?? attr.keyAttributeValueId;
-      if (groupId && attr.value?.local) {
-        this.selectedByGroup.set(groupId, attr.value.local);
+      let score = variant.availableStock > 0 ? 0.5 : 0;
+      for (const [id, selected] of this.selectedByGroup) {
+        if (id !== groupId && values.get(id) === selected) score++;
+      }
+      if (score > bestScore) {
+        best = variant;
+        bestScore = score;
       }
     }
+    if (best) this.selectVariant(best);
+  }
+
+  private attributeValues(variant: ProductVariantResult): Map<string, string> {
+    const values = new Map<string, string>();
+    for (const attr of variant.attributes ?? []) {
+      const groupId = attr.keyAttributeId ?? attr.keyAttributeValueId;
+      if (groupId && attr.value?.local) values.set(groupId, attr.value.local);
+    }
+    return values;
   }
 
   selectVariant(variant: ProductVariantResult) {
     this.selectedVariant = variant;
+    this.selectedByGroup = this.attributeValues(variant);
+    this.item.quantity = Math.max(
+      1,
+      Math.min(this.item.quantity, variant.availableStock)
+    );
   }
 
   increment() {

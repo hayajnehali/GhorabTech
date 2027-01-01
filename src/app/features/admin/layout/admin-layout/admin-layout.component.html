@@ -10,13 +10,20 @@
           </span>
         </li>
         @for (r of routesList; track $index) {
-          @if (r.path != "" && r.path != "**") {
+          @if (r.data?.["showInSidebar"]) {
             <li class="nav-item">
               <span class="nav-link" (click)="goToPath(r.path)">
                 <mat-icon class="menu_icon">{{ r.data?.["icon"] }}</mat-icon>
                 <span class="link-label">{{
                   r.data?.["label"] ?? "" | translate
                 }}</span>
+                @if (r.path === "cart" && newOrders() > 0) {
+                  <span
+                    class="menu-badge"
+                    [attr.aria-label]="'cart.new-orders' | translate: { n: newOrders() }"
+                    >{{ newOrders() }}</span
+                  >
+                }
               </span>
             </li>
           }
@@ -40,7 +47,12 @@
     [opened]="!responsiveService.isMobile()"
   >
     <div class="sidebar-header">
-      <button mat-icon-button (click)="toggleMenu()" class="toggle-btn">
+      <button
+        mat-icon-button
+        (click)="toggleMenu()"
+        class="toggle-btn"
+        [attr.aria-label]="'general.menu' | translate"
+      >
         <mat-icon>{{ isCollapsed ? "menu" : "menu_open" }}</mat-icon>
       </button>
     </div>
@@ -51,7 +63,9 @@
           <a
             [routerLink]="[r.path]"
             routerLinkActive="active-link"
-            [routerLinkActiveOptions]="{ exact: true }"
+            [attr.title]="
+              isCollapsed ? (r.data?.['label'] ?? '' | translate) : null
+            "
             class="nav-item-admin-layout"
           >
             <div class="entry-admin-layout">
@@ -63,6 +77,13 @@
                 <span class="menu-label">{{
                   r.data?.["label"] ?? "" | translate
                 }}</span>
+              }
+              @if (r.path === "cart" && newOrders() > 0) {
+                <span
+                  class="menu-badge"
+                  [attr.aria-label]="'cart.new-orders' | translate: { n: newOrders() }"
+                  >{{ newOrders() }}</span
+                >
               }
             </div>
           </a>
@@ -81,14 +102,12 @@
     </div>
   </mat-sidenav>
   <mat-sidenav-content class="content-wrapper">
-    <app-admin-header-section></app-admin-header-section>
+    <app-admin-header-section [title]="sectionTitle()"></app-admin-header-section>
 
     <main class="page-content">
       <div class="container">
         <router-outlet></router-outlet>
       </div>
     </main>
-
-    <app-footer></app-footer>
   </mat-sidenav-content>
 </mat-sidenav-container>

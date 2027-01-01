@@ -1,207 +1,360 @@
-<div class="container my-5 product-view">
-  <div class="row">
-    <div class="mb-3">
-      <h3 class="section-title section-title-center m-0">
-        <b aria-hidden="true"></b>
-        <span class="section-title-main m-0">{{ product.name.local }}</span>
-        <b aria-hidden="true"></b>
-      </h3>
-    </div>
-    <div class="col-md-6 image-gallery">
-      <swiper-container
-        slides-per-view="1"
-        space-between="20"
-        pagination="true"
-        navigation="true"
-        speed="3000"
-        loop="true"
-        class="my-swiper"
-        autoplay='{
-                  "delay": 3000,
-                  "disableOnInteraction": false
-                }'
-      >
-        @for (item of product.productImages; track $index) {
-          <swiper-slide>
-            <app-image [src]="item.guidName" alt="Thumbnail Image"></app-image>
-          </swiper-slide>
-        }
-      </swiper-container>
-    </div>
+<div class="container product-page">
+  @if (product.id) {
+    <div class="row g-4 g-lg-5">
+      <div class="col-md-6 product-gallery">
+        @if (images.length > 0) {
+          <div class="product-gallery__stage">
+            <swiper-container
+              #gallery
+              class="product-gallery__swiper"
+              slides-per-view="1"
+              space-between="12"
+              speed="350"
+              (swiperslidechange)="onSlideChange()"
+            >
+              @for (image of images; track image.guidName) {
+                <swiper-slide>
+                  <button
+                    type="button"
+                    class="product-gallery__zoom"
+                    [attr.aria-label]="'product.zoom-image' | translate"
+                    (click)="openLightbox($index)"
+                  >
+                    <app-image
+                      [src]="image.guidName"
+                      [alt]="imageAlt($index)"
+                      [loading]="$first ? 'eager' : 'lazy'"
+                    ></app-image>
+                  </button>
+                </swiper-slide>
+              }
+            </swiper-container>
 
-    <div class="col-md-6 product-info">
-      <div class="customization">
-        <div
-          class="customization-item d-flex justify-content-between align-items-center"
-        >
-          <h4 class="text-titel">{{ product.name.local }}</h4>
+            <span class="product-gallery__hint" aria-hidden="true">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </span>
+
+            @if (images.length > 1) {
+              <button
+                type="button"
+                class="gallery-arrow gallery-arrow--prev"
+                [disabled]="activeImage === 0"
+                [attr.aria-label]="'product.previous-image' | translate"
+                (click)="showImage(activeImage - 1)"
+              >
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="gallery-arrow gallery-arrow--next"
+                [disabled]="activeImage === images.length - 1"
+                [attr.aria-label]="'product.next-image' | translate"
+                (click)="showImage(activeImage + 1)"
+              >
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              </button>
+            }
+          </div>
+
+          @if (images.length > 1) {
+            <div class="product-gallery__thumbs">
+              @for (image of images; track image.guidName) {
+                <button
+                  type="button"
+                  class="product-gallery__thumb"
+                  [class.product-gallery__thumb--active]="$index === activeImage"
+                  [attr.aria-label]="
+                    'product.image-number' | translate: { n: $index + 1 }
+                  "
+                  [attr.aria-current]="$index === activeImage"
+                  (click)="showImage($index)"
+                >
+                  <app-image [src]="image.guidName" alt=""></app-image>
+                </button>
+              }
+            </div>
+          }
+        } @else {
+          <div class="product-gallery__stage product-gallery__empty">
+            <i class="fa-regular fa-image" aria-hidden="true"></i>
+            <span>{{ "general.image-not-found" | translate }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="col-md-6 product-details">
+        <h1 class="product-details__name">{{ product.name.local }}</h1>
+
+        <div class="product-rating">
+          <div class="product-rating__stars">
+            @for (star of stars; track star) {
+              <button
+                type="button"
+                [class.checked]="star <= shownRating"
+                [attr.aria-label]="
+                  'product.rate-stars' | translate: { n: star }
+                "
+                (click)="rate(star)"
+              >
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+              </button>
+            }
+          </div>
+          <span class="product-rating__text">
+            @if (product.averageRating > 0) {
+              <bdi dir="ltr">{{ product.averageRating | number: "1.0-1" }} / 5</bdi>
+            } @else {
+              {{ "product.no-rating" | translate }}
+            }
+          </span>
         </div>
 
         @if (selectedVariant) {
-          <div class="customization-item">
-            @if (
-              selectedVariant.priceBeforeDiscount != null &&
-              selectedVariant.priceBeforeDiscount > 0
-            ) {
-              <span class="text-muted text-decoration-line-through py-1 px-2">
-                {{ selectedVariant.priceBeforeDiscount }}
-                {{ "general.JOD" | translate }} /
+          <div class="product-price-row">
+            <span class="product-price-row__now">
+              {{ selectedVariant.price | number: "1.0-2" }}
+              {{ "general.JOD" | translate }}
+            </span>
+            @if (discountPercent > 0) {
+              <span class="product-price-row__old">
+                {{ selectedVariant.priceBeforeDiscount | number: "1.0-2" }}
+                {{ "general.JOD" | translate }}
+              </span>
+              <span class="product-price-row__badge" dir="ltr">
+                -{{ discountPercent }}%
               </span>
             }
-            <span class="text-danger fw-bold py-1 px-2">
-              {{ selectedVariant.price }} {{ "general.JOD" | translate }}
-            </span>
           </div>
         }
 
-        <div class="star-rating pb-2">
-          <i
-            *ngFor="let star of stars"
-            class="fa fa-star cursor-pointer"
-            [class.checked]="star <= currentRating"
-            (click)="rate(star)"
-            onKeyPress="rate(star)"
-          >
-          </i
-          >({{ product.averageRating }}/5)
-        </div>
+        @if (product.description.local) {
+          <p class="product-details__description">
+            {{ product.description.local }}
+          </p>
+        }
 
-        <div
-          class="customization-item d-flex justify-content-between align-items-center"
-        >
-          <span class="text-description py-1 px-2">{{
-            product.description.local
-          }}</span>
-        </div>
-
-        @if (product.variants && product.variants.length > 0) {
-          <div class="customization-item py-3">
-            <label class="fw-bold d-block mb-2">{{
-              "product.select-variant" | translate
-            }}</label>
-
-            @if (attributeGroups.length > 0) {
-              <div class="variant-groups">
-                @for (group of attributeGroups; track group.keyAttributeId) {
-                  <div class="variant-group">
-                    <span class="variant-group__name">{{ group.name }}</span>
-                    <div class="variant-group__options">
-                      @for (option of group.values; track option.value) {
-                        <button
-                          type="button"
-                          class="variant-chip"
-                          [class.variant-chip--selected]="selectedByGroup.get(group.keyAttributeId) === option.value"
-                          [class.variant-chip--disabled]="!option.available"
-                          (click)="selectAttributeValue(group.keyAttributeId, option.value)"
-                        >
-                          {{ option.value }}
-                        </button>
-                      }
-                    </div>
-                  </div>
-                }
-              </div>
-            } @else {
-              <div class="d-flex flex-wrap gap-2">
-                @for (variant of product.variants; track $index) {
-                  <div
-                    class="variant-option p-2 border rounded cursor-pointer"
-                    [class.border-primary]="selectedVariant?.id === variant.id"
-                    [class.bg-light]="selectedVariant?.id === variant.id"
-                    (click)="selectVariant(variant)"
-                    (keydown.enter)="selectVariant(variant)"
-                    role="button"
-                    tabindex="0"
+        @if (attributeGroups.length > 0) {
+          @for (group of attributeGroups; track group.keyAttributeId) {
+            <div class="product-options" role="group" [attr.aria-label]="group.name">
+              <span class="product-options__name">{{ group.name }}</span>
+              <div class="product-options__list">
+                @for (option of group.values; track option.value) {
+                  <button
+                    type="button"
+                    class="option-chip"
+                    [class.option-chip--selected]="
+                      selectedByGroup.get(group.keyAttributeId) === option.value
+                    "
+                    [class.option-chip--unavailable]="!option.available"
+                    [attr.aria-pressed]="
+                      selectedByGroup.get(group.keyAttributeId) === option.value
+                    "
+                    (click)="
+                      selectAttributeValue(group.keyAttributeId, option.value)
+                    "
                   >
-                    <div class="d-flex flex-column align-items-center">
-                      <span class="fw-bold">{{ variant.price }} JOD</span>
-                      @if (variant.availableStock <= 0) {
-                        <small class="text-danger">{{
-                          "general.out-of-stock" | translate
-                        }}</small>
-                      }
-                    </div>
-                  </div>
+                    {{ option.value }}
+                  </button>
                 }
               </div>
-            }
-          </div>
-        }
-      </div>
-
-      <div class="summary">
-        <div
-          class="d-flex justify-content-between fw-bold mb-2 align-items-center"
-        >
-          <span>{{ "general.quantity" | translate }}:</span>
-            <span class="text-titel quantity">
-              <a class="mx-2" (click)="increment()">+</a>
-              <span class="mx-5">{{ this.item.quantity }}</span>
-              <a class="mx-2" (click)="decrement()">-</a>
+            </div>
+          }
+        } @else if ((product.variants?.length ?? 0) > 1) {
+          <div class="product-options" role="group">
+            <span class="product-options__name">
+              {{ "product.choose-option" | translate }}
             </span>
-          </div>
-
-        @if (selectedVariant && selectedVariant.availableStock <= 0) {
-          <div class="out-of-stock-banner mb-4">
-            <mat-icon class="out-of-stock-banner__icon"
-              >report_problem</mat-icon
-            >
-            <p class="out-of-stock-banner__text">
-              {{ "general.out-of-stock" | translate }}
-            </p>
+            <div class="product-options__list">
+              @for (variant of product.variants; track variant.id) {
+                <button
+                  type="button"
+                  class="option-chip"
+                  [class.option-chip--selected]="selectedVariant?.id === variant.id"
+                  [class.option-chip--unavailable]="variant.availableStock <= 0"
+                  [attr.aria-pressed]="selectedVariant?.id === variant.id"
+                  (click)="selectVariant(variant)"
+                >
+                  {{ variant.price | number: "1.0-2" }}
+                  {{ "general.JOD" | translate }}
+                </button>
+              }
+            </div>
           </div>
         }
 
-        <div
-          class="d-flex justify-content-between fw-bold mb-4 align-items-center"
-        >
-          <span>{{ "general.total" | translate }}:</span>
-          <span class="text-titel">
-            {{ "general.JOD" | translate }}
-            {{ this.item.quantity * (selectedVariant?.price ?? 0) }}</span
+        @if (hasNoPrice) {
+          <a
+            class="btn btn-inquiry product-details__action"
+            [href]="inquiryUrl"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-        </div>
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            {{ "product.whatsapp-inquiry" | translate }}
+          </a>
+        } @else {
+          @if (outOfStock) {
+            <div class="stock-banner" role="status">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+              {{ "general.out-of-stock" | translate }}
+            </div>
+          } @else {
+            <div class="product-quantity">
+              <span class="product-options__name">
+                {{ "general.quantity" | translate }}
+              </span>
+              <span class="quantity-stepper">
+                <button
+                  type="button"
+                  [disabled]="item.quantity <= 1"
+                  [attr.aria-label]="'cart.decrease-quantity' | translate"
+                  (click)="decrement()"
+                >
+                  -
+                </button>
+                <span aria-live="polite">{{ item.quantity }}</span>
+                <button
+                  type="button"
+                  [disabled]="item.quantity >= (selectedVariant?.availableStock ?? 0)"
+                  [attr.aria-label]="'cart.increase-quantity' | translate"
+                  (click)="increment()"
+                >
+                  +
+                </button>
+              </span>
+            </div>
+          }
 
-        <button
-          class="btn btn-primary w-100"
-          (click)="addToCart()"
-          [disabled]="!selectedVariant || selectedVariant.availableStock <= 0"
-        >
-          {{ "product.order-now" | translate }}
-        </button>
-        <div class="mt-2 text-center">
-          <img
-            src="./assets/img/icon/pay.svg"
-            alt="Visa"
-            height="24"
-            class="m-1"
-          />
-          <img
-            src="./assets/img/icon/paypal.svg"
-            alt="Visa"
-            height="24"
-            class="m-1"
-          />
-          <img
-            src="./assets/img/icon/visa.svg"
-            alt="Visa"
-            height="24"
-            class="m-1"
-          />
-        </div>
+          <!-- على الموبايل يثبت أسفل الشاشة -->
+          <div class="buy-bar">
+            <div class="buy-bar__total">
+              <span>{{ "general.total" | translate }}</span>
+              <strong>
+                {{ total | number: "1.0-2" }} {{ "general.JOD" | translate }}
+              </strong>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary product-details__action"
+              [disabled]="!selectedVariant || outOfStock"
+              (click)="addToCart()"
+            >
+              <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+              {{ "product.order-now" | translate }}
+            </button>
+          </div>
+        }
+
+        <ul class="product-assurance">
+          <li>
+            <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+            <span>
+              <strong>{{ "trust.delivery-title" | translate }}</strong>
+              {{ "trust.delivery-text" | translate }}
+            </span>
+          </li>
+          <li>
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            <span>
+              <strong>{{ "trust.payment-title" | translate }}</strong>
+              {{ "trust.payment-text" | translate }}
+            </span>
+          </li>
+        </ul>
+
+        @if (!hasNoPrice) {
+          <div class="product-payments">
+            <img src="./assets/img/icon/pay.svg" alt="Apple Pay" height="24" />
+            <img src="./assets/img/icon/paypal.svg" alt="PayPal" height="24" />
+            <img src="./assets/img/icon/visa.svg" alt="Visa" height="24" />
+          </div>
+        }
       </div>
     </div>
-    <!-- <div class="col-md-12">
-      @defer (on viewport) {
-        <app-comment-manage-with-list
-          [productId]="id"
-        ></app-comment-manage-with-list>
-      } @placeholder {
-        <div class="placeholder-box">انزل لأسفل لرؤية التعليقات</div>
-      }
-    </div> -->
-  </div>
+
+    @if (similarProducts.length > 0) {
+      <section class="similar-products">
+        <h2 class="section-heading">
+          {{ "product.similar-products" | translate }}
+        </h2>
+        <div class="row product-section">
+          @for (similar of similarProducts; track similar.id) {
+            <div class="card-container">
+              <a
+                class="product-card"
+                [routerLink]="['/user/category/view-product', similar.id]"
+              >
+                <div class="image-container">
+                  @if (similar.productImages[0]?.guidName) {
+                    <app-image
+                      [src]="similar.productImages[0]?.guidName"
+                      class="main-img"
+                      [alt]="similar.name.local"
+                    ></app-image>
+                  }
+                </div>
+                <div class="card-body text-center">
+                  <p class="text-truncate px-2">{{ similar.name.local }}</p>
+                  <app-product-price
+                    [variants]="similar.variants"
+                  ></app-product-price>
+                </div>
+              </a>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  }
 </div>
+
+<dialog
+  #lightbox
+  class="lightbox"
+  [attr.aria-label]="product.name.local"
+  (click)="closeOnBackdrop($event)"
+  (keydown)="onLightboxKey($event)"
+>
+  @if (lightboxOpen && images[activeImage]) {
+    <app-image
+      [src]="images[activeImage].guidName"
+      [alt]="imageAlt(activeImage)"
+      loading="eager"
+    ></app-image>
+
+    @if (images.length > 1) {
+      <button
+        type="button"
+        class="gallery-arrow gallery-arrow--prev"
+        [disabled]="activeImage === 0"
+        [attr.aria-label]="'product.previous-image' | translate"
+        (click)="showImage(activeImage - 1)"
+      >
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="gallery-arrow gallery-arrow--next"
+        [disabled]="activeImage === images.length - 1"
+        [attr.aria-label]="'product.next-image' | translate"
+        (click)="showImage(activeImage + 1)"
+      >
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+      <span class="lightbox__count" dir="ltr">
+        {{ activeImage + 1 }} / {{ images.length }}
+      </span>
+    }
+  }
+  <button
+    type="button"
+    class="lightbox__close"
+    [attr.aria-label]="'product.close-image' | translate"
+    (click)="lightbox.close()"
+  >
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+</dialog>
 
 <hr class="mx-5" />
 <app-reviews-section></app-reviews-section>

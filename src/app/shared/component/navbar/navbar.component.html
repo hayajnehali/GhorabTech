@@ -36,6 +36,17 @@
               </mat-expansion-panel-header>
 
               <div class="sub-links-container">
+                <a
+                  class="sub-category-item"
+                  (click)="spinnerService.toggleSideBar()"
+                  [routerLink]="['/user', 'category', category.id, 'products']"
+                  routerLinkActive="active-sub-link"
+                >
+                  <span class="sub-indicator"></span>
+                  <span class="sub-text">
+                    {{ "general.all-of" | translate: { name: category.name.local } }}
+                  </span>
+                </a>
                 @for (categorie of category.productCategories; track $index) {
                   <a
                     class="sub-category-item"
@@ -97,7 +108,7 @@
 } @else {
   <nav class="custom-navigation mt-3">
     <div
-      class="nav-container d-flex justify-content-center align-items-center gap-4"
+      class="nav-container d-flex justify-content-center align-items-center"
     > 
       @for (category of categoryResult; track category.id) {
         <div class="custom-dropdown">
@@ -108,6 +119,15 @@
 
           <div class="custom-menu-panel">
             <div class="menu-scroll-container">
+              <a
+                [routerLink]="['/user', 'category', category.id, 'products']"
+                class="custom-menu-item"
+              >
+                <span class="item-indicator"></span>
+                <span class="item-label">
+                  {{ "general.all-of" | translate: { name: category.name.local } }}
+                </span>
+              </a>
               @for (
                 categorie of category.productCategories;
                 track categorie.id

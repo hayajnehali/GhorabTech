@@ -6,6 +6,7 @@ import { PaymentComponent } from './payment/payment.component';
 import { ProductSectionComponent } from './category/product-section/product-section.component';
 import { RegistrationComponent } from '@shared/component/registration/registration.component';
 import { MyCartListComponent } from './cart/my-cart-list/my-cart-list.component';
+import { OrderConfirmationComponent } from './order-confirmation/order-confirmation.component';
 
 const userRoutes: Routes = [
   {
@@ -32,6 +33,10 @@ const userRoutes: Routes = [
   {
     path: 'my-cart',
     component: MyCartListComponent,
+  },
+  {
+    path: 'order/:id',
+    component: OrderConfirmationComponent,
   },
   {
     path: 'pay',

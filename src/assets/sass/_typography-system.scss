@@ -8,32 +8,47 @@
 // ===== Font Size CSS Custom Properties =====
 :root {
   // ---- Headings ----
-  --fs-h1: clamp(2rem, 4vw, 4.375rem);       // 32px -> 70px
-  --fs-h2: clamp(1.5rem, 2.5vw, 2.25rem);     // 24px -> 36px
-  --fs-h3: clamp(1.25rem, 2vw, 1.875rem);     // 20px -> 30px
-  --fs-h4: clamp(1rem, 1.5vw, 1.5rem);        // 16px -> 24px
-  --fs-h5: clamp(0.875rem, 1.2vw, 1.125rem);  // 14px -> 18px
-  --fs-h6: clamp(0.75rem, 1vw, 1rem);          // 12px -> 16px
+  // rem + vw keeps text growing with the screen and still respects browser zoom
+  --fs-h1: clamp(1.75rem, 1.4rem + 1.6vw, 3rem);          // 28px -> 48px
+  --fs-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2.25rem);        // 24px -> 36px
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);       // 20px -> 28px
+  --fs-h4: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);   // 18px -> 22px
+  --fs-h5: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);        // 16px -> 18px
+  --fs-h6: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);       // 15px -> 16px
 
   // ---- Body text ----
-  --fs-p: clamp(0.875rem, 1vw, 1rem);          // 14px -> 16px
-  --fs-small: clamp(0.75rem, 0.8vw, 0.875rem); // 12px -> 14px
+  --fs-p: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);   // 15px -> 17px
+  --fs-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); // 13px -> 14px
+
+  // ---- Storefront ----
+  --fs-nav: clamp(0.8125rem, 0.7rem + 0.25vw, 0.9375rem); // 13px -> 15px
+  --fs-section: clamp(1.375rem, 1.2rem + 0.8vw, 2rem);    // 22px -> 32px
+  --fs-card-name: clamp(0.9375rem, 0.88rem + 0.2vw, 1.0625rem); // 15px -> 17px
 
   // ---- Form elements ----
-  --fs-label: clamp(0.8125rem, 1vw, 0.9375rem); // 13px -> 15px
-  --fs-input: clamp(0.875rem, 1vw, 1rem);       // 14px -> 16px
+  --fs-label: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); // 14px -> 15px
+  --fs-input: 1rem; // under 16px, iPhone zooms the page when a field is focused
 
   // ---- Line heights ----
   --lh-heading: 1.2;
   --lh-body: 1.6;
 
   // ---- Font families ----
-  --ff-heading: sans-serif;
-  --ff-body: "Tajawal", sans-serif;
+  --ff-heading: "Nunito Sans", "Tajawal", sans-serif;
+  --ff-body: "Nunito Sans", "Tajawal", sans-serif;
 
   // ---- Dashboard KPI Cards ----
   --fs-card-label: clamp(0.75rem, 0.8vw, 0.875rem); // 12px -> 14px
   --fs-card-value: clamp(1.5rem, 2vw, 2.25rem); // 24px -> 36px
+}
+
+// Angular Material reads its fonts from these tokens (Roboto by default)
+:root {
+  @each $role in display, headline, title, body, label {
+    @each $size in small, medium, large {
+      --mat-sys-#{$role}-#{$size}-font: var(--ff-body);
+    }
+  }
 }
 
 // ===== Element Defaults =====

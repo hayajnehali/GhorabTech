@@ -23,6 +23,8 @@ import { Interceptor } from 'Auth/interceptor/auth.interceptor';
 import { AuthService } from '@shared/services/auth.service';
 import { BASE_URL } from '@shared/services/base.service';
 import { environment } from '@shared/environment/environment';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { PaginatorIntlService } from '@shared/services/paginator-intl.service';
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
@@ -58,6 +60,7 @@ export function initAuth(authService: AuthService) {
   providers: [
     provideAnimationsAsync(),
     provideHttpClient(),
+    { provide: MatPaginatorIntl, useClass: PaginatorIntlService },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: Interceptor,

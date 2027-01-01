@@ -1,0 +1,36 @@
+// ====================================================================
+// عناصر الشكل المشتركة بين كل الصفحات: السطح (الكرت) وعنوان القسم.
+// أي كرت أو عنوان قسم جديد يستخدم هذه الكلاسات بدل ستايل خاص به.
+// ====================================================================
+@use "variable" as *;
+@use "mixins" as m;
+
+.surface-card {
+  @include m.surface-card;
+
+  &--hover {
+    transition: box-shadow 0.3s ease;
+
+    &:hover {
+      box-shadow: $card-shadow-hover;
+    }
+  }
+}
+
+.section-heading {
+  margin: 1.5rem 0 1rem;
+  font-size: var(--fs-section);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 0.6rem auto 0;
+    background: $accent-gold;
+    border-radius: 3px;
+  }
+}

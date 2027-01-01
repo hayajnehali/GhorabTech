@@ -3,6 +3,7 @@ import { BaseComponent } from '@core/base/base-component';
 import { TopProductResult } from '@models/dashboard/top-product';
 import { environment } from '@shared/environment/environment';
 import { NgApexchartsModule } from 'ng-apexcharts';
+import { CHART_FONT, chartTitle } from '../chart-options';
 import { ApexChart, ApexPlotOptions, ApexResponsive, ApexStroke, ChartType } from 'ng-apexcharts';
 
 @Component({
@@ -18,6 +19,7 @@ export class ChartBarComponent extends BaseComponent implements OnChanges {
   chartDetails: ApexChart = {
     type: 'bar' as ChartType,
     height: 300,
+    fontFamily: CHART_FONT,
     toolbar: { show: false },
   };
   chartResponsive: ApexResponsive[] = [
@@ -45,9 +47,9 @@ export class ChartBarComponent extends BaseComponent implements OnChanges {
           data: this.data?.map((item) => item.totalQuantity) || [],
         },
       ];
-      this.chartTitle = {
-        text: this.translate.instant('general.best-selling-products'),
-      };
+      this.chartTitle = chartTitle(
+        this.translate.instant('general.best-selling-products')
+      );
     }
   }
 }

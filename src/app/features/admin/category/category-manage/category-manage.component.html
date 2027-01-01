@@ -1,82 +1,115 @@
-<div class="container manage">
-  <h3 class="title">
-    @if(isAdd){
-    {{ "category.add-category" | translate }}
-    }@else {
-    {{ "category.edit-category" | translate }}
-    }
-  </h3>
-  <form (ngSubmit)="save(productForm)" #productForm="ngForm">
-    <div class="row">
-      <div class="form-group col-6">
-        <label for="nameEn">{{ "general.nameEn" | translate }}</label>
-        <input
-          type="text"
-          class="form-control"
-          id="nameEn"
-          required
-          name="nameEn"
-          [(ngModel)]="entity.name.english"
-        />
-      </div>
-      <div class="form-group col-6">
-        <label for="nameAr">{{ "general.nameAr" | translate }}</label>
-        <input
-          type="text"
-          class="form-control"
-          id="nameAr"
-          required
-          name="nameAr"
-          [(ngModel)]="entity.name.arabic"
-        />
-      </div>
+<div class="admin-form-container">
+  <div class="form-header">
+    <div class="header-title">
+      <h3>
+        {{
+          (isAdd ? "category.add-category" : "category.edit-category")
+            | translate
+        }}
+      </h3>
+      <p>{{ "category.manage-categories" | translate }}</p>
+    </div>
+  </div>
 
-      <div class="form-group col-6">
-        <label for="descriptionEn">{{
-          "general.descriptionEn" | translate
-        }}</label>
-        <input
-          type="text"
-          class="form-control"
-          id="descriptionEn"
-          required
-          name="descriptionEn"
-          [(ngModel)]="entity.description.english"
-        />
-      </div>
-      <div class="form-group col-6">
-        <label for="descriptionAr">{{
-          "general.descriptionAr" | translate
-        }}</label>
-        <input
-          type="text"
-          class="form-control"
-          id="descriptionAr"
-          required
-          name="descriptionAr"
-          [(ngModel)]="entity.description.arabic"
-        />
-      </div>
-      <div class="form-group col-6">
-        <label for="showInMain">{{
-          "general.showInMain" | translate
-        }}</label>
-        <input
-          type="checkbox"
-     
-          id="showInMain"
-          name="showInMain"
-          [(ngModel)]="entity.showInMain"
-        />
+  <div class="form-card">
+    <form (ngSubmit)="save(categoryForm)" #categoryForm="ngForm">
+      <div class="form-grid">
+        <div
+          class="form-group"
+          [class.has-error]="nameEn.invalid && nameEn.touched"
+        >
+          <label for="nameEn">
+            {{ "general.nameEn" | translate }} <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="nameEn"
+              name="nameEn"
+              required
+              #nameEn="ngModel"
+              [(ngModel)]="entity.name.english"
+            />
+          </div>
+          <app-form-error [control]="nameEn"></app-form-error>
+        </div>
+        <div
+          class="form-group"
+          [class.has-error]="nameAr.invalid && nameAr.touched"
+        >
+          <label for="nameAr">
+            {{ "general.nameAr" | translate }} <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="nameAr"
+              name="nameAr"
+              required
+              #nameAr="ngModel"
+              [(ngModel)]="entity.name.arabic"
+            />
+          </div>
+          <app-form-error [control]="nameAr"></app-form-error>
+        </div>
+        <div
+          class="form-group"
+          [class.has-error]="descriptionEn.invalid && descriptionEn.touched"
+        >
+          <label for="descriptionEn">
+            {{ "general.descriptionEn" | translate }}
+            <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <textarea
+              id="descriptionEn"
+              name="descriptionEn"
+              rows="3"
+              required
+              #descriptionEn="ngModel"
+              [(ngModel)]="entity.description.english"
+            ></textarea>
+          </div>
+          <app-form-error [control]="descriptionEn"></app-form-error>
+        </div>
+        <div
+          class="form-group"
+          [class.has-error]="descriptionAr.invalid && descriptionAr.touched"
+        >
+          <label for="descriptionAr">
+            {{ "general.descriptionAr" | translate }}
+            <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <textarea
+              id="descriptionAr"
+              name="descriptionAr"
+              rows="3"
+              required
+              #descriptionAr="ngModel"
+              [(ngModel)]="entity.description.arabic"
+            ></textarea>
+          </div>
+          <app-form-error [control]="descriptionAr"></app-form-error>
+        </div>
+        <label class="form-check-row full-width" for="showInMain">
+          <input
+            type="checkbox"
+            id="showInMain"
+            name="showInMain"
+            [(ngModel)]="entity.showInMain"
+          />
+          {{ "general.showInMain" | translate }}
+        </label>
       </div>
       <div class="btn-container">
-        <button class="btn btn-secondary" (click)="goBack()">
+        <button type="button" class="btn btn-secondary" (click)="goBack()">
           {{ "general.back" | translate }}
         </button>
-        <button type="submit" class="btn btn-primary mx-2">
+        <button type="submit" class="btn btn-primary">
           {{ "general.save" | translate }}
         </button>
       </div>
-    </div>
-  </form>
+    </form>
+  </div>
 </div>

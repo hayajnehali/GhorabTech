@@ -9,6 +9,7 @@
           <li><strong>{{ "contact.phone-label" | translate }}</strong> +{{ phoneNumber }}</li>
           <li><strong>{{ "contact.hours-label" | translate }}</strong> {{ "contact.hours-value" | translate }}</li>
         </ul>
+        @if (socialLinks.length > 0) {
         <h3 class="mt-2">{{ "contact.social-title" | translate }}</h3>
         <p>{{ "contact.social-desc" | translate }}</p>
         <div class="social-links">
@@ -16,6 +17,7 @@
             <i [class]="link.icon"></i>
           </a>
         </div>
+        }
       </div>
     </div> 
 </div>

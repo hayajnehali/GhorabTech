@@ -158,6 +158,7 @@ export class MultiImageUploadComponent implements ControlValueAccessor {
   @Input() images: any[] = [];
   @Output() imagesChange = new EventEmitter<any[]>();
   @Input() aspectRatio: number = 1 / 1;
+  @Input() maxWidth: number = 1200; // أكبر عرض للصورة المحفوظة بالبكسل
 
   maxFiles = 4;
   maxFileSize = 3 * 1024 * 1024;
@@ -250,7 +251,9 @@ export class MultiImageUploadComponent implements ControlValueAccessor {
 
     const formData = new FormData();
     this.finalBlobs.forEach((blob, index) => {
-      formData.append('files', blob, `image_${Date.now()}_${index}.png`);
+      // المتصفحات التي لا تدعم WebP ترجع PNG
+      const extension = blob.type === 'image/webp' ? 'webp' : 'png';
+      formData.append('files', blob, `image_${Date.now()}_${index}.${extension}`);
     });
 
     this.fileUploadService.uploadFile(formData).subscribe({

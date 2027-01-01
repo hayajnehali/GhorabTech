@@ -1,9 +1,11 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, HostListener, inject, OnInit } from '@angular/core';
 import { Cart, CartOwner } from '@models/cart';
 import { CartItem } from '@models/cart-item';
 import { CartService } from '@shared/services/cart.service';
 import { BaseComponent } from '@core/base/base-component';
 import { PayWay, RegistrationWay } from '@shared/Enum/pay-way';
+import { CartStatus } from '@shared/Enum/cart-enum';
+import { catchError, of, switchMap } from 'rxjs';
 import { NgForm } from '@angular/forms';
 import { LoginLogoutDialogComponent } from '@shared/dialog/login-logout-dialog/login-logout-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -37,6 +39,7 @@ export class CartViewComponent extends BaseComponent implements OnInit {
   todayDate: string = new Date().toISOString().split('T')[0];
   deliveryZones: DeliveryZoneResult[] = [];
   deliveryTimeSlots: DeliveryTimeSlotResult[] = [];
+  submitting = false;
 
   constructor() {
     super();
@@ -65,6 +68,28 @@ export class CartViewComponent extends BaseComponent implements OnInit {
       this.total = total;
     });
     this.loadDeliveryData();
+    this.checkOpenCheckout();
+  }
+
+  /** إذا دفع الزبون وأغلق الصفحة قبل الرجوع، نفتح له طلبه بدل أن يطلب مرة ثانية */
+  private checkOpenCheckout(): void {
+    const orderId = this.cartService.openCheckout;
+    if (!orderId) return;
+    this.subscribe(
+      this.cartService.getSummary(orderId, true).subscribe({
+        next: (res) => {
+          if (res.data?.paymentStatus === CartStatus.Paid)
+            this.router.navigate(['/user/order', orderId]);
+        },
+        error: () => {},
+      })
+    );
+  }
+
+  /** الرجوع من صفحة الدفع بزر المتصفح يعيد الصفحة كما كانت، والزر معطّل */
+  @HostListener('window:pageshow')
+  onPageShow(): void {
+    this.submitting = false;
   }
 
   loadDeliveryData(): void {
@@ -107,38 +132,45 @@ export class CartViewComponent extends BaseComponent implements OnInit {
       return;
     }
 
-    let reslut: any;
-    let apicul = this.authService.isAuthenticatedSignal()
-      ? this.cartService.createAndPay(this.cart)
-      : this.cartService.gustCreateAndPay(this.cart);
-    if (this.cart.sameSenderRecipientInfo) {
-      this.cart.recipientInfo = undefined;
-    }
-    apicul.subscribe({
-      next: (res) => {
-        reslut = res;
-      },
-      complete: () => {
-        let payway = this.cart.payWay;
-        this.cartService.clearCart();
-        if (payway == PayWay.visa) {
-          window.location.href = reslut?.data?.checkoutUrl ?? '';
-        } else {
-          this.goBack();
-        }
-      },
+    if (this.submitting) return;
+    this.submitting = true;
+
+    const order: Cart = {
+      ...this.cart,
+      recipientInfo: this.cart.sameSenderRecipientInfo
+        ? undefined
+        : this.cart.recipientInfo,
+    };
+    const request = this.authService.isAuthenticatedSignal()
+      ? this.cartService.createAndPay(order)
+      : this.cartService.gustCreateAndPay(order);
+
+    // محاولة دفع سابقة لم تكتمل تحجز القطع نفسها، فتُلغى أولاً
+    const openCheckout = this.cartService.openCheckout;
+    const ready$ = openCheckout
+      ? this.cartService.cancelPayment(openCheckout).pipe(catchError(() => of(null)))
+      : of(null);
+
+    ready$.pipe(switchMap(() => request)).subscribe({
+      next: (res) => this.openOrder(res.data!),
       error: (err) => {
+        // السلة والبيانات تبقى ليعدّل الزبون ويحاول مرة أخرى
+        this.submitting = false;
         this.notificationService.showError(err);
       },
     });
   }
-  goBack() {
-    if (this.authService.isAuthenticatedSignal()) {
-      this.goToMyCrts();
-    } else {
-      this.router.navigateByUrl('/');
+
+  private openOrder(order: Cart): void {
+    this.cartService.startCheckout(order.id!);
+    if (this.cart.payWay == PayWay.visa && order.checkoutUrl) {
+      window.location.href = order.checkoutUrl;
+      return;
     }
+    this.cartService.finishCheckout(order.id!);
+    this.router.navigate(['/user/order', order.id]);
   }
+
   checkIfLogend() {
     const dialogRef = this.dialog.open(LoginLogoutDialogComponent, {
       data: {

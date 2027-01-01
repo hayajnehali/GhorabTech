@@ -29,6 +29,7 @@ export class AppComponent {
       this.translate.setDefaultLang(storedLanguage);
       this.translate.use(storedLanguage);
     } else {
+      localStorage.setItem(this.language, 'ar');
       this.translate.setDefaultLang('ar');
       this.translate.use('ar');
     }

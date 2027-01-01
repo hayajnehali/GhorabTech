@@ -7,8 +7,6 @@
     <table
       mat-table
       [dataSource]="data()"
-      matSort
-      (matSortChange)="onSort($event)"
       multiTemplateDataRows
     >
       <!-- ── SELECT column — always registered, hidden via displayedColumns ── -->
@@ -37,7 +35,8 @@
           <button
             mat-icon-button
             (click)="$event.stopPropagation(); toggleExpand(row)"
-            [attr.aria-label]="isExpanded(row) ? 'Collapse row' : 'Expand row'"
+            [attr.aria-label]="'general.details' | translate"
+            [attr.aria-expanded]="isExpanded(row)"
           >
             <mat-icon class="expand-icon" [class.rotated]="isExpanded(row)">
               expand_more
@@ -49,10 +48,14 @@
       <!-- ── DATA columns ── -->
       @for (col of finalColumns(); track col.field()) {
         <ng-container [matColumnDef]="col.field()">
-          <th mat-header-cell *matHeaderCellDef [mat-sort-header]="col.field()">
+          <th mat-header-cell *matHeaderCellDef>
             {{ col.label() | translate }}
           </th>
-          <td mat-cell *matCellDef="let row">
+          <td
+            mat-cell
+            *matCellDef="let row"
+            [attr.data-label]="col.label() | translate"
+          >
             @if (col.template(); as tpl) {
               <ng-container
                 *ngTemplateOutlet="tpl; context: { $implicit: row, data: row }"
@@ -111,7 +114,7 @@
           class="mat-cell no-data-cell"
           [attr.colspan]="displayedColumns().length"
         >
-          No records found.
+          {{ "general.no-data" | translate }}
         </td>
       </tr>
     </table>
@@ -121,10 +124,10 @@
   <mat-paginator
     [length]="totalRecords()"
     [pageSize]="pageSize()"
+    [pageIndex]="pageIndex()"
     [pageSizeOptions]="[5, 10, 20, 30, 50, 100]"
     (page)="onPage($event)"
     showFirstLastButtons
-    aria-label="Table pagination"
   >
   </mat-paginator>
 </div>

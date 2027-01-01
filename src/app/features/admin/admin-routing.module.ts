@@ -23,20 +23,11 @@ export const routesAdmin: Routes = [
     },
   },
   {
-    path: 'users',
-    loadChildren: () => import('./user/user.module').then((m) => m.UserModule),
+    path: 'cart',
+    loadChildren: () => import('./cart/cart.module').then((m) => m.CartModule),
     data: {
-      label: 'user.users',
-      icon: 'groups',
-      showInSidebar: true,
-    },
-  },
-  {
-    path: 'slider-list',
-    component: SliderListComponent,
-    data: {
-      label: 'slider.sliders',
-      icon: 'report_problem',
+      label: 'cart.orders',
+      icon: 'receipt_long',
       showInSidebar: true,
     },
   },
@@ -45,7 +36,7 @@ export const routesAdmin: Routes = [
     component: ProductListComponent,
     data: {
       label: 'product.product-list',
-      icon: 'drag_handle',
+      icon: 'inventory_2',
       showInSidebar: true,
     },
   },
@@ -55,7 +46,7 @@ export const routesAdmin: Routes = [
       import('./category/category.module').then((m) => m.CategoryModule),
     data: {
       label: 'category.category',
-      icon: 'merge_type',
+      icon: 'category',
       showInSidebar: true,
     },
   },
@@ -67,16 +58,7 @@ export const routesAdmin: Routes = [
       ),
     data: {
       label: 'keyAttribute.key-attribute',
-      icon: 'category',
-      showInSidebar: true,
-    },
-  },
-  {
-    path: 'cart',
-    loadChildren: () => import('./cart/cart.module').then((m) => m.CartModule),
-    data: {
-      label: 'cart.cart-list', 
-      icon: 'add_shopping_cart',
+      icon: 'tune',
       showInSidebar: true,
     },
   },
@@ -88,7 +70,16 @@ export const routesAdmin: Routes = [
       ),
     data: {
       label: 'product-collection.product-collections',
-      icon: 'shopping_cart',
+      icon: 'collections_bookmark',
+      showInSidebar: true,
+    },
+  },
+  {
+    path: 'slider-list',
+    component: SliderListComponent,
+    data: {
+      label: 'slider.sliders',
+      icon: 'view_carousel',
       showInSidebar: true,
     },
   },
@@ -98,8 +89,16 @@ export const routesAdmin: Routes = [
       import('./delivery/delivery.module').then((m) => m.DeliveryModule),
     data: {
       label: 'delivery.delivery',
-      class: 'material-symbols-outlined',
-      icon: 'delivery_truck_speed',
+      icon: 'local_shipping',
+      showInSidebar: true,
+    },
+  },
+  {
+    path: 'users',
+    loadChildren: () => import('./user/user.module').then((m) => m.UserModule),
+    data: {
+      label: 'user.users',
+      icon: 'groups',
       showInSidebar: true,
     },
   },

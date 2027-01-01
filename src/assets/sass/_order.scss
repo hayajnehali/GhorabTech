@@ -1,0 +1,183 @@
+// صفحة الطلب بعد الشراء
+@use "variable" as *;
+
+.order-page {
+  max-width: 720px;
+  margin-block: 2rem 3rem;
+
+  &__loading {
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+
+  &__buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+}
+
+.order-status {
+  padding: 2rem 1.25rem;
+  text-align: center;
+
+  > i {
+    font-size: 3rem;
+    color: $gold-dark;
+  }
+
+  h1 {
+    margin: 1rem 0 0.5rem;
+    font-size: var(--fs-h2);
+    font-weight: 700;
+  }
+
+  p {
+    max-width: 46ch;
+    margin: 0 auto 1rem;
+    line-height: 1.8;
+    color: $para-color;
+  }
+
+  &--paid > i,
+  &--transfer > i {
+    color: $teal-text;
+  }
+
+  &--unpaid > i,
+  &--cancelled > i {
+    color: $red-dark;
+  }
+
+  &__number {
+    margin-top: 1rem !important;
+    margin-bottom: 0 !important;
+    font-weight: 700;
+    color: $primary-color !important;
+  }
+}
+
+.order-section {
+  margin-top: 1rem;
+  padding: 1.25rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: var(--fs-h4);
+    font-weight: 700;
+  }
+
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  dl > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+  }
+
+  dt {
+    font-weight: 500;
+    color: $para-color;
+  }
+
+  .order-page__action {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+
+.order-transfer dd {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.order-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid $card-border;
+  }
+
+  app-image {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  img {
+    object-fit: cover;
+  }
+
+  div span {
+    display: block;
+    font-size: var(--fs-small);
+    color: $para-color;
+  }
+
+  &__total {
+    margin-inline-start: auto;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.order-totals__total {
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-top: 1px solid $card-border;
+
+  dt {
+    font-weight: 700;
+    color: $primary-color;
+  }
+}
+
+.order-delivery {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+
+  bdi {
+    display: block;
+  }
+
+  i {
+    margin-top: 0.3rem;
+    color: $gold-dark;
+  }
+}
+
+// خانة اختيارية في نموذج الطلب
+.field-hint {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--fs-small);
+  color: $para-color;
+}

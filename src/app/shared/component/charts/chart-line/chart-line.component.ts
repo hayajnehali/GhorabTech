@@ -4,6 +4,7 @@ import { ChartResult } from '@models/dashboard/chart-result';
 import { GroupByChartResult } from '@shared/Enum/group-by-chart-result';
 import { environment } from '@shared/environment/environment';
 import { NgApexchartsModule } from 'ng-apexcharts';
+import { CHART_FONT, chartTitle } from '../chart-options';
 import { ApexChart, ApexResponsive, ApexStroke, ChartType } from 'ng-apexcharts';
 
 @Component({
@@ -26,6 +27,7 @@ export class ChartLineComponent extends BaseComponent implements OnChanges {
   chartDetails: ApexChart = {
     type: 'line' as ChartType,
     height: 300,
+    fontFamily: CHART_FONT,
     toolbar: { show: false },
     zoom: { enabled: false },
   };
@@ -69,14 +71,13 @@ export class ChartLineComponent extends BaseComponent implements OnChanges {
           style: { fontSize: isDay ? '10px' : '14px' },
         },
       };
-      this.chartTitle = {
-        text:
-          isYears
+      this.chartTitle = chartTitle(
+        isYears
             ? this.translate.instant(this.titleYearKey)
             : isDay
             ? this.translate.instant(this.titleDayKey)
-            : this.translate.instant(this.titleMonthKey),
-      };
+            : this.translate.instant(this.titleMonthKey)
+      );
     }
   }
 }

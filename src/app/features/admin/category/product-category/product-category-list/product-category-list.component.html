@@ -1,35 +1,61 @@
-<div class="container list"> 
-  <h3 class="text-titel">{{'productCategory.product-category-list'|translate}}</h3>
-  <div class="btn-container">
-    <button class="btn btn-primary" [routerLink]="['manage']">{{'add'|translate}}</button>
-</div>
-  <div class="table-responsive" *ngIf="hasData">
-    <table mat-table [dataSource]="dataSource" class="table">
-  
-      <!-- Position Column -->
-      <ng-container matColumnDef="Id">
-        <th mat-header-cell *matHeaderCellDef> No. </th>
-        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
-      </ng-container> 
-      <!-- Name Column -->
-      <ng-container matColumnDef="categoryName">
-        <th mat-header-cell *matHeaderCellDef>{{ 'general.categoryName' | translate }} </th>
-        <td mat-cell *matCellDef="let element"> {{element.name.local}} </td>
-      </ng-container> 
-      <ng-container matColumnDef="action">
-        <th mat-header-cell *matHeaderCellDef>{{ 'general.actions' | translate }} </th>
-        <td mat-cell *matCellDef="let element">  
-        <ul class="list-unstyled d-flex">
-          <li class="d-flex btn btn-icon" [title]="'product.product-list' | translate" [routerLink]="[element.id,'product']"><mat-icon>list</mat-icon></li>
-          <li class="d-flex btn btn-icon" [routerLink]="['manage',element.id]"><mat-icon>edit</mat-icon></li>
-          <li class="d-flex btn btn-icon" (click)="delete(element.id)"><mat-icon>delete</mat-icon></li>
-        </ul>
-        </td>
-      </ng-container> 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-    </table>
-  
-    <mat-paginator [length]="totalNumberOf" (page)="onPageChange($event)" [pageSizeOptions]="pageSizeOptions" showFirstLastButtons></mat-paginator>
-  </div>
- </div>
+<search-page
+  [(pagedResult)]="dataEntity"
+  [filter]="filter"
+  (resetBase)="reset()"
+  (searchBase)="search()"
+  (pageChange)="onPageChange($event)"
+>
+  <page-header
+    [title]="'productCategory.product-category-list' | translate"
+    [label]="'productCategory.manage-product-categories' | translate"
+    icon="category"
+  >
+    <header-actions>
+      <button
+        type="button"
+        class="btn btn-primary btn-add"
+        [routerLink]="['manage']"
+      >
+        <mat-icon>add</mat-icon>
+        {{ "category.add-product-category" | translate }}
+      </button>
+    </header-actions>
+  </page-header>
+
+  <grid-result-body>
+    <grid-column label="general.categoryName" field="name.local"></grid-column>
+    <grid-column label="general.actions" field="actions">
+      <ng-template let-data>
+        <div class="action-cell">
+          <ui-button
+            icon="list"
+            iconOnly
+            variant="ghost"
+            variantIcon="ghost"
+            size="xs"
+            [routerLink]="[data.id, 'product']"
+            tooltip="product.product-list"
+          ></ui-button>
+          <ui-button
+            icon="edit"
+            iconOnly
+            variant="ghost"
+            variantIcon="ghost"
+            size="xs"
+            [routerLink]="['manage', data.id]"
+            tooltip="general.edit"
+          ></ui-button>
+          <ui-button
+            icon="delete"
+            iconOnly
+            variant="ghost"
+            variantIcon="danger"
+            size="xs"
+            (click)="delete(data.id)"
+            tooltip="general.delete"
+          ></ui-button>
+        </div>
+      </ng-template>
+    </grid-column>
+  </grid-result-body>
+</search-page>

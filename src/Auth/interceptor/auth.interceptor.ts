@@ -7,7 +7,7 @@ import {
 } from '@angular/common/http';
 import { finalize, Observable } from 'rxjs';
 import { AuthService } from '@shared/services/auth.service';
-import { SpinnerService } from '@shared/services/spinner.service';
+import { SKIP_SPINNER, SpinnerService } from '@shared/services/spinner.service';
 
 @Injectable()
 export class Interceptor implements HttpInterceptor {
@@ -19,7 +19,7 @@ export class Interceptor implements HttpInterceptor {
     req: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    const language = localStorage.getItem('language') || 'en';  
+    const language = localStorage.getItem('language') || 'ar';  
     const token = this.authService.getToken(); 
     const clonedRequest = req.clone({
       setHeaders: {
@@ -28,7 +28,9 @@ export class Interceptor implements HttpInterceptor {
         'ngrok-skip-browser-warning': 'true'
       },
     });
-    this.spinnerService.show();  
+    if (req.context.get(SKIP_SPINNER)) return next.handle(clonedRequest);
+
+    this.spinnerService.show();
     return next.handle(clonedRequest).pipe(
       finalize(() => this.spinnerService.hide()) 
     );

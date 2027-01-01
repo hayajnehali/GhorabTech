@@ -1,0 +1,132 @@
+// أقسام الصفحة الرئيسية: شريط الثقة، التقييمات، والتواصل
+@use "variable" as *;
+
+.trust-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-block: 1.5rem;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  i {
+    flex-shrink: 0;
+    width: 2rem;
+    font-size: 1.5rem;
+    text-align: center;
+    color: $gold-dark;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: var(--fs-h5);
+    color: $primary-color;
+  }
+
+  span {
+    font-size: var(--fs-small);
+    color: $para-color;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+
+    li {
+      padding: 0.75rem 1rem;
+    }
+  }
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  justify-content: center;
+  gap: 1.25rem;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review-box {
+  padding: 1.5rem 1.25rem;
+
+  h5 {
+    margin: 0.75rem 0 0.35rem;
+    font-weight: 700;
+  }
+
+  .stars {
+    margin-bottom: 0.35rem;
+    letter-spacing: 2px;
+  }
+
+  p {
+    margin: 0;
+    color: $para-color;
+  }
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 240px));
+  justify-content: center;
+  gap: 1.25rem;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+}
+
+.contact-method {
+  padding: 1.5rem 0.5rem 1rem;
+  text-decoration: none;
+
+  i {
+    color: $gold-dark;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 4px;
+  }
+}
+
+.inquiries-section {
+  h5 {
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .fa-gift {
+    color: $gold-dark;
+  }
+
+  .follow-us a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: $primary-color;
+    border: 1px solid $primary-color;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    &:hover {
+      color: $white-color;
+      background-color: $primary-color;
+    }
+  }
+}

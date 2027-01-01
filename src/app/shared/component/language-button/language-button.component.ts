@@ -16,8 +16,6 @@ export class LanguageButtonComponent extends BaseComponent {
     let language = this.currentLang == 'ar' ? 'en' : 'ar';
     this.translate.use(language);
     localStorage.setItem(this.language, language);
-    this.router.navigate([this.router.url]).then(() => {
-      window.location.reload();
-    });
+    window.location.reload(); // يبقى على نفس الرابط مع الترتيب والفلترة
   }
 }

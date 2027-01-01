@@ -1,0 +1,9 @@
+@if (lowest !== null) {
+  <div class="price-tag">
+    @if (hasRange) {
+      <small>{{ "product.price-from" | translate }}</small>
+    }
+    {{ lowest | number: "1.0-2" }}
+    <small>{{ "general.currency-short" | translate }}</small>
+  </div>
+}

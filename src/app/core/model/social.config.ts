@@ -13,30 +13,9 @@ export interface SocialLink {
   icon: string;
 }
 
-export const SOCIAL_LINKS: SocialLink[] = [
-  {
-    platform: 'facebook',
-    url: 'https://facebook.com/yourPage',
-    icon: 'fab fa-facebook',
-  },
-  {
-    platform: 'instagram',
-    url: 'https://instagram.com/yourProfile',
-    icon: 'fab fa-instagram',
-  },
-  {
-    platform: 'twitter',
-    url: 'https://twitter.com/yourHandle',
-    icon: 'fab fa-twitter',
-  },
-  // { platform: 'linkedin', url: 'https://linkedin.com/in/yourProfile' },
-  {
-    platform: 'youtube',
-    url: 'https://youtube.com/yourChannel',
-    icon: 'fab fa-youtube',
-  },
-
-];
+// تُضاف هنا روابط الحسابات الحقيقية فقط، والأيقونات تظهر تلقائياً بكل الصفحات. مثال:
+// { platform: 'facebook', url: 'https://facebook.com/...', icon: 'fab fa-facebook' },
+export const SOCIAL_LINKS: SocialLink[] = [];
 
 export const phoneNumber: string= '962781126031' 
 export const email: string= 'info@giftshop.com' 

@@ -7,6 +7,8 @@
 @use "header";
 @use "hero";
 @use "home-page";
+@use "surface";
+@use "home-sections";
 @use "product";  
 @use "footer"; 
 @use "about"; 
@@ -33,6 +35,15 @@
 @use 'swiper';
 @use 'slider-shared';
 @use "dialog";
+@use "header-controls";
+@use "auth-dialog";
+@use "forms";
+@use "pagination" as pager;
+@use "admin-layout";
+@use "admin-collections";
+@use "admin-products";
+@use "admin-slider";
+@use "order";
 
 
 

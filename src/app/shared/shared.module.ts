@@ -39,6 +39,7 @@ import { GridResultBodyComponent } from './component/search-page/components/grid
 import { ButtonComponent } from './component/ui/button/button/button.component';
 import { TimePickerComponent } from './component/ui/time/time-picker.component';
 import { TimeFormatPipe } from './pipe/time-format.pipe';
+import { LocalDatePipe } from './pipe/local-date.pipe';
 
 @NgModule({
   declarations: [ProductCardComponent, EmailComponent],
@@ -72,6 +73,7 @@ import { TimeFormatPipe } from './pipe/time-format.pipe';
     ReactiveFormsModule,
     TimePickerComponent,
     TimeFormatPipe,
+    LocalDatePipe,
   ],
   exports: [
     FormsModule,
@@ -102,6 +104,7 @@ import { TimeFormatPipe } from './pipe/time-format.pipe';
     ReactiveFormsModule,
     TimePickerComponent,
     TimeFormatPipe,
+    LocalDatePipe,
   ],
   providers: [
     // FormsModule,

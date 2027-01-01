@@ -336,3 +336,170 @@
     color: $white-color;
   }
 }
+
+// زر إضافة في رأس قوائم الأدمن
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  font-weight: 600;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
+.btn-icon-circle--danger:hover {
+  background-color: $danger-color;
+}
+
+// استفسار عبر واتساب لمنتج بدون سعر
+.btn-inquiry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-weight: 600;
+  background-color: #128c7e;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    background-color: #0f766e;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+  }
+}
+
+// زر الهيرو
+.slide-cta {
+  margin-top: 1.25rem;
+  padding: 0.7rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+
+  @media (max-width: 576px) {
+    margin-top: 0.75rem;
+    padding: 0.5rem 1.25rem;
+  }
+}
+
+// ===== ui-button =====
+.app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+}
+
+.app-button--full {
+  width: 100%;
+}
+
+$button-sizes: (
+  "xs": 0.25rem 0.5rem,
+  "sm": 0.5rem 0.75rem,
+  "md": 0.75rem 1rem,
+  "lg": 1rem 1.25rem,
+  "xl": 1.25rem 1.5rem,
+);
+
+@each $name, $padding in $button-sizes {
+  .app-button--#{$name} {
+    padding: $padding;
+  }
+}
+
+$button-radii: (
+  "none": 0,
+  "sm": 4px,
+  "md": 8px,
+  "lg": 12px,
+  "full": 9999px,
+);
+
+@each $name, $radius in $button-radii {
+  .app-button--rounded-#{$name} {
+    border-radius: $radius;
+  }
+}
+
+$button-colors: (
+  "primary": $primary-color,
+  "secondary": $secondary-color,
+  "success": $success-color,
+  "danger": $danger-color,
+  "warning": $warning-color,
+  "info": $info-color,
+);
+
+@each $name, $color in $button-colors {
+  .app-button--#{$name} {
+    color: $white-color;
+    background-color: $color;
+    border: 1px solid $color;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    &:hover {
+      color: $color;
+      background-color: inherit;
+      box-shadow: 0 8px 20px rgba($color, 0.2);
+      transform: translateY(-2px);
+    }
+  }
+
+  .app-button__icon--#{$name} {
+    color: $color;
+  }
+}
+
+.app-button--outline,
+.app-button--ghost {
+  color: $primary-color;
+  background-color: transparent;
+  border: 1px solid $primary-color;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.app-button--outline:hover {
+  color: $white-color;
+  background-color: $primary-color;
+  box-shadow: 0 8px 20px rgba($primary-color, 0.15);
+}
+
+.app-button--ghost {
+  border-color: transparent;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.08);
+  }
+}
+
+.app-button__icon--outline,
+.app-button__icon--ghost {
+  color: $primary-color;
+}
+
+.app-button__icon--white {
+  color: $white-color;
+}

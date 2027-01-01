@@ -6,7 +6,7 @@
   [style.width.%]="width"
   [style.height.%]="height"
   name="{{ name }}"
-  loading="lazy"
+  [loading]="loading"
   [style.transform]="flipImage ? 'scaleX(-1)' : 'none'"
 />
 }@else{

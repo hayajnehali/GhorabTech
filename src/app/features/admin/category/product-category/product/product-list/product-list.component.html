@@ -11,24 +11,25 @@
     [icon]="'inventory_2'"
   >
     <header-actions>
-      <div class="btn-container">
-        @if (canAdd) {
-          <button
-            type="button"
-            class="btn btn-primary"
-            [routerLink]="['manage']"
-          >
-            {{ "addProduct" | translate }}
-          </button>
-        }
+      <ui-button
+        icon="filter_list"
+        iconOnly
+        variant="ghost"
+        variantIcon="ghost"
+        size="sm"
+        (click)="toggleFilter()"
+        tooltip="product-collection.filter"
+      ></ui-button>
+      @if (canAdd) {
         <button
-          class="btn-icon-ghost"
-          (click)="toggleFilter()"
-          [class.active]="filterVisible()"
+          type="button"
+          class="btn btn-primary btn-add"
+          [routerLink]="['manage']"
         >
-          <mat-icon>filter_list</mat-icon>
+          <mat-icon>add</mat-icon>
+          {{ "addProduct" | translate }}
         </button>
-      </div>
+      }
     </header-actions>
   </page-header>
 
@@ -38,7 +39,7 @@
         <form>
           <div class="filter-row">
             <div class="filter-field filter-field--wide">
-              <label for="name" class="form-label-custom" translate>
+              <label for="name" class="form-label-custom">
                 {{ "general.name" | translate }}
               </label>
               <div class="filter-input-wrapper">
@@ -55,6 +56,28 @@
                 />
               </div>
             </div>
+            <div class="filter-field">
+              <label id="hasPriceLabel" class="form-label-custom">
+                {{ "general.price" | translate }}
+              </label>
+              <mat-select
+                name="hasPrice"
+                class="form-control"
+                aria-labelledby="hasPriceLabel"
+                [(ngModel)]="filter.hasPrice"
+                [placeholder]="'general.all' | translate"
+              >
+                <mat-option [value]="undefined">{{
+                  "general.all" | translate
+                }}</mat-option>
+                <mat-option [value]="false">{{
+                  "product.without-price" | translate
+                }}</mat-option>
+                <mat-option [value]="true">{{
+                  "product.with-price" | translate
+                }}</mat-option>
+              </mat-select>
+            </div>
           </div>
         </form>
       </div>
@@ -70,6 +93,18 @@
       </ng-template>
     </grid-column>
     <grid-column label="general.name" field="name.local"></grid-column>
+    <grid-column label="general.price" field="price">
+      <ng-template let-data>
+        @if (hasPrice(data)) {
+          <app-product-price [variants]="data.variants"></app-product-price>
+        } @else {
+          <span class="status-badge status-badge--failed">
+            <span class="status-badge__dot"></span>
+            {{ "product.without-price" | translate }}
+          </span>
+        }
+      </ng-template>
+    </grid-column>
     <grid-column label="product.variants" field="variants">
       <ng-template let-data>
         <span class="badge">
@@ -92,7 +127,7 @@
               'category',
               data.productCategory?.categoryId,
               'product-category',
-              data.productCategory?.productCategoryId,
+              data.productCategoryId,
               'product',
               'productView',
               data.id
@@ -125,7 +160,7 @@
             variant="ghost"
             variantIcon="danger"
             size="xs"
-            (click)="deleteProduct(data)"
+            (click)="delete(data.id)"
             tooltip="{{ 'general.delete' | translate }}"
           >
           </ui-button>
@@ -159,10 +194,10 @@
                         </span>
                       }
                     </span>
-                    <span class="vt-col vt-col--price">{{ variant.price }} JOD</span>
+                    <span class="vt-col vt-col--price">{{ variant.price }} {{ "general.currency-short" | translate }}</span>
                     <span class="vt-col vt-col--old">
                       @if (variant.priceBeforeDiscount) {
-                        {{ variant.priceBeforeDiscount }} JOD
+                        {{ variant.priceBeforeDiscount }} {{ "general.currency-short" | translate }}
                       } @else {
                         —
                       }

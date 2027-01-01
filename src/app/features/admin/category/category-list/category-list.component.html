@@ -6,96 +6,105 @@
   (pageChange)="onPageChange($event)"
 >
   <page-header
-    [title]="'category.category-list' | translate"
-    [label]="'category.category-list' | translate"
-    [icon]="'category'"
+    [title]="'category.category' | translate"
+    [label]="'category.manage-categories' | translate"
+    icon="category"
   >
     <header-actions>
-      <div class="btn-container">
-        <button
-          class="btn-icon-ghost"
-          (click)="toggleFilter()"
-          tooltip="category.filter"
-        >
-          <mat-icon>filter_list</mat-icon>
-        </button>
-        <button
-          class="btn-icon-outline"
-          icon="add"
-          tooltip="category.add-new"
-          [routerLink]="['/admin/category/manage']"
-        >
-          <mat-icon>add</mat-icon>
-        </button>
-      </div>
+      <ui-button
+        icon="filter_list"
+        iconOnly
+        variant="ghost"
+        variantIcon="ghost"
+        size="sm"
+        (click)="toggleFilter()"
+        tooltip="product-collection.filter"
+      ></ui-button>
+      <button
+        type="button"
+        class="btn btn-primary btn-add"
+        [routerLink]="['/admin/category/manage']"
+      >
+        <mat-icon>add</mat-icon>
+        {{ "category.add-category" | translate }}
+      </button>
     </header-actions>
   </page-header>
 
   @if (filterVisible()) {
     <page-filter>
       <div class="filter-panel">
-        <form>
-          <div class="filter-row">
-            <div class="filter-field">
-              <label for="showInMain" class="form-label-custom">
-                {{ "general.showInMain" | translate }}
-              </label>
-              <mat-select
-                id="showInMain"
-                class="form-control"
-                [(value)]="filter.showInMain"
-              >
-                <mat-option [value]="true">{{ "general.yes" | translate }}</mat-option>
-                <mat-option [value]="false">{{ "general.no" | translate }}</mat-option>
-              </mat-select>
-            </div>
+        <div class="filter-row">
+          <div class="filter-field">
+            <label id="showInMainLabel" class="form-label-custom">
+              {{ "general.showInMain" | translate }}
+            </label>
+            <mat-select
+              class="form-control"
+              aria-labelledby="showInMainLabel"
+              [(value)]="filter.showInMain"
+              [placeholder]="'general.all' | translate"
+            >
+              <mat-option [value]="undefined">{{
+                "general.all" | translate
+              }}</mat-option>
+              <mat-option [value]="true">{{
+                "general.yes" | translate
+              }}</mat-option>
+              <mat-option [value]="false">{{
+                "general.no" | translate
+              }}</mat-option>
+            </mat-select>
           </div>
-        </form>
+        </div>
       </div>
     </page-filter>
   }
 
-  <grid-result-body [allowExpand]="false">
-    <grid-column label="general.categoryName" field="categoryName">
-      <ng-template let-data>
-        {{ data.name?.local }}
-      </ng-template>
-    </grid-column>
+  <grid-result-body>
+    <grid-column label="general.categoryName" field="name.local"></grid-column>
     <grid-column label="general.showInMain" field="showInMain">
       <ng-template let-data>
-        <input
-          type="checkbox"
-          [checked]="data.showInMain"
-          disabled
-        />
+        <span
+          class="status-badge"
+          [class.status-badge--active]="data.showInMain"
+          [class.status-badge--draft]="!data.showInMain"
+        >
+          <span class="status-badge__dot"></span>
+          {{ (data.showInMain ? "general.yes" : "general.no") | translate }}
+        </span>
       </ng-template>
     </grid-column>
     <grid-column label="general.actions" field="actions">
       <ng-template let-data>
         <div class="action-cell">
-          <div class="btn-container">
-            <button
-              class="btn-icon-ghost"
-              [routerLink]="[data.id, 'product-category']"
-              title="{{ 'productCategory.product-category-list' | translate }}"
-            >
-              <span class="material-symbols-outlined">list</span>
-            </button>
-            <button
-              class="btn-icon-ghost"
-              [routerLink]="['manage', data.id]"
-              title="{{ 'general.edit' | translate }}"
-            >
-              <span class="material-symbols-outlined">edit_document</span>
-            </button>
-            <button
-              class="btn-icon-ghost"
-              (click)="delete(data.id)"
-              title="{{ 'general.delete' | translate }}"
-            >
-              <span class="material-symbols-outlined">delete</span>
-            </button>
-          </div>
+          <ui-button
+            icon="list"
+            iconOnly
+            variant="ghost"
+            variantIcon="ghost"
+            size="xs"
+            [routerLink]="[data.id, 'product-category']"
+            tooltip="productCategory.product-category-list"
+          ></ui-button>
+          <ui-button
+            icon="edit"
+            iconOnly
+            variant="ghost"
+            variantIcon="ghost"
+            size="xs"
+            [routerLink]="['manage', data.id]"
+            tooltip="general.edit"
+          ></ui-button>
+          <ui-button
+            icon="delete"
+            iconOnly
+            variant="ghost"
+            variantIcon="danger"
+            size="xs"
+            (click)="delete(data.id)"
+            tooltip="general.delete"
+          ></ui-button>
         </div>
       </ng-template>
     </grid-column>

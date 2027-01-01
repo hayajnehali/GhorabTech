@@ -1,4 +1,5 @@
 @use "variable" as *;
+@use "mixins" as m;
 @use "sass:color";
 
 // ===== زر تبديل الفلتر =====
@@ -58,23 +59,14 @@
 
 .search-page {
   &__header {
-    border-radius: 16px;
+    @include m.surface-card(16px);
     padding: 1.5rem 2rem;
     margin-bottom: 1.5rem;
-    border: 1px solid rgb(0, 0, 0, 0.1);
-    &:hover {
-    }
   }
 
   &__body {
-    border-radius: 16px;
+    @include m.surface-card(16px);
     padding: 0.5rem;
-    border: 1px solid rgb(0, 0, 0, 0.1);
-    &:hover {
-      box-shadow:
-        0 1px 3px rgba($black-color, 0.06),
-        0 8px 24px rgba($black-color, 0.06);
-    }
   }
 
   @media (max-width: 768px) {
@@ -206,6 +198,7 @@
 }
 
 // قيد الانتظار
+.status-badge--reserved,
 .status-badge--pending {
   background-color: rgba($warning-color, 0.12);
   color: $amber-dark;
@@ -231,9 +224,10 @@
 }
 
 // مدفوع
+.status-badge--active,
 .status-badge--paid {
   background-color: rgba($success-color, 0.12);
-  color: $success-color;
+  color: $teal-text;
   .status-badge__dot {
     background-color: $success-color;
   }
@@ -258,6 +252,7 @@
 }
 
 // ملغي
+.status-badge--cancelled,
 .status-badge--canceled {
   background-color: rgba($gray-900, 0.08);
   color: $gray-700;
@@ -321,7 +316,7 @@
 }
 
 // جاهز للاستلام
-.status-badge--ready-pickup {
+.status-badge--ready-for-pickup {
   background-color: rgba($teal, 0.12);
   color: $teal-text;
   .status-badge__dot {
@@ -435,4 +430,132 @@
 .meta-chip-value {
   color: $gray-900;
   font-weight: 600;
+}
+
+// ===== خلايا الجدول =====
+.cell-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.cell-sub {
+  font-size: var(--fs-small);
+  color: $para-color;
+}
+
+.cell-amount {
+  white-space: nowrap;
+}
+
+.grid-wrapper .price-tag {
+  font-weight: 700;
+  white-space: nowrap;
+
+  small {
+    font-weight: 500;
+    color: $para-color;
+  }
+}
+
+// ===== الموبايل: كل صف كرت، واسم العمود بجانب القيمة =====
+@media (max-width: 767.98px) {
+  .grid-wrapper {
+    table,
+    tbody,
+    tr.mat-mdc-row,
+    td.mat-mdc-cell {
+      display: block;
+      width: 100%;
+    }
+
+    table {
+      margin: 0;
+      background: transparent;
+    }
+
+    .mat-mdc-header-row {
+      display: none;
+    }
+
+    tr.mat-mdc-row:not(.detail-row) {
+      position: relative;
+      height: auto;
+      margin-top: 0.75rem;
+      padding: 0.5rem 0.9rem;
+      background: $white-color;
+      border: 1px solid $border-1;
+      border-radius: 14px;
+    }
+
+    td.mat-mdc-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 44px;
+      padding: 0.4rem 0;
+      text-align: end;
+      border: 0;
+
+      &[data-label]::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: var(--fs-small);
+        font-weight: 600;
+        color: $para-color;
+      }
+    }
+
+    .cell-stack {
+      align-items: flex-end;
+    }
+
+    td.mat-column-actions {
+      border-top: 1px solid $border;
+
+      .app-button {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+
+    td.col-expand {
+      order: 1;
+      justify-content: flex-end;
+      min-height: 0;
+      padding: 0;
+    }
+
+    tr.mat-mdc-row.detail-row {
+      height: auto;
+      background: transparent;
+
+      td.detail-cell {
+        display: block;
+        min-height: 0;
+        text-align: start;
+      }
+    }
+
+    .expanded-root {
+      padding: 1rem 0.5rem;
+    }
+
+    .no-data-cell {
+      display: block;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+  }
+
+  .filter-panel {
+    padding: 1rem;
+  }
+
+  .filter-field {
+    min-width: 100%;
+    max-width: none;
+  }
 }

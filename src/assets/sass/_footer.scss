@@ -51,10 +51,10 @@
     }
 
     .footer-link {
-      color: $third-color;
+      color: #b9bfd6;
       text-decoration: none;
       font-family: var(--ff-body);
-      font-size: var(--fs-small);
+      font-size: 0.9375rem;
       transition: color 0.3s ease;
       white-space: nowrap;
 
@@ -78,9 +78,9 @@
 
     p {
       margin: 0;
-      color: $third-color;
+      color: #b9bfd6;
       font-family: var(--ff-body);
-      font-size: var(--fs-small);
+      font-size: 0.9375rem;
     }
   }
 
@@ -115,10 +115,10 @@
 
     .lang-link {
       cursor: pointer;
-      color: $third-color;
+      color: #b9bfd6;
       text-decoration: none;
       font-family: var(--ff-body);
-      font-size: var(--fs-small);
+      font-size: 0.9375rem;
       transition: all 0.3s ease;
 
       &:hover, &.active {

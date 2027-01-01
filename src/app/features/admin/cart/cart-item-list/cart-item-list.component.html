@@ -1,6 +1,10 @@
 <div class="search-page">
   <div class="search-page__header">
-    <h3 class="text-titel">{{ "cart.cart-details" | translate }}</h3>
+    <page-header
+      [title]="'cart.order-details' | translate"
+      [label]="'cart.update-order-status' | translate"
+      icon="receipt_long"
+    ></page-header>
 
     <div class="filter-panel">
       <form #myForm="ngForm">

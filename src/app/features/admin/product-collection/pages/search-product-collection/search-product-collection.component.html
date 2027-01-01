@@ -8,24 +8,26 @@
   <page-header
     [title]="'product-collection.product-collections' | translate"
     [label]="'product-collection.manage-collections' | translate"
-    [icon]="'category'"
+    icon="collections_bookmark"
   >
     <header-actions>
       <ui-button
-        (click)="toggleFilter()"
-        variant="secondary"
         icon="filter_list"
+        iconOnly
+        variant="ghost"
+        variantIcon="ghost"
+        size="sm"
+        (click)="toggleFilter()"
         tooltip="product-collection.filter"
-        iconOnly
-        [class.active]="filterVisible()"
-      />
-      <ui-button
+      ></ui-button>
+      <button
+        type="button"
+        class="btn btn-primary btn-add"
         (click)="redirectToAdd()"
-        variant="primary"
-        icon="add"
-        iconOnly
-        tooltip="product-collection.add-new-collection"
-      />
+      >
+        <mat-icon>add</mat-icon>
+        {{ "product-collection.add-new" | translate }}
+      </button>
     </header-actions>
   </page-header>
 
@@ -77,10 +79,10 @@
       <ng-template let-data>
         <span
           class="status-badge"
-          [class.status-active]="data.isActive"
-          [class.status-inactive]="!data.isActive"
+          [class.status-badge--active]="data.isActive"
+          [class.status-badge--draft]="!data.isActive"
         >
-          <span class="status-dot"></span>
+          <span class="status-badge__dot"></span>
           {{
             (data.isActive ? "general.active" : "general.inactive") | translate
           }}
@@ -120,7 +122,7 @@
             variant="ghost"
             variantIcon="danger"
             size="xs"
-            (click)="deleteCollection(data)"
+            (click)="delete(data.id)"
             tooltip="{{ 'general.delete' | translate }}"
           >
           </ui-button>
@@ -137,7 +139,7 @@
               <span translate>general.description</span>
             </div>
             <p class="expanded-description">
-              {{ data?.description?.local || "No description provided." }}
+              {{ data?.description?.local || "-" }}
             </p>
           </div>
           <div class="expanded-divider"></div>
@@ -148,15 +150,11 @@
             </div>
             <div class="meta-chip">
               <span class="meta-chip-label" translate>general.create-date</span>
-              <span class="meta-chip-value">{{
-                data.createStamp | date: "mediumDate"
-              }}</span>
+              <span class="meta-chip-value">{{ data.createStamp | localDate }}</span>
             </div>
             <div class="meta-chip">
               <span class="meta-chip-label" translate>general.updated</span>
-              <span class="meta-chip-value">{{
-                data.updateStamp | date: "mediumDate"
-              }}</span>
+              <span class="meta-chip-value">{{ data.updateStamp | localDate }}</span>
             </div>
           </div>
         </div>

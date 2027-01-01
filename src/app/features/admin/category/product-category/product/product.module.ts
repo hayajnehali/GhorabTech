@@ -11,6 +11,7 @@ import { MultiImageUploadComponent } from "@shared/component/img/multi-image-upl
 import { ImageComponent } from "@shared/component/img/image/image.component";
 import { FormErrorComponent } from "@shared/component/form-error/form-error.component";
 import { PaginationComponent } from "@shared/component/pagination/pagination.component";
+import { ProductPriceComponent } from '@shared/component/product-price/product-price.component';
 import { NoDataComponent } from "@shared/component/no-data/no-data.component";
 
 @NgModule({
@@ -19,6 +20,6 @@ import { NoDataComponent } from "@shared/component/no-data/no-data.component";
     ProductListComponent,
     ProductViewComponent
   ],
-  imports: [CommonModule, SharedModule, RouterModule.forChild(routesProduct), MatTableModule, MultiImageUploadComponent, ImageComponent, FormErrorComponent, PaginationComponent, NoDataComponent],
+  imports: [CommonModule, SharedModule, RouterModule.forChild(routesProduct), MatTableModule, MultiImageUploadComponent, ImageComponent, FormErrorComponent, PaginationComponent, NoDataComponent, ProductPriceComponent],
 })
 export class ProductModule {}

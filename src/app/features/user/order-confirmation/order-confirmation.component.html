@@ -1,0 +1,196 @@
+<div class="container order-page">
+  @switch (state()) {
+    @case ("loading") {
+      <p class="order-page__loading">{{ "general.loading" | translate }}</p>
+    }
+    @case ("not-found") {
+      <div class="surface-card order-status">
+        <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+        <h1>{{ "order.not-found" | translate }}</h1>
+        <p>{{ "order.not-found-text" | translate }}</p>
+        <a class="btn btn-primary" routerLink="/user">
+          {{ "cart.continue-shopping" | translate }}
+        </a>
+      </div>
+    }
+    @default {
+      <div
+        class="surface-card order-status order-status--{{ state() }}"
+        role="status"
+      >
+        @switch (state()) {
+          @case ("paid") {
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <h1>{{ "order.paid" | translate }}</h1>
+            <p>{{ "order.paid-text" | translate }}</p>
+          }
+          @case ("transfer") {
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <h1>{{ "order.received" | translate }}</h1>
+            <p>{{
+              (order()!.cliqId ? "order.transfer-text" : "order.contact-text")
+                | translate
+            }}</p>
+          }
+          @case ("confirming") {
+            <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+            <h1>{{ "order.confirming" | translate }}</h1>
+            @if (confirmTimedOut()) {
+              <p>{{ "order.confirming-late" | translate }}</p>
+              <button type="button" class="btn btn-secondary" (click)="reload()">
+                {{ "general.refresh" | translate }}
+              </button>
+            } @else {
+              <p>{{ "order.confirming-text" | translate }}</p>
+            }
+          }
+          @case ("unpaid") {
+            <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+            <h1>{{ "order.unpaid" | translate }}</h1>
+            <p>{{ "order.unpaid-text" | translate }}</p>
+            <a class="btn btn-primary" routerLink="/user/cart">
+              {{ "order.back-to-cart" | translate }}
+            </a>
+          }
+          @case ("cancelled") {
+            <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+            <h1>{{ "order.cancelled" | translate }}</h1>
+            <p>{{ "order.cancelled-text" | translate }}</p>
+          }
+        }
+        <p class="order-status__number">
+          {{ "order.number" | translate }}
+          <bdi dir="ltr">#{{ order()!.orderNumber }}</bdi>
+        </p>
+      </div>
+
+      @if (state() === "transfer") {
+        <section class="surface-card order-section">
+          <h2>{{ "order.transfer-title" | translate }}</h2>
+          @if (!order()!.cliqId) {
+            <p>{{ "order.ask-cliq-id" | translate }}</p>
+          }
+          <dl class="order-transfer">
+            @if (order()!.cliqId) {
+              <div>
+                <dt>{{ "order.cliq-id" | translate }}</dt>
+                <dd>
+                  <bdi dir="ltr">{{ order()!.cliqId }}</bdi>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    (click)="copy(order()!.cliqId!)"
+                  >
+                    {{ "order.copy" | translate }}
+                  </button>
+                </dd>
+              </div>
+              <div>
+                <dt>{{ "order.cliq-name" | translate }}</dt>
+                <dd>{{ order()!.cliqName }}</dd>
+              </div>
+            }
+            <div>
+              <dt>{{ "order.amount" | translate }}</dt>
+              <dd>
+                <strong>
+                  {{ order()!.total | number: "1.0-2" }}
+                  {{ "general.JOD" | translate }}
+                </strong>
+              </dd>
+            </div>
+          </dl>
+          <a
+            class="btn btn-inquiry order-page__action"
+            [href]="receiptUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            {{
+              (order()!.cliqId ? "order.send-receipt" : "order.ask-on-whatsapp")
+                | translate
+            }}
+          </a>
+        </section>
+      }
+
+      <section class="surface-card order-section">
+        <h2>{{ "order.items" | translate }}</h2>
+        <ul class="order-items">
+          @for (item of order()!.items; track $index) {
+            <li>
+              @if (item.image) {
+                <app-image [src]="item.image" alt=""></app-image>
+              }
+              <div>
+                <strong>{{ item.name }}</strong>
+                @if (item.options) {
+                  <span>{{ item.options }}</span>
+                }
+                <span>{{ "general.quantity" | translate }}: {{ item.quantity }}</span>
+              </div>
+              <span class="order-items__total">
+                {{ item.total | number: "1.0-2" }}
+                {{ "general.currency-short" | translate }}
+              </span>
+            </li>
+          }
+        </ul>
+        <dl class="order-totals">
+          <div>
+            <dt>{{ "general.subtotal" | translate }}</dt>
+            <dd>
+              {{ order()!.subtotal | number: "1.0-2" }}
+              {{ "general.currency-short" | translate }}
+            </dd>
+          </div>
+          <div>
+            <dt>{{ "delivery.delivery" | translate }}</dt>
+            <dd>
+              {{ order()!.deliveryCost | number: "1.0-2" }}
+              {{ "general.currency-short" | translate }}
+            </dd>
+          </div>
+          <div class="order-totals__total">
+            <dt>{{ "general.total" | translate }}</dt>
+            <dd>
+              {{ order()!.total | number: "1.0-2" }}
+              {{ "general.currency-short" | translate }}
+            </dd>
+          </div>
+        </dl>
+        @if (order()!.deliveryDate) {
+          <p class="order-delivery">
+            <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+            <span>
+              {{ "cart.delivery-date" | translate }}:
+              {{ order()!.deliveryDate | localDate }}
+              <bdi dir="ltr">
+                {{ order()!.deliveryFromTime | timeFormat }} -
+                {{ order()!.deliveryToTime | timeFormat }}
+              </bdi>
+            </span>
+          </p>
+        }
+      </section>
+
+      <div class="order-page__buttons">
+        @if (state() === "paid" || state() === "transfer") {
+          <a
+            class="btn btn-secondary order-page__action"
+            [href]="saveUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            {{ "order.save" | translate }}
+          </a>
+        }
+        <a class="btn btn-secondary order-page__action" routerLink="/user">
+          {{ "cart.continue-shopping" | translate }}
+        </a>
+      </div>
+    }
+  }
+</div>

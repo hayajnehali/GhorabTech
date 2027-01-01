@@ -15,8 +15,12 @@ import { Auth } from '@models/auth';
 import { MatIcon } from '@angular/material/icon';
 import { Result } from '@models/results/result';
 import { DeliveryZoneService } from '@shared/services/delivery-zone.service';
-import { DeliveryZoneFilter, DeliveryZoneResult } from '@models/delivery/delivery-zone';
+import {
+  DeliveryZoneFilter,
+  DeliveryZoneResult,
+} from '@models/delivery/delivery-zone';
 import { SOCIAL_LINKS, SocialLink } from '@core/model/social.config';
+import { AuthErrorCode } from '@shared/Enum/auth-error-code';
 
 @Component({
   selector: 'app-login-logout-dialog',
@@ -41,13 +45,14 @@ export class LoginLogoutDialogComponent
   user: User = new User();
   deliveryZones: DeliveryZoneResult[] = [];
   loginError: string | null = null;
+  verificationError: string | null = null;
   auth: Auth = new Auth();
   confirmEmailForm: boolean = false;
   isLoginForm: boolean = true;
   hidePassword: any = true;
   loading: boolean | null = false;
   hideConfirmPassword: any = true;
-  socialLinks = SOCIAL_LINKS; 
+  socialLinks = SOCIAL_LINKS;
   constructor(
     public dialogRef: MatDialogRef<LoginLogoutDialogComponent>,
     @Inject(MAT_DIALOG_DATA)
@@ -68,7 +73,7 @@ export class LoginLogoutDialogComponent
       },
     });
   }
- 
+
   createUser(form: NgForm) {
     if (this.authService.isAuthenticatedSignal()) return;
     if (form.invalid || this.user.password !== this.user.confirmPassword) {
@@ -78,7 +83,7 @@ export class LoginLogoutDialogComponent
     this.userService.create(this.user).subscribe({
       next: (res: Result<User>) => {
         if (res.isSuccess && res.data) {
-          this.auth.userName = this.user.userName;
+          this.auth.userName = this.user.email;
           this.auth.password = this.user.password;
           this.confirmEmailForm = true;
         }
@@ -98,20 +103,22 @@ export class LoginLogoutDialogComponent
     }
     this.loading = true;
     this.authService.login(this.auth).subscribe({
-      next: (res) => {
+      next: (res: Result<Auth>) => {
         this.loading = false;
-        if (res.data?.isEmailConfirmed) {
-          this.navigateBasedOnRole(res);
-        } else {
-          this.confirmEmailForm = true;
-        }
+        this.navigateBasedOnRole(res);
       },
       error: (err) => {
         this.loading = false;
+        const code = err?.error?.error?.code;
+        if (code === AuthErrorCode.EmailNotConfirmed) {
+          this.confirmEmailForm = true;
+          return;
+        }
+        if (code === AuthErrorCode.AccountLocked) {
+          this.loginError = this.translate.instant('general.account-locked');
+          return;
+        }
         this.loginError = this.translate.instant('general.login-error');
-      },
-      complete: () => {
-        this.loading = false;
       },
     });
   }
@@ -143,35 +150,48 @@ export class LoginLogoutDialogComponent
       form.control.markAllAsTouched();
       return;
     }
+    this.verificationError = null;
     this.userService.checkCode(this.auth).subscribe({
       next: (res: Result<Auth>) => {
         this.navigateBasedOnRole(res);
+      },
+      error: (err) => {
+        this.verificationError = this.translate.instant(
+          'general.verification-code-error'
+        );
       },
       complete: () => {},
     });
   }
 
+  backToLogin() {
+    this.confirmEmailForm = false;
+    this.isLoginForm = true;
+    this.verificationError = null;
+    this.loginError = null;
+  }
+
   navigateBasedOnRole(res: Result<Auth>) {
     // 1. حفظ التوكن أولاً وبشكل فوري
     this.authService.saveToken(res.data?.token ?? '');
- 
+
     if (this.authService.isAdmin()) {
       this.router.navigate(['/admin']);
       this.dialogRef.close(); // إغلاق مضمون للأدمن
       return; // إنهاء الدالة لمنع التداخل
     }
- 
+
     if (this.data?.preventRedirect) {
       this.dialogRef.close(); // إغلاق مضمون عند منع التوجيه (مثل صفحة السلة)
       return; // إنهاء الدالة
     }
- 
+
     if (this.data?.urlAfterLogin) {
       this.router.navigate([this.data.urlAfterLogin]);
     } else {
       this.router.navigate(['/user']);
     }
- 
+
     this.dialogRef.close();
   }
 }

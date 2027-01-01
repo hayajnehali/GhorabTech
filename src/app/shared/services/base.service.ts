@@ -65,9 +65,7 @@ export class ServiceBase<TData, TResult, F extends object> {
   }
 
   delete(id: string) {
-    return this.http
-      .delete(`${this.baseUrl}/delete/${id}`)
-      .pipe(catchError(this.handleError<any>('delete')));
+    return this.http.delete<any>(`${this.baseUrl}/delete/${id}`);
   }
 
   protected handleError<T>(operation = 'operation', result?: T) {

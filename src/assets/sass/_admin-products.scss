@@ -1,0 +1,129 @@
+// جدول المتغيرات ورفع صور المنتج في لوحة الأدمن
+@use "variable" as *;
+
+app-product-list {
+  .variant-table {
+    border: 1px solid $border;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .variant-table-header,
+  .variant-table-row {
+    display: grid;
+    grid-template-columns: 1fr 120px 140px 80px;
+    align-items: center;
+  }
+
+  .variant-table-header {
+    background-color: $background-2;
+    padding: 0.6rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $para-color;
+    text-transform: capitalize;
+  }
+
+  .variant-table-row {
+    padding: 0.6rem 1rem;
+    border-top: 1px solid $border;
+    font-size: 0.85rem;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.02);
+    }
+  }
+
+  .vt-col {
+    display: flex;
+    align-items: center;
+  }
+
+  .vt-col--attr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .variant-attr-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background-color: $background-2;
+  }
+
+  .variant-attr-key {
+    font-size: 0.75rem;
+    color: $para-color;
+  }
+
+  .variant-attr-val {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $heading-color-2;
+  }
+
+  .vt-col--price {
+    font-weight: 700;
+    color: $primary-color;
+  }
+
+  .vt-col--old {
+    color: $danger-color;
+    text-decoration: line-through;
+    font-size: 0.8rem;
+  }
+
+  .vt-col--stock {
+    font-weight: 600;
+    color: $heading-color-2;
+  }
+}
+
+app-multi-image-upload {
+  .cropper-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cropper-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+  }
+
+  .thumbnail-wrapper {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f8f9fa;
+  }
+
+  .remove-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .thumb-img {
+    object-fit: cover;
+    height: 100%;
+  }
+}

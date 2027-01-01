@@ -18,8 +18,7 @@
           color: $primary-color;
           text-transform: capitalize;
           font:
-            400 1rem / 1.5rem Roboto,
-            sans-serif;
+            400 1rem / 1.5rem $fm-base;
           font-weight: 500;
         }
       }
@@ -50,8 +49,7 @@
                 color: $primary-color;
                 text-transform: capitalize;
                 font:
-                  400 1rem / 1.5rem Roboto,
-                  sans-serif;
+                  400 1rem / 1.5rem $fm-base;
               }
 
               h5 {
@@ -222,5 +220,226 @@
     padding: 12px 10px;
     text-align: center;
     letter-spacing: 2px;
+  }
+}
+
+// السلة الفاضية
+.empty-cart {
+  padding: 3rem 1rem;
+
+  .empty-cart__icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1rem;
+    font-size: 56px;
+    color: $secondary-color;
+  }
+}
+
+.shopping__cart__table.cart-items-table tbody td.quantity__item .quantity .qtybtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+
+  &:hover {
+    background: $background;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+  }
+}
+
+.shopping__cart__table.cart-items-table tbody td.quantity__item .quantity .pro-qty-2 {
+  width: 128px;
+  padding: 2px;
+}
+
+// على الموبايل كل منتج يظهر ككرت بدل جدول أعرض من الشاشة
+@media (max-width: 767.98px) {
+  .shopping__cart__table.cart-items-table {
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      grid-template-areas:
+        "image name name"
+        "image details details"
+        "image unit unit"
+        "quantity quantity subtotal";
+      column-gap: 1rem;
+      row-gap: 0.25rem;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    tbody td.product__cart__item,
+    tbody td.quantity__item,
+    tbody td.cart__price {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+
+    td:nth-child(1) {
+      grid-area: image;
+      align-self: start;
+    }
+
+    td:nth-child(2) {
+      grid-area: name;
+    }
+
+    td:nth-child(3) {
+      grid-area: details;
+    }
+
+    td.cart__unit-price {
+      grid-area: unit;
+      font-weight: 400;
+    }
+
+    td.quantity__item {
+      grid-area: quantity;
+      margin-top: 0.75rem;
+
+      .quantity {
+        justify-content: flex-start;
+      }
+    }
+
+    td.cart__subtotal {
+      grid-area: subtotal;
+      margin-top: 0.75rem;
+      white-space: nowrap;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+// حقول صاحب الطلب عند تسجيل الدخول
+app-cart-view {
+  .table td, .table th {
+    vertical-align: middle;
+  }
+
+  input[type="text"] {
+    border-radius: 0 !important;
+  }
+
+   
+  .image{
+    width: 76px;
+    height: 76px;
+  }
+
+  // الحاوية الكبرى الحاضنة
+  .blur-locked-wrapper {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(10, 25, 47, 0.05);
+    background-color: rgba(255, 255, 255, 0.4);
+    padding: 1rem;
+    
+    // 1. حاوية الحقول التي سيتم تغبيشها
+    .blurred-fields-container {
+      filter: blur(4px); // هنا يحدث السحر السري للغباش الناعم
+      opacity: 0.6;
+      pointer-events: none; // منع أي نقرة ماوس أو اختيار للنصوص تماماً
+      user-select: none;
+    }
+
+    // 2. الطبقة الزجاجية العلوية الذكية (The Overlay)
+    .blur-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(248, 249, 250, 0.15); // مسحة خلفية خفيفة جداً
+      backdrop-filter: blur(2px); // زيادة تأكيد الغباش على الطبقة الخارجية
+      cursor: not-allowed; // تغيير شكل المؤشر ليعرف المستخدم أن الإدخال ممنوع هنا
+    }
+
+    // 3. صندوق رسالة التوثيق والقفل بوسط الغباش
+    .lock-info-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: $white-color;
+      border: 1px solid rgba(16, 185, 129, 0.2); // إطار أخضر خفيف للنجاح والأمان
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px; // شكل كبسولة فخم
+      box-shadow: 0 10px 25px rgba(10, 25, 47, 0.08);
+      transform: translateY(0);
+      transition: transform 0.3s ease;
+
+      .lock-icon {
+        color: #10b981; // اللون الأخضر المميز للتوثيق
+        font-size: 26px;
+        height: 26px;
+      }
+
+      .lock-text {
+        color: $primary-color;
+        font-weight: 700;
+        font-size: 0.88rem;
+        white-space: nowrap;
+        
+        html[dir="rtl"] & {
+          font-family: $fm-unna;
+          font-size: 1rem;
+        }
+      }
+    }
+
+    // تأثير حركي تفاعلي ممتع عند تمرير الماوس فوق المنطقة المغبشة
+    &:hover {
+      .lock-info-box {
+        transform: translateY(-3px) scale(1.02); // يرتفع الصندوق للأعلى برقة ترحيبية
+      }
+    }
+  }
+
+  // تخصيص شكل الحقول المغبشة بالداخل لتطابق الهوية العصرية
+  .modern-blur-input {
+    border-radius: 10px !important;
+    border: 1px solid $border !important;
+    background-color: rgba(10, 25, 47, 0.02) !important;
+    height: 44px;
+  }
+
+  // أنيميشن دخول الحاوية بأكملها
+  .animate-fade-in {
+    animation: blurWrapperIn 0.4s ease-out forwards;
+  }
+}
+
+@keyframes blurWrapperIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

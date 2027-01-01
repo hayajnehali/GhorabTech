@@ -48,6 +48,8 @@
     "upload-images": "Upload Images",
     "save": "Save",
     "back": "Back",
+    "sort-by": "Sort by",
+    "all-of": "All {{name}}",
     "filter-by": "Filter By",
     "home": "Home",
     "JOD": "JOD",
@@ -114,7 +116,6 @@
     "orders": "Orders",
     "low-stock-alert": "Low Stock Alert",
     "low-stock": "Low Stock",
-    "out-of-stock": "Out of Stock",
     "no-low-stock": "All products are sufficiently stocked",
     "variant": "Variant",
     "reserved": "Reserved",
@@ -128,6 +129,7 @@
     "error": "Error",
     "info": "Info",
     "login-error": "Login failed. Please check email and password.",
+    "account-locked": "Your account is temporarily locked. Please try again later.",
     "email-verification": "A verification code has been sent to your email. Please check your inbox to activate your account.",
     "check": "Check",
     "code": "Code",
@@ -173,7 +175,9 @@
     "welcome-back": "Welcome Back",
     "example-email": "Email@gmail.com",
     "fill-information-register-new-account": "Fill in the following information to register your new account on the site",
-    "verification-code-email": "Please enter the 6-digit verification code sent to your email.",
+    "verification-code-email": "Please enter the verification code sent to your email.",
+    "verification-code-error": "Invalid code. Please check the code sent to your email and try again.",
+    "back-to-login": "Back to sign in",
     "autoFilled": "Account verified - Automatic filling",
     "activate": "Activate",
     "deactivate": "Deactivate",
@@ -183,7 +187,13 @@
     "overlay-login-title": "Welcome Back",
     "overlay-login-subtitle": "Sign in to continue your shopping journey",
     "overlay-register-title": "Join Us",
-    "overlay-register-subtitle": "Create your new account in minutes and start shopping"
+    "overlay-register-subtitle": "Create your new account in minutes and start shopping",
+    "yes": "Yes",
+    "no": "No",
+    "image-not-found": "No image",
+    "menu": "Menu",
+    "view-store": "View store",
+    "unexpected-error": "Something went wrong. Please try again."
   },
   "validation": {
     "required": "This field is required",
@@ -258,27 +268,41 @@
     "faqs": "FAQS",
     "about": "ABOUT US",
     "contact": "CONTACT US",
-    "copyright": "Copyright 2025 @Rusul.me",
+    "copyright": "Rusul. All rights reserved",
     "arabic": "العربية",
     "english": "English"
   },
   "category": {
     "category": "Main Categories",
-    "add-category": "Add Category",
+    "add-category": "Add category",
     "edit-category": "Edit Category",
     "category-list": "Category List",
-    "add-product-category": "Add Product Category",
-    "edit-product-category": "Edit Product Category",
-    "subCategory": "Types"
+    "add-product-category": "Add subcategory",
+    "edit-product-category": "Edit subcategory",
+    "subCategory": "Types",
+    "manage-categories": "Main categories in the store menu"
   },
   "productCategory": {
-    "product-category-list": "Product Category List"
+    "product-category-list": "Subcategories",
+    "manage-product-categories": "Subcategories inside this category"
   },
   "product": {
     "product-list": "Product List",
     "product-description": " Product Description",
     "options-price": "Options Price",
     "order-now": "Order Now",
+    "choose-option": "Choose an option",
+    "similar-products": "Similar products",
+    "no-rating": "No reviews yet",
+    "rate-stars": "Rate {{n}} out of 5",
+    "image-number": "Image {{n}}",
+    "zoom-image": "Enlarge image",
+    "close-image": "Close image",
+    "previous-image": "Previous image",
+    "next-image": "Next image",
+    "price-from": "From",
+    "whatsapp-inquiry": "Ask via WhatsApp",
+    "whatsapp-message": "Hello, I would like to ask about the price of: {{name}}\n{{url}}",
     "product-details": "Product Details",
     "view-product": "View Product",
     "product-name": "Product Name",
@@ -294,9 +318,20 @@
     "combination": "Combination",
     "at-least-one-variant": "Keep at least one variant",
     "variant-validation-message": "Please enter a price greater than zero and a valid stock (0 or more) for each variant",
-    "select-variant": "Select Variant"
+    "select-variant": "Select Variant",
+    "manage-products": "Products with their prices and stock",
+    "search-by-name": "Search by product name...",
+    "attributes": "Options",
+    "no-variants": "This product has no price yet",
+    "select-all-attributes": "Select all options",
+    "without-price": "No price",
+    "with-price": "Has a price"
   },
   "cart": {
+    "empty-title": "Your cart is empty",
+    "empty-text": "Add products to your cart, then come back to complete your order.",
+    "increase-quantity": "Increase quantity",
+    "decrease-quantity": "Decrease quantity",
     "review-your-cart": "Review Your Cart",
     "checkout": "Checkout",
     "discover-more-products": "Discover More Products",
@@ -332,13 +367,25 @@
     "time-evening": "Evening period",
     "add-gift-card": "Add a gift card",
     "express-yourfeelings-words": "Express your feelings in words.",
-    "cart": "Cart"
+    "cart": "Cart",
+    "orders": "Orders",
+    "manage-orders": "Customer orders with payment and delivery status",
+    "customer": "Customer",
+    "search-orders": "Search by order number, name, phone or email...",
+    "order-details": "Order details",
+    "update-order-status": "Update payment and delivery status",
+    "choose-delivery-date": "Choose delivery date",
+    "delivery-information": "Delivery information",
+    "email-hint": "Optional, so we can send you the order details.",
+    "out-of-stock": "There is not enough stock of \"{{name}}\". Change the quantity and try again.",
+    "new-orders": "{{n}} new orders"
   },
   "keyAttribute": {
     "key-attribute": "Key Attribute",
     "add-key-attribute": "Add Key Attribute",
     "edit-key-attribute": "Edit Key Attribute",
-    "key-attribute-list": "Key Attribute List"
+    "key-attribute-list": "Key Attribute List",
+    "manage-key-attributes": "Product options such as color and size"
   },
   "keyAttributeValue": {
     "key-attribute-value": "Key Attribute Value",
@@ -366,7 +413,8 @@
     "Paid": "Paid",
     "Refunded": "Refunded",
     "Failed": "Failed",
-    "Canceled": "Canceled"
+    "Canceled": "Canceled",
+    "Reserved": "Reserved"
   },
   "paymentMethod": {
     "Visa": "Visa",
@@ -391,13 +439,23 @@
     "maxSize": "File {{name}} is larger than {{size}} MB",
     "invalidType": "File {{name}} is not an allowed image"
   },
+  "trust": {
+    "delivery-title": "Free same-day delivery",
+    "delivery-text": "On orders above 100 JOD",
+    "preview-title": "See your gift first",
+    "preview-text": "We send you a photo before delivery",
+    "payment-title": "Secure payment",
+    "payment-text": "All transactions are secure and encrypted"
+  },
   "slider": {
+    "shop-now": "Shop now",
     "add-slider": "Add Slider",
     "edit-slider": "Edit Slider",
     "slider-image": "The slideshow should contain only one image.",
     "sliders": "User Sliders",
     "featured": "Featured",
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "manage-sliders": "Images at the top of the home page"
   },
   "login": {
     "subject": "Welcome back to Russel",
@@ -405,12 +463,12 @@
   },
   "user": {
     "user-list": "User List",
-    "users": "Users"
+    "users": "Users",
+    "manage-users": "Registered customer accounts"
   },
   "backend": {
     "invalid": "Invalid"
   },
-
   "comments": {
     "title": "Comments",
     "placeholder": "Add your comment...",
@@ -542,6 +600,71 @@
     "delivery-time-slot-list": "Delivery Schedule List",
     "add-delivery-time-slot": "Add Delivery Time Slot",
     "edit-delivery-time-slot": "Edit Delivery Time Slot",
-    "field-manage-delivery-time-slot": "Please fill in the fields below to accurately manage the delivery time slot."
+    "field-manage-delivery-time-slot": "Please fill in the fields below to accurately manage the delivery time slot.",
+    "manage-zones": "Areas and the delivery cost of each",
+    "manage-time-slots": "Delivery times customers can choose",
+    "add-zone": "Add area",
+    "search-zone": "Search by area name..."
+  },
+  "sort": {
+    "price-asc": "Price: low to high",
+    "price-desc": "Price: high to low",
+    "newest": "Newest"
+  },
+  "price-filter": {
+    "title": "Price",
+    "up-to": "Up to {{max}} JOD",
+    "between": "{{min}} - {{max}} JOD",
+    "from": "{{min}} JOD and over",
+    "min": "From",
+    "max": "To",
+    "min-label": "Lowest price",
+    "max-label": "Highest price",
+    "apply": "Apply",
+    "clear": "Clear filter",
+    "empty": "No products at this price",
+    "count": "Products: {{n}}"
+  },
+  "paginator": {
+    "items-per-page": "Items per page:",
+    "next": "Next page",
+    "previous": "Previous page",
+    "first": "First page",
+    "last": "Last page",
+    "range": "{{from}} - {{to}} of {{total}}"
+  },
+  "nameAr": "Arabic name",
+  "nameEn": "English name",
+  "order": {
+    "number": "Order number:",
+    "paid": "Payment received, thank you",
+    "paid-text": "We have your order and started preparing it.",
+    "received": "We received your order",
+    "transfer-text": "One step left: transfer the amount with CliQ and send us the receipt so we can confirm your order.",
+    "confirming": "Confirming your payment",
+    "confirming-text": "This takes a few moments, please keep this page open.",
+    "confirming-late": "We have not received the payment confirmation yet. Refresh in a moment, and do not pay again.",
+    "unpaid": "Payment not completed",
+    "unpaid-text": "This order is not paid and will not be prepared. Go back to your cart to order again.",
+    "back-to-cart": "Back to cart",
+    "cancelled": "Order cancelled",
+    "cancelled-text": "If you have a question, contact us on WhatsApp with your order number.",
+    "transfer-title": "Transfer details",
+    "cliq-id": "CliQ ID",
+    "cliq-name": "Recipient name",
+    "amount": "Amount",
+    "copy": "Copy",
+    "copied": "Copied",
+    "send-receipt": "Send the receipt on WhatsApp",
+    "items": "Order details",
+    "save": "Save the order on WhatsApp",
+    "receipt-message": "Hello, this is the transfer receipt for order #{{number}}, {{total}} JOD.",
+    "save-message": "My Rusul order #{{number}}, total {{total}} JOD.\n{{url}}",
+    "not-found": "We could not find this order",
+    "not-found-text": "Check the link, or contact us on WhatsApp.",
+    "ask-cliq-id": "Contact us on WhatsApp and we will send you the transfer details.",
+    "contact-text": "One step left: contact us on WhatsApp to complete the payment and confirm your order.",
+    "ask-on-whatsapp": "Contact us to complete the payment",
+    "ask-message": "Hello, I want to complete the CliQ payment for order #{{number}}, {{total}} JOD."
   }
 }

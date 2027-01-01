@@ -1,15 +1,14 @@
 @use "variable" as *;
-@use "sass:color"; 
+@use "sass:color";
+@use "mixins" as m;
 
 .admin-form-container {
-  border-radius: 16px;
-  border: 1px solid $border;
-  padding: 2.5rem 2rem;
-  margin: 1rem; 
+  @include m.surface-card(16px);
+  padding: 2rem;
+  margin: 0;
 
   @media (max-width: 767px) {
-    padding: 2.5rem 0.3rem;
-    margin: 1rem 0.2rem;
+    padding: 1.25rem 1rem;
   }
   .form-header {
     display: flex;
@@ -220,5 +219,19 @@
         gap: 1.25rem;
       }
     }
+  }
+}
+
+.form-check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+
+  input {
+    width: 20px;
+    height: 20px;
+    accent-color: $primary-color;
   }
 }

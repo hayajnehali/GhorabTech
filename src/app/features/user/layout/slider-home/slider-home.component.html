@@ -12,7 +12,7 @@
     @for (slide of dataSource.data; track $index) {
     <swiper-slide class="hero-slide">
       <div class="slide-bg">
-        <app-image [src]="slide.images[0].guidName" [flipImage]="flipImage"></app-image>
+        <app-image [src]="slide.images[0]?.guidName" [flipImage]="flipImage"></app-image>
       </div>
       <div class="slide-shape shape-1"></div>
       <div class="slide-shape shape-2"></div>
@@ -35,14 +35,10 @@
                 [style.animation-delay]="(1 + i * 0.03) + 's'"
               >{{ letter }}</span>
             </p>
+            <button type="button" class="btn btn-primary slide-cta" (click)="shopNow()">
+              {{ "slider.shop-now" | translate }}
+            </button>
           </div>
-        </div>
-        <div class="slide-social">
-          @for (link of links; track link.url) {
-          <a [href]="link.url" target="_blank" class="social-link" [attr.aria-label]="link.platform">
-            <i [class]="link.icon"></i>
-          </a>
-          }
         </div>
         <div class="slide-counter">
           <span class="counter-num">{{ currentIndex < 10 ? '0' + currentIndex : currentIndex }}</span>

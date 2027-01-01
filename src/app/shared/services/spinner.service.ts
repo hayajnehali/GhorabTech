@@ -1,4 +1,8 @@
+import { HttpContextToken } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
+
+/** للطلبات المتكررة في الخلفية، حتى لا تظهر شاشة التحميل كل مرة */
+export const SKIP_SPINNER = new HttpContextToken<boolean>(() => false);
 
 @Injectable({
   providedIn: 'root',
