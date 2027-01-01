@@ -1,6 +1,7 @@
 import { Component, HostListener, inject, OnInit } from '@angular/core';
 import { Cart, CartOwner } from '@models/cart';
 import { CartItem } from '@models/cart-item';
+import { ALL_ITEMS } from '@models/filter-base';
 import { CartService } from '@shared/services/cart.service';
 import { BaseComponent } from '@core/base/base-component';
 import { PayWay, RegistrationWay } from '@shared/Enum/pay-way';
@@ -94,9 +95,9 @@ export class CartViewComponent extends BaseComponent implements OnInit {
 
   loadDeliveryData(): void {
     let deliveryZoneFilter = new DeliveryZoneFilter();
-    deliveryZoneFilter.pageSize = 0;
+    deliveryZoneFilter.pageSize = ALL_ITEMS;
     let deliveryTimeSlotFilter = new DeliveryTimeSlotFilter();
-    deliveryTimeSlotFilter.pageSize = 0;
+    deliveryTimeSlotFilter.pageSize = ALL_ITEMS;
     this.deliveryZoneService.getAll(deliveryZoneFilter).subscribe({
       next: (res) => {
         this.deliveryZones = res.items ?? [];
