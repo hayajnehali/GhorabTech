@@ -172,14 +172,7 @@ export class CartViewComponent extends BaseComponent implements OnInit {
     this.router.navigate(['/user/order', order.id]);
   }
 
-  checkIfLogend() {
-    const dialogRef = this.dialog.open(LoginLogoutDialogComponent, {
-      data: {
-        preventRedirect: true,
-      },
-    });
-    dialogRef.afterClosed().subscribe({
-      complete: () => {},
-    });
+  openAuthDialog(form: 'login' | 'register') {
+    this.dialog.open(LoginLogoutDialogComponent, { data: { form } });
   }
 }

@@ -3,4 +3,5 @@ export enum AuthErrorCode {
   EmailNotConfirmed = 'EmailNotConfirmed',
   EmailConfirmationFailed = 'EmailConfirmationFailed',
   AccountLocked = 'AccountLocked',
+  EmailExists = 'Conflict',
 }
