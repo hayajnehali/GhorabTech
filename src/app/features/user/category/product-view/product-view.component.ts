@@ -7,6 +7,7 @@ import { ProductImage } from '@models/Images';
 import { ProductVariantResult } from '@models/product-variant';
 import { CartService } from '@shared/services/cart.service';
 import { ProductService } from '@shared/services/product.service';
+import { RecentProductsService } from '@shared/services/recent-products.service';
 import { SpinnerService } from '@shared/services/spinner.service';
 import { EMPTY, switchMap } from 'rxjs';
 
@@ -22,6 +23,7 @@ export class ProductViewComponent extends BaseComponent implements OnInit {
   product: ProductResult = new ProductResult();
   cartService = inject(CartService);
   spinnerService = inject(SpinnerService);
+  private recentProducts = inject(RecentProductsService);
   selectedVariant: ProductVariantResult | null = null;
   item: CartItem = new CartItem();
   id: string | null = null;
@@ -53,6 +55,7 @@ export class ProductViewComponent extends BaseComponent implements OnInit {
         .subscribe((res) => {
           if (!res.data) return;
           this.product = res.data;
+          if (this.product.id) this.recentProducts.add(this.product.id);
           if (this.product.variants?.length) {
             this.buildAttributeGroups();
             this.selectVariant(this.product.variants[0]);

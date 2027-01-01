@@ -9,7 +9,7 @@ import { UserRoutingModule } from './user-routing.module';
 import { SectionProductComponent } from './Product/section-product/section-product.component';
 import { ServiceBase } from '@shared/services/base.service';
 import { InquiriesSectionComponent } from './user-shared-section/inquiries-section/inquiries-section.component';
-import { ReviewsSectionComponent } from './user-shared-section/reviews-section/reviews-section.component';
+import { ProductRowComponent } from './user-shared-section/product-row/product-row.component';
 import { FooterComponent } from '@shared/component/footer/footer.component';
 import { ImageComponent } from '@shared/component/img/image/image.component';
 import { CategoryModule } from './category/category.module';
@@ -53,7 +53,7 @@ register();
     SharedModule,
     ImageComponent,
     InquiriesSectionComponent,
-    ReviewsSectionComponent,
+    ProductRowComponent,
     FooterComponent,
     CategoryModule,
     CategorySectionComponent,

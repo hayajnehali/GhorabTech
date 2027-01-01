@@ -7,12 +7,11 @@ import { RouterModule } from '@angular/router';
 import { categoryRoutes } from './category-routing.module';
 import { ProductSectionComponent } from './product-section/product-section.component';
 import { ProductViewComponent } from './product-view/product-view.component';
-import { ReviewsSectionComponent } from '../user-shared-section/reviews-section/reviews-section.component';
 import { PaginationComponent } from '@shared/component/pagination/pagination.component';
 import { Swiper } from 'swiper';
 import { register } from 'swiper/element/bundle';
 import { CommentManageWithListComponent } from '../Comment/comment-manage-with-list/comment-manage-with-list.component';
-import { ProductPriceComponent } from '@shared/component/product-price/product-price.component';
+import { StoreProductCardComponent } from '@shared/component/store-product-card/store-product-card.component';
 import { NoDataComponent } from '@shared/component/no-data/no-data.component';
 register();
 @NgModule({
@@ -27,11 +26,10 @@ register();
     RouterModule.forChild(categoryRoutes),
     SharedModule,
     ImageComponent,
-    ReviewsSectionComponent,
     PaginationComponent,
     CommentManageWithListComponent,
     NoDataComponent,
-    ProductPriceComponent,
+    StoreProductCardComponent,
   ],
   exports: [],
 })

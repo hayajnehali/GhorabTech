@@ -357,3 +357,34 @@
 .category-section .product-section {
   padding: 1rem 0;
 }
+
+app-store-product-card {
+  display: block;
+  height: 100%;
+
+  // شارة الخصم أو نفاد الكمية
+  .card-badge {
+    position: absolute;
+    top: 0.6rem;
+    inset-inline-start: 0.6rem;
+    z-index: 2;
+    padding: 0.25rem 0.65rem;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: $primary-color;
+    background: $accent-gold;
+    border-radius: 999px;
+
+    &--sold-out {
+      color: $white-color;
+      background: rgba($primary-color, 0.78);
+    }
+  }
+
+  .price-tag s {
+    margin-inline-start: 0.35rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: $para-color;
+  }
+}

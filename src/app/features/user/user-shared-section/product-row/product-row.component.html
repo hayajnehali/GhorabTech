@@ -1,0 +1,15 @@
+@if (products().length > 0) {
+  <section class="container home-section category-section">
+    <h2 class="section-heading">{{ heading() }}</h2>
+    @if (text()) {
+      <p class="home-section__text">{{ text() }}</p>
+    }
+    <div class="row product-section product-row">
+      @for (product of products(); track product.id) {
+        <div class="card-container">
+          <app-store-product-card [product]="product"></app-store-product-card>
+        </div>
+      }
+    </div>
+  </section>
+}

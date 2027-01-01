@@ -22,8 +22,67 @@
     </div>
   </li>
 </ul>
-<!-- <app-category-section></app-category-section> -->
-  <app-product-collection-section></app-product-collection-section>
+
+@if (categories.length > 0) {
+  <section class="container home-section home-categories">
+    <h2 class="section-heading">{{ "home.categories-title" | translate }}</h2>
+    <div class="home-categories__grid">
+      @for (category of categories; track category.id) {
+        <a
+          class="category-tile"
+          [routerLink]="[
+            '/user',
+            'category',
+            category.categoryId,
+            'product-category',
+            category.id,
+            'product',
+          ]"
+        >
+          <app-image
+            [src]="category.images[0].guidName"
+            [alt]="''"
+          ></app-image>
+          <span class="category-tile__name">
+            {{ category.name.local }}
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </span>
+        </a>
+      }
+    </div>
+  </section>
+}
+
+<app-product-collection-section></app-product-collection-section>
+
+<app-product-row
+  [heading]="'home.offers-title' | translate"
+  [text]="'home.offers-text' | translate"
+  [products]="offers"
+></app-product-row>
+
+<app-product-row
+  [heading]="'home.newest-title' | translate"
+  [products]="newest"
+></app-product-row>
+
+<section class="container home-section">
+  <h2 class="section-heading">{{ "home.steps-title" | translate }}</h2>
+  <ol class="order-steps">
+    @for (step of orderSteps; track step.key) {
+      <li class="surface-card">
+        <span class="order-steps__number" aria-hidden="true">{{ $index + 1 }}</span>
+        <i [class]="step.icon" aria-hidden="true"></i>
+        <h3>{{ "home.step-" + step.key + "-title" | translate }}</h3>
+        <p>{{ "home.step-" + step.key + "-text" | translate }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<app-product-row
+  [heading]="'home.recent-title' | translate"
+  [products]="recent"
+></app-product-row>
+
 <app-inquiries-section></app-inquiries-section>
-<app-reviews-section></app-reviews-section>
-<!-- <app-about></app-about> -->

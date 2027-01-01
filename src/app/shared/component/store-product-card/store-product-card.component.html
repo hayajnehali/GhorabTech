@@ -1,0 +1,25 @@
+<a class="product-card" [routerLink]="target()">
+  <div class="image-container">
+    @if (soldOut()) {
+      <span class="card-badge card-badge--sold-out">
+        {{ "product.sold-out" | translate }}
+      </span>
+    } @else if (discount() > 0) {
+      <span class="card-badge">
+        {{ "product.discount-badge" | translate: { n: discount() } }}
+      </span>
+    }
+    @if (image()) {
+      <app-image
+        [src]="image()"
+        class="main-img"
+        [alt]="product().name.local"
+      ></app-image>
+    }
+  </div>
+
+  <div class="card-body text-center">
+    <p class="px-2">{{ product().name.local }}</p>
+    <app-product-price [variants]="product().variants"></app-product-price>
+  </div>
+</a>
