@@ -1,530 +1,302 @@
-<div class="login-dialog-scroll">
-  <div class="row">
-    <div class="auth-panels-wrap w-100 position-relative d-flex flex-wrap">
+<div class="auth-dialog">
+  <div class="auth-dialog__head">
+    <img src="./assets/img/R.png" [alt]="'general.store-name' | translate" />
+    <button
+      type="button"
+      class="icon-button"
+      [attr.aria-label]="'general.close' | translate"
+      (click)="close()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  @if (confirmEmailForm) {
+    <h2 class="auth-dialog__title">{{ "general.confirm-email" | translate }}</h2>
+    <p class="auth-dialog__text">
+      {{ "general.code-sent-to" | translate }}
+      <bdi dir="ltr">{{ auth.userName }}</bdi
+      >. {{ "general.check-spam" | translate }}
+    </p>
+
+    <form #verification="ngForm" (ngSubmit)="checkVerification(verification)">
+      <div class="auth-field">
+        <label for="authCode">{{ "general.verification-code" | translate }}</label>
+        <input
+          type="text"
+          id="authCode"
+          name="code"
+          class="form-control auth-field__code"
+          dir="ltr"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          required
+          cdkFocusInitial
+          #code="ngModel"
+          [(ngModel)]="auth.code"
+        />
+        <app-form-error [control]="code"></app-form-error>
+      </div>
+
+      @if (verificationError) {
+        <p class="auth-dialog__error" role="alert">{{ verificationError }}</p>
+      }
+      <button
+        type="submit"
+        class="btn btn-primary auth-dialog__submit"
+        [disabled]="loading"
+      >
+        {{ (loading ? "general.loading" : "general.activate-account") | translate }}
+      </button>
+    </form>
+
+    <div class="auth-dialog__links">
       <button
         type="button"
-        class="dialog-close-btn"
-        (click)="close()"
-        aria-label="Close dialog"
+        class="auth-link-button"
+        [disabled]="resendIn() > 0"
+        (click)="resendCode()"
       >
-        <mat-icon>close</mat-icon>
-      </button>
-      <div
-        class="auth-overlay"
-        [class.move-left]="!isLoginForm"
-      >
-        @if (isLoginForm) {
-          <div class="auth-overlay-content">
-            <div class="overlay-icon">
-              <mat-icon>person_add</mat-icon>
-            </div>
-            <h3 class="fw-bold overlay-title">
-              @for (word of splitWords("general.overlay-register-title" | translate); track $index) {
-                <span class="overlay-word" [style.animation-delay]="($index * 0.12) + 's'">{{ word }}</span>
-              }
-            </h3>
-            <p class="small overlay-subtitle">
-              @for (word of splitWords("general.overlay-register-subtitle" | translate); track $index) {
-                <span class="overlay-word" [style.animation-delay]="(0.5 + $index * 0.12) + 's'">{{ word }}</span>
-              }
-            </p>
-          </div>
+        @if (resendIn() > 0) {
+          {{ "general.resend-in" | translate: { seconds: resendIn() } }}
         } @else {
-          <div class="auth-overlay-content">
-            <div class="overlay-icon">
-              <mat-icon>login</mat-icon>
-            </div>
-            <h3 class="fw-bold overlay-title">
-              @for (word of splitWords("general.overlay-login-title" | translate); track $index) {
-                <span class="overlay-word" [style.animation-delay]="($index * 0.12) + 's'">{{ word }}</span>
-              }
-            </h3>
-            <p class="small overlay-subtitle">
-              @for (word of splitWords("general.overlay-login-subtitle" | translate); track $index) {
-                <span class="overlay-word" [style.animation-delay]="(0.5 + $index * 0.12) + 's'">{{ word }}</span>
-              }
-            </p>
-          </div>
+          {{ "general.resend-code" | translate }}
         }
-      </div>
-      @if (confirmEmailForm) {
-        <div id="verification-panel" class="fade-in-up auth-panel auth-panel-active">
-          <div class="login-wrapper d-flex align-items-center justify-content-center">
-          <form
-            #verification="ngForm"
-            (ngSubmit)="checkVerification(verification)"
-            novalidate
-            class="w-100 modern-auth-form"
-          >
-            <div class="brand-welcome text-center mb-4">
-              <div class="verification-icon-wrapper mb-3">
-                <mat-icon>mark_email_read</mat-icon>
-              </div>
-              <h4 class="mb-2">
-                {{ "general.email-verification" | translate }}
-              </h4>
-              <p class="small">
-                {{ "general.verification-code-email" | translate }}
-              </p>
-            </div>
-
-            <div class="row">
-              <div class="col-12 mb-4">
-                <label class="form-label fw-semibold small">
-                  {{ "general.code" | translate }}
-                </label>
-
-                <div class="input-group modern-input-group">
-                  <span
-                    class="input-group-text border-end-0 text-muted"
-                  >
-                    <mat-icon>pin</mat-icon>
-                  </span>
-                  <input
-                    type="text"
-                    class="form-control border-start-0 ps-2 letter-spacing-code text-center"
-                    name="code"
-                    [(ngModel)]="auth.code"
-                    required
-                    #code="ngModel"
-                  />
-                </div>
-                <app-form-error [control]="code"></app-form-error>
-              </div>
-
-              @if (verificationError) {
-                <div
-                  class="col-12 mb-3 alert alert-danger py-2 small border-0 shadow-sm error-shake"
-                >
-                  <mat-icon class="align-middle me-1 fs-5"
-                    >error_outline</mat-icon
-                  >
-                  {{ verificationError }}
-                </div>
-              }
-
-              <div class="col-12 d-grid">
-                <button
-                  type="submit"
-                  class="btn btn-primary modern-btn w-100 py-25 fw-bold d-flex align-items-center justify-content-center gap-2"
-                  [disabled]="verification.invalid"
-                >
-                  <span>{{ "general.check" | translate }}</span>
-                  <mat-icon class="fs-5 w-auto h-auto m-0">verified</mat-icon>
-                </button>
-              </div>
-
-              <div class="col-12 mt-3 text-center">
-                <small class="text-muted">
-                  <a
-                    (click)="backToLogin()"
-                    class="text-primary fw-bold text-decoration-none ms-1 link-hover"
-                  >
-                    {{ "general.back-to-login" | translate }}
-                  </a>
-                </small>
-              </div>
-            </div>
-          </form>
-        </div>
-        </div>
-      } @else {
-        <div id="login-panel" class="fade-in-up auth-panel" [class.auth-panel-active]="isLoginForm">
-        <div
-          class="login-wrapper d-flex align-items-center justify-content-center"
-        >
-          <form
-            #login="ngForm"
-            (ngSubmit)="logIn(login)"
-            class="w-100 modern-auth-form"
-          >
-              <div class="brand-welcome text-center mb-4">
-                <div class="auth-header-icon mb-3">
-                  <mat-icon>login</mat-icon>
-                </div>
-                <h2 class="fw-bold text-dark mb-2">
-                  {{ "general.welcome-back" | translate }}
-                </h2>
-                <p class="text-muted small">
-                  {{ "general.enter-credentials" | translate }}
-                </p>
-              </div>
-
-              <div class="row">
-                <div class="col-12 mb-3">
-                  <div class="modern-field">
-                    <label for="email" class="floating-label">
-                      {{ "general.email" | translate }}
-                    </label>
-                    <div class="input-group modern-input-group">
-                      <span class="input-group-text border-end-0 text-muted">
-                        <mat-icon>mail_outline</mat-icon>
-                      </span>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        class="form-control border-start-0"
-                        placeholder=" "
-                        required
-                        #email="ngModel"
-                        [(ngModel)]="auth.userName"
-                      />
-                    </div>
-                  </div>
-                  <app-form-error [control]="email"></app-form-error>
-                </div>
-
-                <div class="col-12 mb-3">
-                  <div class="modern-field">
-                    <label for="password" class="floating-label">
-                      {{ "general.password" | translate }}
-                    </label>
-                    <div class="input-group modern-input-group">
-                      <span class="input-group-text border-end-0 text-muted">
-                        <mat-icon>lock_outline</mat-icon>
-                      </span>
-                      <input
-                        [type]="hidePassword ? 'password' : 'text'"
-                        id="password"
-                        name="password"
-                        class="form-control border-start-0 border-end-0"
-                        placeholder=" "
-                        [(ngModel)]="auth.password"
-                        required
-                        #password="ngModel"
-                      />
-                      <span
-                        class="input-group-text border-start-0 text-muted cursor-pointer"
-                        (click)="hidePassword = !hidePassword"
-                        style="user-select: none"
-                      >
-                        <mat-icon>{{
-                          hidePassword ? "visibility_off" : "visibility"
-                        }}</mat-icon>
-                      </span>
-                    </div>
-                  </div>
-                  <app-form-error [control]="password"></app-form-error>
-                </div>
-
-                  <div
-                    class="col-12 mb-4 d-flex justify-content-between align-items-center"
-                  >
-                    <small class="text-muted">
-                      {{ "general.donot-have-account" | translate }}
-                      <a
-                        (click)="setAuthForm('register')"
-                        class="text-primary fw-bold text-decoration-none ms-1 link-hover"
-                      >
-                        {{ "general.register" | translate }}
-                      </a>
-                    </small>
-                  </div>
-
-                <div class="col-12 d-grid">
-                  @if (loginError) {
-                    <div
-                      class="alert alert-danger py-2 small border-0 shadow-sm mb-3 error-shake"
-                    >
-                      <mat-icon class="align-middle me-1 fs-5"
-                        >error_outline</mat-icon
-                      >
-                      {{ loginError }}
-                    </div>
-                  }
-
-                  <button
-                    class="btn btn-primary modern-btn py-25 fw-bold d-flex align-items-center justify-content-center gap-2"
-                    type="submit"
-                    [disabled]="login.invalid || loading"
-                  >
-                    @if (loading) {
-                      <span
-                        class="spinner-border spinner-border-sm"
-                        role="status"
-                        aria-hidden="true"
-                      ></span>
-                      <span>{{ "general.loading" | translate }}</span>
-                    } @else {
-                      <span>{{ "general.login" | translate }}</span>
-                      <mat-icon class="fs-5 w-auto h-auto m-0">login</mat-icon>
-                    }
-                  </button>
-
-                  @if (socialLinks.length > 0) {
-                    <div class="social-login-divider mt-4 d-flex align-items-center gap-2">
-                      <span class="flex-grow-1"></span>
-                      <span class="social-login-divider-text">
-                        {{ "general.or" | translate }}
-                      </span>
-                      <span class="flex-grow-1"></span>
-                    </div>
-
-                    <div class="social-login-icons mt-3 d-flex justify-content-center gap-3">
-                      @for (link of socialLinks; track link.platform) {
-                        <a
-                          class="social-login-icon"
-                          [href]="link.url"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          [attr.aria-label]="link.platform"
-                        >
-                          <i [class]="link.icon"></i>
-                        </a>
-                      }
-                    </div>
-                  }
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <!-- ==============start regestration============================= -->
-        <div id="register-panel" class="fade-in-up auth-panel" [class.auth-panel-active]="!isLoginForm">
-          <div
-            class="login-wrapper d-flex align-items-center justify-content-center"
-          >
-            <form
-              #registerForm="ngForm"
-              (ngSubmit)="createUser(registerForm)"
-              novalidate
-              class="w-100 modern-auth-form"
-            >
-              <div class="brand-welcome text-center mb-4">
-                <div class="auth-header-icon mb-3">
-                  <mat-icon>how_to_reg</mat-icon>
-                </div>
-                <h2 class="fw-bold mb-2">
-                  {{ "general.createUser" | translate }}
-                </h2>
-                <p class="small">
-                  {{
-                    "general.fill-information-register-new-account" | translate
-                  }}
-                </p>
-              </div>
-
-              <div class="row">
-                <div class="col-12 col-md-6 mb-3">
-                  <div class="modern-field">
-                    <label class="floating-label">{{
-                      "general.fullName" | translate
-                    }}</label>
-                    <div class="input-group modern-input-group">
-                      <span
-                        class="input-group-text border-end-0 text-muted"
-                      >
-                        <mat-icon>badge_outlined</mat-icon>
-                      </span>
-                      <input
-                        type="text"
-                        class="form-control border-start-0"
-                        name="fullName"
-                        #fullname="ngModel"
-                        minlength="3"
-                        maxlength="100"
-                        placeholder=" "
-                        [(ngModel)]="user.fullName"
-                        required
-                      />
-                    </div>
-                  </div>
-                  <app-form-error [control]="fullname"></app-form-error>
-                </div>
-
-                <div class="col-12 col-md-6 mb-3">
-                  <div class="modern-field">
-                    <label class="floating-label">{{
-                      "general.email" | translate
-                    }}</label>
-                    <div class="input-group modern-input-group">
-                      <span
-                        class="input-group-text border-end-0 text-muted"
-                      >
-                        <mat-icon>mail_outline</mat-icon>
-                      </span>
-                      <input
-                        type="email"
-                        class="form-control border-start-0"
-                        name="email"
-                        placeholder=" "
-                        [(ngModel)]="user.email"
-                        required
-                        email
-                        #emailReg="ngModel"
-                      />
-                    </div>
-                  </div>
-                  <app-form-error [control]="emailReg"></app-form-error>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                  <div class="modern-field">
-                    <label class="floating-label">{{
-                      "general.phone" | translate
-                    }}</label>
-                    <div class="input-group modern-input-group">
-                      <span
-                        class="input-group-text border-end-0 text-muted"
-                      >
-                        <mat-icon>smartphone</mat-icon>
-                      </span>
-                      <input
-                        type="tel"
-                        class="form-control border-start-0"
-                        name="phone"
-                        placeholder=" "
-                        [(ngModel)]="user.phoneNumber"
-                        required
-                        pattern="^[0-9]{10,15}$"
-                        #phone="ngModel"
-                      />
-                    </div>
-                  </div>
-                  <app-form-error [control]="phone"></app-form-error>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                  <div class="modern-field">
-                    <label class="floating-label">{{
-                      "general.city" | translate
-                    }}</label>
-                    <div class="input-group modern-input-group">
-                      <span
-                        class="input-group-text border-end-0 text-muted"
-                      >
-                        <mat-icon>location_on_outlined</mat-icon>
-                      </span>
-                      <select
-                        class="form-select border-start-0"
-                        name="deliveryZoneId"
-                        [(ngModel)]="user.deliveryZoneId"
-                        #deliveryZone="ngModel"
-                        required
-                      >
-                        <option value="" disabled selected>
-                          {{ "general.select-city" | translate }}
-                        </option>
-                        @for (zone of deliveryZones; track zone.id) {
-                          <option [value]="zone.id">
-                            {{ zone.name.local }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-                  <app-form-error [control]="deliveryZone"></app-form-error>
-                </div>
-
-                <div class="col-12 col-md-6 mb-3">
-                  <div class="modern-field">
-                    <label class="floating-label">{{
-                      "general.password" | translate
-                    }}</label>
-                    <div class="input-group modern-input-group">
-                      <span
-                        class="input-group-text border-end-0 text-muted"
-                      >
-                        <mat-icon>lock_outline</mat-icon>
-                      </span>
-                      <input
-                        [type]="hidePassword ? 'password' : 'text'"
-                        class="form-control border-start-0 border-end-0"
-                        name="password"
-                        placeholder=" "
-                        [(ngModel)]="user.password"
-                        required
-                        minlength="6"
-                        #passwordReg="ngModel"
-                      />
-                      <span
-                        class="input-group-text border-start-0 text-muted cursor-pointer"
-                        (click)="hidePassword = !hidePassword"
-                      >
-                        <mat-icon>{{
-                          hidePassword ? "visibility_off" : "visibility"
-                        }}</mat-icon>
-                      </span>
-                    </div>
-                  </div>
-                  <app-form-error [control]="passwordReg"></app-form-error>
-                </div>
-
-                <div class="col-12 col-md-6 mb-3">
-                  <div class="modern-field">
-                    <label class="floating-label">{{
-                      "general.confirmPassword" | translate
-                    }}</label>
-                    <div class="input-group modern-input-group">
-                      <span
-                        class="input-group-text border-end-0 text-muted"
-                      >
-                        <mat-icon>verified_user</mat-icon>
-                      </span>
-                      <input
-                        [type]="hideConfirmPassword ? 'password' : 'text'"
-                        class="form-control border-start-0 border-end-0"
-                        name="confirmPassword"
-                        placeholder=" "
-                        [(ngModel)]="user.confirmPassword"
-                        required
-                        #confirmpassword="ngModel"
-                      />
-                      <span
-                        class="input-group-text border-start-0 text-muted cursor-pointer"
-                        (click)="hideConfirmPassword = !hideConfirmPassword"
-                      >
-                        <mat-icon>{{
-                          hideConfirmPassword ? "visibility_off" : "visibility"
-                        }}</mat-icon>
-                      </span>
-                    </div>
-                  </div>
-
-                  <app-form-error [control]="confirmpassword"></app-form-error>
-
-                  @if (
-                    registerForm.submitted &&
-                    user.confirmPassword !== user.password
-                  ) {
-                    <div
-                      class="text-danger small mt-2 d-flex align-items-center gap-1 error-shake"
-                    >
-                      <mat-icon class="fs-6 w-auto h-auto m-0"
-                        >error_outline</mat-icon
-                      >
-                      <span>{{ "errors.passwordMismatch" | translate }}</span>
-                    </div>
-                  }
-                </div>
-
-                <div class="col-12 mt-3 mb-4">
-                  <small class="text-muted">
-                    {{ "general.do-have-account" | translate }}
-                    <a
-                      (click)="setAuthForm('login')"
-                      class="fw-bold text-decoration-none ms-1 link-hover"
-                    >
-                      {{ "general.login" | translate }}
-                    </a>
-                  </small>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                class="btn btn-primary modern-btn w-100 py-25 fw-bold d-flex align-items-center justify-content-center gap-2"
-                [disabled]="registerForm.invalid"
-              >
-                <span>{{ "general.register" | translate }}</span>
-                <mat-icon class="fs-5 w-auto h-auto m-0">how_to_reg</mat-icon>
-              </button>
-            </form>
-          </div>
-        </div>
-      }
+      </button>
+      <button type="button" class="auth-link-button" (click)="backToLogin()">
+        {{ "general.back-to-login" | translate }}
+      </button>
     </div>
-  </div>
+  } @else {
+    <div class="auth-tabs">
+      <button
+        type="button"
+        [class.is-active]="isLoginForm"
+        [attr.aria-pressed]="isLoginForm"
+        (click)="setAuthForm('login')"
+      >
+        {{ "general.login" | translate }}
+      </button>
+      <button
+        type="button"
+        [class.is-active]="!isLoginForm"
+        [attr.aria-pressed]="!isLoginForm"
+        (click)="setAuthForm('register')"
+      >
+        {{ "general.new-account" | translate }}
+      </button>
+    </div>
+
+    @if (isLoginForm) {
+      <form #login="ngForm" (ngSubmit)="logIn(login)">
+        <div class="auth-field">
+          <label for="loginEmail">{{ "general.email" | translate }}</label>
+          <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            class="form-control"
+            dir="ltr"
+            autocomplete="username"
+            required
+            cdkFocusInitial
+            #email="ngModel"
+            [(ngModel)]="auth.userName"
+          />
+          <app-form-error [control]="email"></app-form-error>
+        </div>
+
+        <div class="auth-field">
+          <label for="loginPassword">{{ "general.password" | translate }}</label>
+          <div class="auth-field__password">
+            <input
+              [type]="hidePassword ? 'password' : 'text'"
+              id="loginPassword"
+              name="password"
+              class="form-control"
+              dir="ltr"
+              autocomplete="current-password"
+              required
+              #password="ngModel"
+              [(ngModel)]="auth.password"
+            />
+            <ng-container *ngTemplateOutlet="eye"></ng-container>
+          </div>
+          <app-form-error [control]="password"></app-form-error>
+        </div>
+
+        @if (loginError) {
+          <p class="auth-dialog__error" role="alert">{{ loginError }}</p>
+        }
+        <button
+          type="submit"
+          class="btn btn-primary auth-dialog__submit"
+          [disabled]="loading"
+        >
+          {{ (loading ? "general.loading" : "general.login") | translate }}
+        </button>
+      </form>
+    } @else {
+      <form
+        #registerForm="ngForm"
+        class="auth-dialog__register"
+        (ngSubmit)="createUser(registerForm)"
+      >
+        <div class="auth-field">
+          <label for="regName">{{ "general.fullName" | translate }}</label>
+          <input
+            type="text"
+            id="regName"
+            name="fullName"
+            class="form-control"
+            autocomplete="name"
+            required
+            minlength="3"
+            maxlength="100"
+            #fullname="ngModel"
+            [(ngModel)]="user.fullName"
+          />
+          <app-form-error [control]="fullname"></app-form-error>
+        </div>
+
+        <div class="auth-field">
+          <label for="regPhone">{{ "general.phone" | translate }}</label>
+          <input
+            type="tel"
+            id="regPhone"
+            name="phone"
+            class="form-control"
+            dir="ltr"
+            autocomplete="tel"
+            required
+            pattern="^[0-9]{10,15}$"
+            #phone="ngModel"
+            [(ngModel)]="user.phoneNumber"
+          />
+          <app-form-error [control]="phone"></app-form-error>
+        </div>
+
+        <div class="auth-field">
+          <label for="regEmail">{{ "general.email" | translate }}</label>
+          <input
+            type="email"
+            id="regEmail"
+            name="email"
+            class="form-control"
+            dir="ltr"
+            autocomplete="email"
+            required
+            email
+            #emailReg="ngModel"
+            [(ngModel)]="user.email"
+          />
+          <app-form-error [control]="emailReg"></app-form-error>
+        </div>
+
+        <div class="auth-field">
+          <label for="regCity">{{ "general.city" | translate }}</label>
+          <select
+            id="regCity"
+            name="deliveryZoneId"
+            class="form-select"
+            required
+            #deliveryZone="ngModel"
+            [(ngModel)]="user.deliveryZoneId"
+          >
+            <option [ngValue]="undefined" disabled>
+              {{ "general.select-city" | translate }}
+            </option>
+            @for (zone of deliveryZones; track zone.id) {
+              <option [value]="zone.id">{{ zone.name.local }}</option>
+            }
+          </select>
+          <app-form-error [control]="deliveryZone"></app-form-error>
+        </div>
+
+        <div class="auth-field">
+          <label for="regPassword">{{ "general.password" | translate }}</label>
+          <div class="auth-field__password">
+            <input
+              [type]="hidePassword ? 'password' : 'text'"
+              id="regPassword"
+              name="password"
+              class="form-control"
+              dir="ltr"
+              autocomplete="new-password"
+              aria-describedby="passwordRules"
+              required
+              [pattern]="passwordPattern"
+              #passwordReg="ngModel"
+              [(ngModel)]="user.password"
+            />
+            <ng-container *ngTemplateOutlet="eye"></ng-container>
+          </div>
+        </div>
+
+        <div class="auth-field auth-field--confirm">
+          <label for="regConfirm">{{ "general.confirmPassword" | translate }}</label>
+          <input
+            [type]="hidePassword ? 'password' : 'text'"
+            id="regConfirm"
+            name="confirmPassword"
+            class="form-control"
+            [class.is-mismatch]="confirmpassword.touched && mismatch"
+            dir="ltr"
+            autocomplete="new-password"
+            required
+            #confirmpassword="ngModel"
+            [(ngModel)]="user.confirmPassword"
+          />
+          @if (confirmpassword.touched && confirmpassword.valid && mismatch) {
+            <small class="auth-field__error">{{
+              "errors.passwordMismatch" | translate
+            }}</small>
+          } @else {
+            <app-form-error [control]="confirmpassword"></app-form-error>
+          }
+        </div>
+
+        <ul
+          id="passwordRules"
+          class="password-rules"
+          [class.is-invalid]="passwordReg.touched && passwordReg.invalid"
+        >
+          @for (rule of passwordRules; track rule.label) {
+            <li [class.is-done]="rule.test.test(user.password || '')">
+              <mat-icon aria-hidden="true">{{
+                rule.test.test(user.password || "")
+                  ? "check_circle"
+                  : "radio_button_unchecked"
+              }}</mat-icon>
+              {{ rule.label | translate }}
+            </li>
+          }
+        </ul>
+
+        @if (registerError) {
+          <p class="auth-dialog__error" role="alert">{{ registerError }}</p>
+        }
+        <button
+          type="submit"
+          class="btn btn-primary auth-dialog__submit"
+          [disabled]="loading"
+        >
+          {{ (loading ? "general.loading" : "general.create-account") | translate }}
+        </button>
+      </form>
+    }
+  }
 </div>
+
+<ng-template #eye>
+  <button
+    type="button"
+    class="auth-field__eye"
+    [attr.aria-label]="
+      (hidePassword ? 'general.show-password' : 'general.hide-password') | translate
+    "
+    (click)="hidePassword = !hidePassword"
+  >
+    <mat-icon>{{ hidePassword ? "visibility" : "visibility_off" }}</mat-icon>
+  </button>
+</ng-template>
