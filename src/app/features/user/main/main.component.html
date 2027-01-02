@@ -56,6 +56,11 @@
 <app-product-collection-section></app-product-collection-section>
 
 <app-product-row
+  [heading]="'home.best-sellers-title' | translate"
+  [products]="bestSellers"
+></app-product-row>
+
+<app-product-row
   [heading]="'home.offers-title' | translate"
   [text]="'home.offers-text' | translate"
   [products]="offers"

@@ -1,0 +1,52 @@
+<div class="container occasion-page">
+  @if (occasion(); as occasion) {
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item">
+          <a class="breadcrumb-link" routerLink="/user">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>{{ "general.home" | translate }}</span>
+          </a>
+        </li>
+        <li class="breadcrumb-item active">
+          <span class="breadcrumb-link">{{ occasion.name.local }}</span>
+        </li>
+      </ol>
+    </nav>
+
+    <h1 class="section-heading">{{ occasion.name.local }}</h1>
+    @if (occasion.description.local) {
+      <p class="occasion-page__text">{{ occasion.description.local }}</p>
+    }
+    <a
+      class="occasion-page__share"
+      [href]="shareUrl()"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
+      {{ "occasion.share" | translate }}
+    </a>
+
+    @if (products().length > 0) {
+      <div class="row g-4 product-section">
+        @for (product of products(); track product.id) {
+          <div class="card-container">
+            <app-store-product-card [product]="product"></app-store-product-card>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="occasion-page__text">{{ "occasion.empty" | translate }}</p>
+    }
+  } @else if (loaded()) {
+    <div class="surface-card order-status occasion-page__missing">
+      <i class="fa-solid fa-gift" aria-hidden="true"></i>
+      <h1>{{ "occasion.not-found" | translate }}</h1>
+      <p>{{ "occasion.not-found-text" | translate }}</p>
+      <a class="btn btn-primary" routerLink="/user">
+        {{ "cart.continue-shopping" | translate }}
+      </a>
+    </div>
+  }
+</div>

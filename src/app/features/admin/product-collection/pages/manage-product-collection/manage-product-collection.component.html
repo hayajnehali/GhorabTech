@@ -91,6 +91,17 @@
                   [control]="collectionForm.get('sortOrder')!"
                   fieldName="{{ 'general.sortOrder' | translate }}"
                 ></app-form-error>
+                <small class="form-hint">{{ "product-collection.sort-hint" | translate }}</small>
+              </div>
+
+              <div class="form-group">
+                <label>{{ "product-collection.image" | translate }}</label>
+                <app-multi-image-upload
+                  formControlName="images"
+                  [aspectRatio]="4 / 3"
+                  [maxFiles]="1"
+                ></app-multi-image-upload>
+                <small class="form-hint">{{ "product-collection.image-hint" | translate }}</small>
               </div>
             </div>
           </div>

@@ -4,6 +4,7 @@ import { environment } from '@shared/environment/environment';
 import { BASE_URL, ServiceBase } from '@shared/services/base.service';
 import { Observable, throwError } from 'rxjs'; 
 import { Result } from '@models/results/result';
+import { PagedResult } from '@models/results/search-filter';
 import { apiName } from '@shared/Enum/api-name'; 
 import { ProductCollectionFilter, ProductCollectionRequest, ProductCollectionResponse } from '@models/product-collection.model';
 @Injectable({
@@ -25,7 +26,19 @@ export class ProductCollectionService extends ServiceBase<
   //   return this.http.get<Result<ProductCollectionResponse>>(this.baseUrl + '/get-by-id/' + id);
   // }
 
-    activate(id: string): Observable<Result<ProductCollectionResponse>> {
+  /** للأدمن: كل المجموعات ومنها المخفية. أما getAll فللمتجر ويرجع الظاهرة فقط */
+  getAllForAdmin(filter: ProductCollectionFilter): Observable<PagedResult<ProductCollectionResponse>> {
+    return this.http.get<PagedResult<ProductCollectionResponse>>(this.baseUrl + '/admin/getall', {
+      params: this.buildHttpParams(filter),
+    });
+  }
+
+  /** للزبون: المناسبة الظاهرة فقط، وبدون تسجيل دخول */
+  getForStore(id: string): Observable<Result<ProductCollectionResponse>> {
+    return this.http.get<Result<ProductCollectionResponse>>(this.baseUrl + '/store/' + id);
+  }
+
+  activate(id: string): Observable<Result<ProductCollectionResponse>> {
     return this.http.put<Result<ProductCollectionResponse>>(this.baseUrl + '/activate/' + id, {});
   }
 

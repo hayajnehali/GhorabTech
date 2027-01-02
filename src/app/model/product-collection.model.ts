@@ -7,6 +7,7 @@ export class ProductCollectionRequest extends ModelBase {
   name: LocalizedString;
   description: LocalizedString;
   sortOrder: number;
+  image?: string | null;
   items: ProductCollectionItemRequest[];
 }
 
@@ -24,6 +25,7 @@ export class ProductCollectionResponse extends ModelBase {
   collectionType: number;
   description: LocalizedString;
   sortOrder: number;
+  image?: string | null;
   productCollectionItems: ProductCollectionItemResponse[];
 }
 

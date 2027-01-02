@@ -5,6 +5,7 @@ import { CartViewComponent } from './cart/cart-view/cart-view.component';
 import { PaymentComponent } from './payment/payment.component';
 import { ProductSectionComponent } from './category/product-section/product-section.component';
 import { RegistrationComponent } from '@shared/component/registration/registration.component';
+import { OccasionComponent } from './occasion/occasion.component';
 import { MyCartListComponent } from './cart/my-cart-list/my-cart-list.component';
 import { OrderConfirmationComponent } from './order-confirmation/order-confirmation.component';
 
@@ -29,6 +30,10 @@ const userRoutes: Routes = [
   {
     path: 'cart',
     component: CartViewComponent,
+  },
+  {
+    path: 'occasion/:id',
+    component: OccasionComponent,
   },
   {
     path: 'my-cart',

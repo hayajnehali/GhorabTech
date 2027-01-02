@@ -8,6 +8,7 @@ import { FormErrorComponent } from "@shared/component/form-error/form-error.comp
 import { ReactiveFormsModule } from "@angular/forms";
 import { ModalComponent } from "@shared/component/ui/modal/modal.component";
 import { ProductCollectionSelectorComponent } from './components/product-collection-selector/product-collection-selector.component';
+import { MultiImageUploadComponent } from "@shared/component/img/multi-image-uplode/multi-image-upload.component";
 import { ImageComponent } from "@shared/component/img/image/image.component";
 import { ViewProductCollectionSelectorComponent } from './components/view-product-collection-selector/view-product-collection-selector.component'; 
 import { SearchProductCollectionComponent } from './pages/search-product-collection/search-product-collection.component'; 
@@ -32,7 +33,8 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
     RouterModule,
     FormErrorComponent,
     ModalComponent,
-    ImageComponent, 
+    ImageComponent,
+    MultiImageUploadComponent,
     ButtonComponent,
     MatDialogActions,
     MatDialogModule,

@@ -43,6 +43,7 @@ export class ManageProductCollectionComponent implements OnInit {
       arabic: ['', [Validators.maxLength(500)]],
     }),
     sortOrder: [0, [Validators.required, Validators.min(0)]],
+    images: [[] as { guidName: string }[]],
   });
 
   productsSelected: ProductResult[] = [];
@@ -61,6 +62,7 @@ export class ManageProductCollectionComponent implements OnInit {
       name: collection.name,
       description: collection.description,
       sortOrder: collection.sortOrder,
+      images: collection.image ? [{ guidName: collection.image }] : [],
     });
     this.productsSelected =
       collection.productCollectionItems?.map((i) => this.mapToProductResult(i.product)) || [];
@@ -100,6 +102,7 @@ export class ManageProductCollectionComponent implements OnInit {
     payload.description = this.collectionForm.value
       .description as LocalizedString;
     payload.sortOrder = this.collectionForm.value.sortOrder as number;
+    payload.image = this.collectionForm.value.images?.[0]?.guidName ?? null;
     payload.items = this.productsSelected.map((p, index) => {
       let item = new ProductCollectionItemRequest();
       item.productId = p.id!;

@@ -62,11 +62,17 @@
   }
 
   <grid-result-body [allowExpand]="true">
-    <grid-column
-      label="product-collection.collection-name"
-      field="name.local"
-    ></grid-column>
-    <grid-column label="product-collection.code" field="code"></grid-column>
+    <grid-column label="product-collection.collection-name" field="name">
+      <ng-template let-data>
+        <div class="cell-product">
+          <span class="cell-product__image">
+            <app-image [src]="data.image" [alt]="''"></app-image>
+          </span>
+          <strong>{{ data.name?.local }}</strong>
+        </div>
+      </ng-template>
+    </grid-column>
+    <grid-column label="general.sortOrder" field="sortOrder"></grid-column>
     <grid-column label="product-collection.items-count" field="items">
       <ng-template let-data>
         <span class="badge-products">{{
@@ -84,7 +90,7 @@
         >
           <span class="status-badge__dot"></span>
           {{
-            (data.isActive ? "general.active" : "general.inactive") | translate
+            (data.isActive ? "product-collection.shown" : "product-collection.hidden") | translate
           }}
         </span>
       </ng-template>
@@ -104,14 +110,14 @@
           >
           </ui-button>
           <ui-button
-            [icon]="data.isActive ? 'toggle_off' : 'toggle_on'"
+            [icon]="data.isActive ? 'visibility_off' : 'visibility'"
             iconOnly
             variant="ghost"
             [variantIcon]="data.isActive ? 'warning' : 'success'"
             size="xs"
             (click)="toggleActive(data)"
             [tooltip]="
-              (data.isActive ? 'general.deactivate' : 'general.activate')
+              (data.isActive ? 'product-collection.hide' : 'product-collection.show')
                 | translate
             "
           >
@@ -145,8 +151,8 @@
           <div class="expanded-divider"></div>
           <div class="expanded-meta">
             <div class="meta-chip">
-              <span class="meta-chip-label" translate>general.sort-order</span>
-              <span class="meta-chip-value">{{ data.sortOrder }}</span>
+              <span class="meta-chip-label" translate>product-collection.code</span>
+              <span class="meta-chip-value">{{ data.code }}</span>
             </div>
             <div class="meta-chip">
               <span class="meta-chip-label" translate>general.create-date</span>

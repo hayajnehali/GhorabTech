@@ -39,12 +39,12 @@ export class CommentManageWithListComponent extends BaseListComponent<
       let newEntry: any = new Comment();
       newEntry.productId = this.productId!;
       newEntry.userName = this.authService.user()?.userName;
-      newEntry.createdBy = this.authService.user()?.sub || '';
       newEntry.comment = this.newCommentText();
       this.commentService.create(newEntry).subscribe({
         next: (addedComment) => {
           if (addedComment.isSuccess && addedComment.data) {
             newEntry.id = addedComment.data.id;
+            newEntry.createdBy = this.authService.userId();
             this.dataSource.data.push(newEntry);
             this.newCommentText.set('');
           }

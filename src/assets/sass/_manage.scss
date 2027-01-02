@@ -235,3 +235,12 @@
     accent-color: $primary-color;
   }
 }
+
+// توضيح صغير تحت الحقل
+.form-hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: $para-color;
+}

@@ -28,6 +28,10 @@ export class ProductService extends ServiceBase<
       { params }
     );
   }
+  /** أكثر المنتجات مبيعاً في آخر 90 يوماً والمتوفرة الآن */
+  getBestSellers(): Observable<Result<ProductResult[]>> {
+    return this.http.get<Result<ProductResult[]>>(this.baseUrl + '/best-sellers');
+  }
   addOrUpdateRating(
     productId: string,
     stars: number

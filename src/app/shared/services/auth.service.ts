@@ -38,6 +38,10 @@ export class AuthService {
   // ===== Signals =====
   user = signal<JwtPayload | null>(null);
   isAuthenticatedSignal = computed(() => !!this.user());
+  /** رقم المستخدم. الـ API يضعه في nameid وليس في sub */
+  userId = computed<string | undefined>(
+    () => this.user()?.['nameid'] ?? this.user()?.sub,
+  );
   isAdmin = computed(() => this.roles().includes(Roles.admin));
   isUser = computed(() => this.roles().includes(Roles.user));
 

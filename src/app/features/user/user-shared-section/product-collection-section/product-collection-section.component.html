@@ -1,6 +1,23 @@
-@for (collection of dataSource.data; track collection.id) {
+@if (occasions.length > 1) {
+  <section class="container home-section home-categories">
+    <h2 class="section-heading">{{ "occasion.title" | translate }}</h2>
+    <div class="home-categories__grid">
+      @for (occasion of occasions; track occasion.id) {
+        <a class="category-tile" [routerLink]="['/user/occasion', occasion.id]">
+          <app-image [src]="imageOf(occasion)" [alt]="''"></app-image>
+          <span class="category-tile__name">
+            {{ occasion.name.local }}
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </span>
+        </a>
+      }
+    </div>
+  </section>
+}
+
+@if (occasions[0]; as first) {
   <app-product-row
-    [heading]="collection.name.local ?? ''"
-    [products]="productsOf(collection)"
+    [heading]="first.name.local ?? ''"
+    [products]="productsOf(first).slice(0, 5)"
   ></app-product-row>
 }
