@@ -264,7 +264,16 @@
     },
     "follow-us": "FOLLOW US"
   },
+  "occasion": {
+    "title": "Shop by occasion",
+    "share": "Share on WhatsApp",
+    "share-text": "{{name}} gifts from Rusul:\n{{url}}",
+    "empty": "We're preparing gifts for this occasion. Check back soon.",
+    "not-found": "This occasion isn't available",
+    "not-found-text": "It may have ended or its link changed. Browse our other gifts."
+  },
   "home": {
+    "best-sellers-title": "Best sellers",
     "categories-title": "Shop by category",
     "offers-title": "Offers",
     "offers-text": "Lower prices on items available now.",
@@ -547,6 +556,13 @@
     "NO_PRODUCTS_FOUND": "No products found"
   },
   "product-collection": {
+    "image": "Occasion photo",
+    "image-hint": "Shown on the occasion's card on the home page. Without it, the first product's photo is used.",
+    "sort-hint": "Smaller numbers come first. Products of the first occasion show on the home page.",
+    "shown": "Shown",
+    "hidden": "Hidden",
+    "show": "Show in store",
+    "hide": "Hide from store",
     "product-collections": "Product Collections",
     "add-new-collection": "Add Product Collection",
     "edit-product-collection": "Edit Product Collection",

@@ -25,6 +25,18 @@ export class SearchProductCollectionComponent extends BaseListComponent<
   // private readonly router = inject(Router);
   private readonly collectionService = inject(ProductCollectionService);
 
+  override loadData(): void {
+    const sub = this.collectionService.getAllForAdmin(this.filter).subscribe({
+      next: (data) => {
+        this.dataEntity = data;
+        this.dataSource.data = data.items ?? [];
+        this.totalNumberOf = data.totalCount;
+      },
+      error: (err) => this.notificationService.showError(err),
+    });
+    this.subscribe(sub);
+  }
+
   redirectToAdd(): void {
     this.router.navigateByUrl('admin/product-collection/create');
   }

@@ -313,3 +313,39 @@
     transition: none;
   }
 }
+
+// صفحة المناسبة
+.occasion-page {
+  min-height: 50vh;
+  padding-block: 1.5rem 1rem;
+  text-align: center;
+
+  &__text {
+    max-width: 640px;
+    margin: 0 auto 1rem;
+    line-height: 1.8;
+    color: $para-color;
+  }
+
+  &__share {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding-inline: 1.1rem;
+    font-weight: 600;
+    color: $teal-text;
+    text-decoration: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+
+    i {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__missing {
+    max-width: 560px;
+    margin: 2rem auto;
+  }
+}

@@ -12,6 +12,8 @@ import { catchError, forkJoin, of } from 'rxjs';
 
 const ROW_SIZE = 5;
 const MAX_CATEGORIES = 8;
+/** أقل من ذلك لا يكفي ليسمى "الأكثر مبيعاً" */
+const MIN_BEST_SELLERS = 3;
 
 @Component({
   selector: 'app-main',
@@ -25,6 +27,7 @@ export class MainComponent extends BaseComponent implements OnInit {
   private recentProducts = inject(RecentProductsService);
 
   categories: ProductCategoryResult[] = [];
+  bestSellers: ProductResult[] = [];
   offers: ProductResult[] = [];
   newest: ProductResult[] = [];
   recent: ProductResult[] = [];
@@ -36,6 +39,16 @@ export class MainComponent extends BaseComponent implements OnInit {
   ];
 
   ngOnInit(): void {
+    this.subscribe(
+      this.productService
+        .getBestSellers()
+        .pipe(catchError(() => of(null)))
+        .subscribe((res) => {
+          const products = res?.data ?? [];
+          this.bestSellers = products.length >= MIN_BEST_SELLERS ? products : [];
+        }),
+    );
+
     const products = new ProductFilter();
     products.pageSize = ALL_ITEMS;
     products.orderBy = OrderByEnum.Desc; // الأحدث أولاً

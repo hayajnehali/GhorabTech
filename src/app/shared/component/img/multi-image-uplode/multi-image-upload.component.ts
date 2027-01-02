@@ -160,7 +160,7 @@ export class MultiImageUploadComponent implements ControlValueAccessor {
   @Input() aspectRatio: number = 1 / 1;
   @Input() maxWidth: number = 1200; // أكبر عرض للصورة المحفوظة بالبكسل
 
-  maxFiles = 4;
+  @Input() maxFiles = 4;
   maxFileSize = 3 * 1024 * 1024;
   allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/jpg', 'image/svg', 'image/svg+xml'];
 
